@@ -2,7 +2,7 @@
 {
   "name": "popular-gains-website",
   "main": "worker.js",
-  "compatibility_date": "2026-12-23",
+  "compatibility_date": "2025-01-01",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
