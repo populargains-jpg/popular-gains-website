@@ -1,10 +1,9 @@
 
 {
-  "name": "popular-gains-website",
-  "main": "worker.js",
-  "compatibility_date": "2025-01-01",
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
-  }
+  "kv_namespaces": [
+    {
+      "binding": "BUNDLES",
+      "id": "4e1fd98dceb74f2095c0fe3c916908ba"
+    }
+  ]
 }
