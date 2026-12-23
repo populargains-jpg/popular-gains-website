@@ -1,106 +1,14 @@
-<!DOCTYPE html>  <html lang="sw">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1">  
-<meta name="theme-color" content="#050b0d">  
-<meta name="description" content="Popular Gains Africa — Bando na Online Business. Agiza vifurushi vya intaneti kupitia WhatsApp.">  
-<title>Popular Gains Africa | Bando & Online Business</title>  
-<style>  
-:root{--bg:#050b0d;--panel:#0c1719;--panel2:#102326;--teal:#00d6c2;--teal2:#00a99d;--gold:#f6b934;--white:#f6fbfa;--muted:#a8bcba;--line:rgba(0,214,194,.2);--shadow:0 18px 55px rgba(0,0,0,.28)}  
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}  
-.topline{height:4px;background:linear-gradient(90deg,var(--teal),var(--gold),var(--teal))}  
-header{background:radial-gradient(ellipse at 50% -30%,rgba(0,214,194,.19),transparent 60%),linear-gradient(180deg,#081315,#050b0d);border-bottom:1px solid var(--line)}  
-.header-inner{width:min(1120px,100% - 36px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 0}  
-.brand{display:flex;align-items:center;gap:13px;min-width:0}.brand img{width:72px;height:72px;object-fit:contain;border-radius:14px}.brand-text{min-width:0}.brand-text strong{display:block;font-size:1.12rem;letter-spacing:.09em}.brand-text span{display:block;color:var(--gold);font-size:.73rem;letter-spacing:.18em;font-weight:800}  
-nav{display:flex;gap:24px;align-items:center;color:#d8e7e4;font-size:.9rem;font-weight:700}nav a:hover{color:var(--teal)}  
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 20px;background:linear-gradient(135deg,var(--teal),#00a99d);color:#031412;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,214,194,.17)}  
-.hero{position:relative;overflow:hidden;padding:70px 18px 76px;background:radial-gradient(ellipse at 50% 0,rgba(0,214,194,.12),transparent 55%),linear-gradient(145deg,#071113,#0b191b 58%,#071012);text-align:center}  
-.hero:before,.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(246,185,52,.15);border-radius:50%;pointer-events:none}.hero:before{left:-150px;top:25px}.hero:after{right:-150px;bottom:-130px}  
-.hero-logo{width:min(245px,58vw);height:auto;aspect-ratio:1;object-fit:contain;border-radius:24px;filter:drop-shadow(0 14px 35px rgba(0,0,0,.45));margin-bottom:20px}  
-.eyebrow{color:var(--gold);font-weight:850;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem}.hero h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0 14px}.hero h1 em{font-style:normal;color:var(--teal)}.hero p{max-width:610px;margin:0 auto 25px;color:#b8ccca;font-size:1.05rem}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn.secondary{background:transparent;border:1px solid rgba(0,214,194,.45);color:var(--white);box-shadow:none}  
-.trust-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:34px;color:#9eb5b2;font-size:.8rem}.trust-row span:before{content:"✓";color:var(--teal);font-weight:900;margin-right:7px}  
-.section{padding:65px 18px}.wrap{width:min(1040px,100%);margin:auto}.section-head{text-align:center;margin-bottom:30px}.kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:850}.section h2{font-size:clamp(1.7rem,4vw,2.35rem);margin:7px 0;color:var(--white);letter-spacing:-.035em}.section-head p{margin:0;color:var(--muted)}  
-.network-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.network{background:linear-gradient(145deg,#102326,#0a1517);border:1px solid var(--line);border-radius:18px;padding:24px 16px;min-height:135px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:.2s}.network:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:var(--shadow)}.network .symbol{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(0,214,194,.1);color:var(--teal);font-weight:950;font-size:1.1rem}.network strong{font-size:1.08rem}.network small{color:var(--muted);font-size:.76rem}  
-.order-area{background:linear-gradient(180deg,#081315,#0b1719);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.order-card{max-width:700px;margin:auto;background:linear-gradient(145deg,#102326,#0a1517);border:1px solid rgba(0,214,194,.25);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}  
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field.full{grid-column:1/-1}label{display:block;font-size:.85rem;font-weight:800;margin-bottom:7px;color:#e2efec}input,select,textarea{width:100%;border:1px solid #294244;border-radius:11px;background:#071113;color:var(--white);padding:13px 14px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,214,194,.1)}input::placeholder,textarea::placeholder{color:#718987}.hint{color:#9ab0ad;font-size:.78rem;margin:13px 0}.order-card button{width:100%;margin-top:8px}  
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.contact{background:#0d1a1c;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}.contact b{display:block;color:var(--teal);margin-bottom:5px}.contact span{font-size:.9rem;color:#c0d0ce;overflow-wrap:anywhere}  
-footer{border-top:1px solid var(--line);padding:27px 18px;text-align:center;color:#91a9a6;font-size:.82rem}footer strong{color:var(--gold);letter-spacing:.12em}  
-@media(max-width:760px){.header-inner{flex-wrap:wrap}.brand img{width:58px;height:58px}nav{order:3;width:100%;justify-content:space-between;gap:12px;font-size:.82rem;padding:5px 0 2px}.nav-cta{padding:10px 15px;font-size:.82rem}.network-grid{grid-template-columns:repeat(2,1fr)}}  
-@media(max-width:520px){.hero{padding:48px 17px 56px}.hero-logo{width:190px}.section{padding:50px 16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.contact-grid{grid-template-columns:1fr}.brand-text strong{font-size:.98rem}}  
-</style>  
-</head>  
-<body>  
-<div class="topline"></div>  
-<header id="home">  
-  <div class="header-inner">  
-    <a class="brand" href="#home" aria-label="Popular Gains home">  
-      <img src="popular-gains-logo.png" alt="Popular Gains Africa logo">  
-      <span class="brand-text"><strong>POPULAR GAINS</strong><span>AFRICA · BUNDLE POINT</span></span>  
-    </a>  
-    <a class="nav-cta" href="#order">Agiza sasa ↗</a>  
-    <nav aria-label="Urambazaji"><a href="#home">Nyumbani</a><a href="#networks">Mitandao</a><a href="#order">Agiza</a><a href="#contact">Wasiliana</a></nav>  
-  </div>  
-</header>  
-<main>  
-<section class="hero">  
-  <img class="hero-logo" src="popular-gains-logo.png" alt="Nembo ya Popular Gains Africa">  
-  <div class="eyebrow">Bando & Online Business</div>  
-  <h1>Unganishwa na dunia.<br><em>Endelea kupata mafanikio.</em></h1>  
-  <p>Vifurushi vya intaneti kwa urahisi. Chagua mtandao unaotumia, tuma oda yako WhatsApp, nasi tutakuhudumia.</p>  
-  <div class="hero-actions"><a class="btn" href="#order">Agiza kifurushi <span>→</span></a><a class="btn secondary" href="https://wa.me/255675732757">Tuandikie WhatsApp</a></div>  
-  <div class="trust-row"><span>Huduma rahisi</span><span>Mitandao mbalimbali</span><span>Oda kupitia WhatsApp</span></div>  
-</section>  
-<section class="section" id="networks">  
- <div class="wrap">  
-  <div class="section-head"><div class="kicker">Chagua mtandao</div><h2>Mitandao tunayoihudumia</h2><p>Bonyeza mtandao unaotumia kuanza kuweka oda.</p></div>  
-  <div class="network-grid">  
-   <a class="network" href="#order" data-network="Vodacom"><span class="symbol">V</span><strong>Vodacom</strong><small>Vifurushi vya intaneti</small></a>  
-   <a class="network" href="#order" data-network="Yas"><span class="symbol">Y</span><strong>Yas</strong><small>Vifurushi vya intaneti</small></a>  
-   <a class="network" href="#order" data-network="Airtel"><span class="symbol">A</span><strong>Airtel</strong><small>Vifurushi vya intaneti</small></a>  
-   <a class="network" href="#order" data-network="Halotel"><span class="symbol">H</span><strong>Halotel</strong><small>Vifurushi vya intaneti</small></a>  
-  </div>  
- </div>  
-</section>  
-<section class="section order-area" id="order">  
- <div class="wrap">  
-  <div class="section-head"><div class="kicker">Oda yako iko hatua chache tu</div><h2>Agiza kifurushi</h2><p>Jaza taarifa zako. Oda itafunguka moja kwa moja WhatsApp.</p></div>  
-  <div class="order-card">  
-   <form id="orderForm">  
-    <div class="form-grid">  
-     <div class="field"><label for="network">Mtandao</label><select id="network" required><option value="">Chagua mtandao</option><option>Vodacom</option><option>Yas</option><option>Airtel</option><option>Halotel</option></select></div>  
-     <div class="field"><label for="bundle">Kifurushi unachotaka</label><input id="bundle" placeholder="Mfano: 5GB" required></div>  
-     <div class="field"><label for="phone">Namba ya kupokea bando</label><input id="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" required></div>  
-     <div class="field"><label for="price">Bei (TSh)</label><input id="price" type="number" min="0" placeholder="Weka bei (si lazima)"></div>  
-     <div class="field full"><label for="notes">Ujumbe wa ziada</label><textarea id="notes" rows="3" placeholder="Maelezo mengine (si lazima)"></textarea></div>  
-    </div>  
-    <p class="hint">Taarifa zako zitawekwa kwenye ujumbe wa WhatsApp ili uthibitishe oda kabla ya kutuma.</p>  
-    <button class="btn" type="submit">Tuma oda WhatsApp ↗</button>  
-   </form>  
-  </div>  
- </div>  
-</section>  
-<section class="section" id="contact">  
- <div class="wrap">  
-  <div class="section-head"><div class="kicker">Tupo kwa ajili yako</div><h2>Wasiliana na Popular Gains</h2><p>Kwa maswali na msaada wa oda, wasiliana nasi.</p></div>  
-  <div class="contact-grid">  
-   <a class="contact" href="https://wa.me/255675732757"><b>WhatsApp</b><span>0675 732 757</span></a>  
-   <a class="contact" href="tel:0617732757"><b>Simu / SMS</b><span>0617 732 757</span></a>  
-   <a class="contact" href="https://instagram.com/popular_gains17" target="_blank" rel="noopener"><b>Instagram</b><span>@popular_gains17</span></a>  
-  </div>  
- </div>  
-</section>  
-</main>  
-<footer><strong>POPULAR GAINS AFRICA</strong><br>Bando & Online Business · © <span id="year"></span></footer>  
-<script>  
-document.getElementById('year').textContent = new Date().getFullYear();  
-const networkSelect=document.getElementById('network');  
-document.querySelectorAll('[data-network]').forEach(el=>el.addEventListener('click',()=>networkSelect.value=el.dataset.network));  
-document.getElementById('orderForm').addEventListener('submit',e=>{  
- e.preventDefault();  
- const val=id=>document.getElementById(id).value.trim();  
- const msg=['Habari Popular Gains, naomba kuagiza kifurushi.','Mtandao: '+val('network'),'Kifurushi: '+val('bundle'),'Namba ya kupokea: '+val('phone'),val('price')?'Bei: TSh '+val('price'):'',val('notes')?'Maelezo: '+val('notes'):''].filter(Boolean).join('\n');  
- window.open('https://wa.me/255675732757?text='+encodeURIComponent(msg),'_blank','noopener');  
-});  
-</script>  
-</body>  
-</html>
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b0d"><title>Popular Gains Africa | Bundle Point</title><style>
+:root{--bg:#050b0d;--panel:#0d1b1d;--teal:#00d6c2;--gold:#f6b934;--white:#f6fbfa;--muted:#a8bcba;--line:rgba(0,214,194,.2)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}.top{height:4px;background:linear-gradient(90deg,var(--teal),var(--gold))}header{padding:14px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brand img{width:60px;height:60px;object-fit:contain}.brand b{display:block;letter-spacing:.1em}.brand small{color:var(--gold);letter-spacing:.15em;font-weight:800}nav{display:flex;gap:20px;font-size:.9rem;font-weight:700}.btn{display:inline-block;background:linear-gradient(135deg,var(--teal),#00a99d);color:#031412;border:0;border-radius:30px;padding:12px 20px;font-weight:900;cursor:pointer}.hero{text-align:center;padding:55px 18px 62px;background:radial-gradient(ellipse at 50% 0,rgba(0,214,194,.14),transparent 60%)}.hero img{width:min(190px,50vw);height:auto}.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.2em;font-weight:900}.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:12px 0}.hero h1 span{color:var(--teal)}.hero p{color:var(--muted);max-width:600px;margin:0 auto 23px}.section{padding:48px 18px}.wrap{width:min(100%,980px);margin:auto}.head{text-align:center;margin-bottom:24px}.head small{color:var(--gold);letter-spacing:.18em;font-weight:900}.head h2{margin:6px 0;font-size:2rem}.head p{color:var(--muted);margin:0}.nets,.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.net,.bundle{background:linear-gradient(145deg,#102326,#0a1517);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}.net{font-weight:900;font-size:1.1rem;cursor:pointer}.net:hover{border-color:var(--teal)}.net i{display:grid;place-items:center;margin:0 auto 8px;width:38px;height:38px;border-radius:12px;background:#123b38;color:var(--teal);font-style:normal}.bundle{padding:16px}.bundle b{display:block;color:var(--teal);font-size:1.2rem}.bundle small{color:var(--muted)}.bundle strong{display:block;color:var(--gold);font-size:1.1rem;margin:8px}.bundle button{width:100%;padding:9px;border:1px solid var(--line);background:transparent;color:var(--white);border-radius:20px;font-weight:800}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:25px;border:1px dashed var(--line);border-radius:14px}.order{background:#0a1517;border-block:1px solid var(--line)}.form{max-width:620px;margin:auto;background:#102326;border:1px solid var(--line);border-radius:18px;padding:22px}.form label{display:block;margin:12px 0 6px;font-weight:800}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #315052;border-radius:10px;background:#071113;color:white;font:inherit}.form button{width:100%;margin-top:16px}.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.contact a{text-align:center;background:#0d1b1d;border:1px solid var(--line);padding:17px;border-radius:14px}.contact b{display:block;color:var(--teal)}footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}footer b{color:var(--gold)}@media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;font-size:.8rem}.nets,.cards{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}.brand img{width:50px;height:50px}}
+</style></head><body><div class="top"></div><header><a class="brand" href="#"><img src="/popular-gains-logo.png" alt="Popular Gains logo"><span><b>POPULAR GAINS</b><small>AFRICA · BUNDLE POINT</small></span></a><nav><a href="#networks">Mitandao</a><a href="#bundles">Vifurushi</a><a href="#order">Agiza</a><a href="#contact">Mawasiliano</a></nav></header>
+<section class="hero"><img src="/popular-gains-logo.png" alt="Popular Gains Africa"><div class="eyebrow">BANDO & ONLINE BUSINESS</div><h1>Unganishwa na dunia.<br><span>Endelea kupata mafanikio.</span></h1><p>Chagua mtandao na kifurushi chako. Tuma oda kwa urahisi kupitia WhatsApp.</p><a class="btn" href="#bundles">Angalia vifurushi ↓</a></section>
+<section class="section" id="networks"><div class="wrap"><div class="head"><small>CHAGUA MTANDAO</small><h2>Mitandao yetu</h2></div><div class="nets"><button class="net" data-net="Vodacom"><i>V</i>Vodacom</button><button class="net" data-net="Yas"><i>Y</i>Yas</button><button class="net" data-net="Airtel"><i>A</i>Airtel</button><button class="net" data-net="Halotel"><i>H</i>Halotel</button></div></div></section>
+<section class="section" id="bundles"><div class="wrap"><div class="head"><small>BEI ZILIZOPO</small><h2>Vifurushi vya intaneti</h2><p>Chagua kifurushi ili kuanza oda yako.</p></div><div class="cards" id="bundleCards"><div class="empty">Vifurushi vitaonekana hapa baada ya kuongezwa na msimamizi.</div></div></div></section>
+<section class="section order" id="order"><div class="wrap"><div class="head"><small>AGIZA KWA URAHISI</small><h2>Weka oda yako</h2></div><form class="form" id="orderForm"><label for="network">Mtandao</label><select id="network" required><option value="">Chagua mtandao</option><option>Vodacom</option><option>Yas</option><option>Airtel</option><option>Halotel</option></select><label for="bundle">Kifurushi</label><input id="bundle" placeholder="Mfano: 5GB" required><label for="phone">Namba ya kupokea bando</label><input id="phone" type="tel" placeholder="07XXXXXXXX" required><label for="price">Bei (TSh)</label><input id="price" type="number" min="0" placeholder="Bei ya kifurushi"><label for="notes">Maelezo ya ziada</label><textarea id="notes" rows="2" placeholder="Si lazima"></textarea><button class="btn" type="submit">Tuma oda WhatsApp ↗</button></form></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="head"><small>TUPO KWA AJILI YAKO</small><h2>Wasiliana nasi</h2></div><div class="contact"><a href="https://wa.me/255675732757"><b>WhatsApp</b>0675 732 757</a><a href="tel:0617732757"><b>Simu / SMS</b>0617 732 757</a><a href="https://instagram.com/popular_gains17"><b>Instagram</b>@popular_gains17</a></div></div></section><footer><b>POPULAR GAINS AFRICA</b><br>Bando & Online Business</footer>
+<script>
+let all=[];const cards=document.getElementById('bundleCards'),net=document.getElementById('network');
+function render(){const chosen=net.value;const list=all.filter(x=>!chosen||x.network===chosen);cards.innerHTML='';if(!list.length){cards.innerHTML='<div class="empty">Hakuna kifurushi kilichowekwa kwa mtandao huu kwa sasa.</div>';return;}for(const x of list){const el=document.createElement('div');el.className='bundle';const b=document.createElement('b');b.textContent=x.network;const s=document.createElement('small');s.textContent=x.bundle;const p=document.createElement('strong');p.textContent='TSh '+Number(x.price).toLocaleString('en-US');const btn=document.createElement('button');btn.textContent='Chagua kifurushi';btn.onclick=()=>{net.value=x.network;document.getElementById('bundle').value=x.bundle;document.getElementById('price').value=x.price;document.getElementById('order').scrollIntoView({behavior:'smooth'});};el.append(b,s,p,btn);cards.append(el);}}
+fetch('/api/bundles').then(r=>r.ok?r.json():[]).then(x=>{all=Array.isArray(x)?x:[];render()}).catch(()=>render());net.addEventListener('change',render);document.querySelectorAll('[data-net]').forEach(x=>x.onclick=()=>{net.value=x.dataset.net;render();document.getElementById('bundles').scrollIntoView({behavior:'smooth'});});
+document.getElementById('orderForm').onsubmit=e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const msg=['Habari Popular Gains, naomba kuagiza.','Mtandao: '+v('network'),'Kifurushi: '+v('bundle'),'Namba: '+v('phone'),'Bei: TSh '+v('price'),v('notes')?'Maelezo: '+v('notes'):''].filter(Boolean).join('\n');window.open('https://wa.me/255675732757?text='+encodeURIComponent(msg),'_blank','noopener');};
+</script></body></html>
