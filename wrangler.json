@@ -1,7 +1,7 @@
 {
-  "name": "popular-gains-website",
+  "name": "popular-gains-africa",
   "main": "worker.js",
-  "compatibility_date": "2025-01-01",
+  "compatibility_date": "2026-12-21",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
@@ -9,7 +9,7 @@
   "kv_namespaces": [
     {
       "binding": "BUNDLES",
-      "id": "4e1fd98dceb74f2095c0fe3c916908ba"
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
     }
   ]
 }
