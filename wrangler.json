@@ -1,9 +1,7 @@
-  "kv_namespaces": [
-    {
-      "binding": "BUNDLES",
-      "id": "4e1fd98dceb74f2095c0fe3c916908ba",
-      
-      // Optional: preview_id used when running `wrangler dev` for local dev
-      "preview_id": "<ID_OF_PREVIEW_KV_NAMESPACE_FOR_LOCAL_DEVELOPMENT>"
-    }
-  ]
+
+"kv_namespaces": [
+  {
+    "binding": "BUNDLES",
+    "id": "4e1fd98dceb74f2095c0fe3c916908ba"
+  }
+]
