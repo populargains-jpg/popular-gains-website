@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="sw">
 <head>
@@ -46,12 +47,30 @@ input,select{width:100%;padding:13px;border:1px solid #315052;border-radius:10px
 .bar h2{margin:0}
 .install{display:none}
 .hint{font-size:.88rem;color:var(--muted)}
-@media(max-width:440px){.bundle{align-items:flex-start;flex-direction:column}.bundle .actions{width:100%}}
+.order{padding:14px 0;border-bottom:1px solid #294244}
+.order:last-child{border:0}
+.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.order-name{font-weight:900;color:var(--teal)}
+.order-price{font-weight:900;color:var(--gold);white-space:nowrap}
+.order-info{color:var(--muted);font-size:.9rem;line-height:1.7;margin:8px 0}
+.order-id{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+.status{margin-top:10px}
+.status.pending{color:#f6b934}
+.status.processing{color:#54c7ff}
+.status.completed{color:#00d6a0}
+.status.cancelled{color:#ff8585}
+.order select{margin-top:5px}
+@media(max-width:440px){
+.bundle{align-items:flex-start;flex-direction:column}
+.bundle .actions{width:100%}
+.order-top{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
 <div class="top"></div>
 <main class="wrap">
+
 <header class="brand">
 <img src="/pga-icon.svg" alt="PGA">
 <div><b>POPULAR GAINS</b><small>MANAGER APP · AFRICA</small></div>
@@ -59,7 +78,7 @@ input,select{width:100%;padding:13px;border:1px solid #315052;border-radius:10px
 
 <section class="panel" id="loginBox">
 <h2>Karibu PGA Manager</h2>
-<p class="muted">Ingia kwa admin password yako kusimamia vifurushi na bei.</p>
+<p class="muted">Ingia kwa admin password yako kusimamia vifurushi, bei na oda za wateja.</p>
 <label for="password">Admin password</label>
 <input id="password" type="password" autocomplete="current-password" placeholder="Weka password">
 <button class="btn full" id="login">Ingia kwenye app</button>
@@ -67,9 +86,12 @@ input,select{width:100%;padding:13px;border:1px solid #315052;border-radius:10px
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="stats">
 <div class="stat"><small>Vifurushi vyote</small><strong id="count">0</strong></div>
 <div class="stat"><small>Bei za vifurushi</small><strong id="total">TSh 0</strong></div>
+<div class="stat"><small>Oda zote</small><strong id="orderCount">0</strong></div>
+<div class="stat"><small>Oda zinazosubiri</small><strong id="pendingCount">0</strong></div>
 </div>
 
 <section class="panel">
@@ -77,6 +99,7 @@ input,select{width:100%;padding:13px;border:1px solid #315052;border-radius:10px
 <h2 id="formTitle">Ongeza kifurushi</h2>
 <button class="btn secondary" id="logout">Toka</button>
 </div>
+
 <label for="network">Mtandao</label>
 <select id="network">
 <option>Vodacom</option>
@@ -84,10 +107,13 @@ input,select{width:100%;padding:13px;border:1px solid #315052;border-radius:10px
 <option>Airtel</option>
 <option>Halotel</option>
 </select>
+
 <label for="bundleName">Jina la kifurushi</label>
 <input id="bundleName" placeholder="Mfano: 5GB">
+
 <label for="price">Bei (TSh)</label>
 <input id="price" type="number" min="0" inputmode="numeric" placeholder="Mfano: 7000">
+
 <div class="actions">
 <button class="btn" id="save">Hifadhi kifurushi</button>
 <button class="btn secondary" id="cancel">Futa sehemu</button>
@@ -101,21 +127,39 @@ input,select{width:100%;padding:13px;border:1px solid #315052;border-radius:10px
 <div id="items" class="muted">Inapakia...</div>
 </section>
 
+<section class="panel" id="ordersPanel">
+<div class="bar">
+<h2>Maagizo ya Wateja</h2>
+<button class="btn secondary" id="refreshOrders">Refresh</button>
+</div>
+<p class="muted">Oda mpya za wateja zitaonekana hapa.</p>
+<div id="ordersMsg" class="msg"></div>
+<div id="ordersList" class="muted">Inapakia maagizo...</div>
+</section>
+
 <button class="btn secondary full install" id="install">Install PGA kwenye simu</button>
 <p class="hint">Bei unazobadilisha hapa zinasasishwa kwenye tovuti ya Popular Gains pia.</p>
+
 </section>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-let items=[],editing=null,installPrompt=null;
+let items=[],orders=[],editing=null,installPrompt=null;
 
 async function api(path,opts={}){
-const r=await fetch(path,{...opts,headers:{"content-type":"application/json",...(opts.headers||{})}});
+const r=await fetch(path,{
+...opts,
+headers:{"content-type":"application/json",...(opts.headers||{})}
+});
 let data={};
 try{data=await r.json()}catch{}
 if(!r.ok)throw new Error(data.error||"Hitilafu imetokea");
 return data;
+}
+
+function money(value){
+return "TSh "+Number(value||0).toLocaleString("en-US");
 }
 
 function reset(){
@@ -128,11 +172,18 @@ $("save").textContent="Hifadhi kifurushi";
 }
 
 function draw(){
-const q=$("search").value.trim().toLowerCase(),box=$("items");
+const q=$("search").value.trim().toLowerCase();
+const box=$("items");
 box.innerHTML="";
-const filtered=items.filter(x=>(x.network+" "+x.bundle).toLowerCase().includes(q));
+
+const filtered=items.filter(x=>
+(x.network+" "+x.bundle).toLowerCase().includes(q)
+);
+
 $("count").textContent=items.length;
-$("total").textContent="TSh "+items.reduce((s,x)=>s+Number(x.price||0),0).toLocaleString("en-US");
+$("total").textContent=money(
+items.reduce((s,x)=>s+Number(x.price||0),0)
+);
 
 if(!filtered.length){
 box.textContent=items.length?"Hakuna matokeo.":"Bado hujaongeza vifurushi.";
@@ -142,6 +193,7 @@ return;
 filtered.forEach(x=>{
 const row=document.createElement("div");
 row.className="bundle";
+
 const left=document.createElement("div");
 const name=document.createElement("b");
 const small=document.createElement("small");
@@ -153,7 +205,7 @@ const del=document.createElement("button");
 
 name.textContent=x.network+" · "+x.bundle;
 small.textContent="Bei ya kuuza";
-price.textContent="TSh "+Number(x.price).toLocaleString("en-US");
+price.textContent=money(x.price);
 
 edit.className="btn secondary";
 edit.textContent="Badili";
@@ -191,7 +243,10 @@ draw();
 
 async function saveAll(){
 try{
-const data=await api("/api/admin/bundles",{method:"PUT",body:JSON.stringify(items)});
+const data=await api("/api/admin/bundles",{
+method:"PUT",
+body:JSON.stringify(items)
+});
 items=data.bundles;
 draw();
 $("saveMsg").textContent="Imehifadhiwa kikamilifu. Tovuti imesasishwa.";
@@ -201,15 +256,158 @@ $("saveMsg").textContent=e.message;
 }
 }
 
+function statusClass(status){
+return ({
+Pending:"pending",
+Processing:"processing",
+Completed:"completed",
+Cancelled:"cancelled"
+})[status]||"pending";
+}
+
+function formatDate(value){
+if(!value)return "Muda haujulikani";
+const d=new Date(value);
+if(Number.isNaN(d.getTime()))return "Muda haujulikani";
+return d.toLocaleString("en-GB",{
+timeZone:"Africa/Dar_es_Salaam",
+dateStyle:"medium",
+timeStyle:"short"
+});
+}
+
+function drawOrders(){
+const box=$("ordersList");
+box.innerHTML="";
+
+$("orderCount").textContent=orders.length;
+$("pendingCount").textContent=
+orders.filter(x=>x.status==="Pending").length;
+
+if(!orders.length){
+box.textContent="Bado hakuna oda za wateja.";
+return;
+}
+
+orders.forEach(order=>{
+const card=document.createElement("div");
+card.className="order";
+
+const top=document.createElement("div");
+top.className="order-top";
+
+const title=document.createElement("div");
+title.className="order-name";
+title.textContent=(order.network||"")+" · "+(order.bundle||"");
+
+const price=document.createElement("div");
+price.className="order-price";
+price.textContent=money(order.price);
+
+top.append(title,price);
+
+const info=document.createElement("div");
+info.className="order-info";
+
+const details=[
+"Jina: "+(order.customerName||"—"),
+"Simu: "+(order.phone||"—"),
+"Tarehe: "+formatDate(order.createdAt)
+];
+
+details.forEach(line=>{
+const div=document.createElement("div");
+div.textContent=line;
+info.append(div);
+});
+
+const id=document.createElement("div");
+id.className="order-id";
+id.textContent="Order ID: "+(order.id||"");
+
+const statusLabel=document.createElement("label");
+statusLabel.textContent="Badili hali ya oda";
+
+const select=document.createElement("select");
+select.className="status "+statusClass(order.status);
+
+[
+["Pending","Inasubiri"],
+["Processing","Inashughulikiwa"],
+["Completed","Imekamilika"],
+["Cancelled","Imeghairiwa"]
+].forEach(([value,label])=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=label;
+select.append(option);
+});
+
+select.value=order.status||"Pending";
+
+select.onchange=async()=>{
+const newStatus=select.value;
+select.disabled=true;
+$("ordersMsg").textContent="Inahifadhi mabadiliko...";
+
+try{
+await api("/api/admin/orders",{
+method:"PATCH",
+body:JSON.stringify({
+id:order.id,
+status:newStatus
+})
+});
+
+order.status=newStatus;
+select.className="status "+statusClass(newStatus);
+drawOrders();
+$("ordersMsg").textContent="Hali ya oda imebadilishwa.";
+}catch(e){
+$("ordersMsg").textContent=e.message;
+select.value=order.status||"Pending";
+select.disabled=false;
+}
+};
+
+card.append(top,info,id,statusLabel,select);
+box.append(card);
+});
+}
+
+async function loadOrders(){
+$("refreshOrders").disabled=true;
+$("ordersMsg").textContent="Inapakia oda...";
+
+try{
+orders=await api("/api/admin/orders");
+drawOrders();
+$("ordersMsg").textContent="Oda zimesasishwa.";
+}catch(e){
+$("ordersMsg").textContent=e.message;
+}
+$("refreshOrders").disabled=false;
+}
+
 async function showDash(){
 $("loginBox").classList.add("hidden");
 $("dashboard").classList.remove("hidden");
-try{await load()}catch(e){$("saveMsg").textContent=e.message}
+
+try{
+await load();
+}catch(e){
+$("saveMsg").textContent=e.message;
+}
+
+await loadOrders();
 }
 
 $("login").onclick=async()=>{
 try{
-await api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})});
+await api("/api/login",{
+method:"POST",
+body:JSON.stringify({password:$("password").value})
+});
 await showDash();
 }catch(e){
 $("loginMsg").textContent=e.message;
@@ -231,18 +429,29 @@ return;
 }
 
 if(editing){
-items=items.map(x=>x.id===editing?{...x,network,bundle,price}:x);
+items=items.map(x=>
+x.id===editing?{...x,network,bundle,price}:x
+);
 }else{
-items.push({id:crypto.randomUUID(),network,bundle,price});
+items.push({
+id:crypto.randomUUID(),
+network,
+bundle,
+price
+});
 }
+
 await saveAll();
 };
 
 $("cancel").onclick=reset;
 $("search").oninput=draw;
+$("refreshOrders").onclick=loadOrders;
 
 $("logout").onclick=async()=>{
+try{
 await api("/api/logout",{method:"POST"});
+}catch{}
 location.reload();
 };
 
