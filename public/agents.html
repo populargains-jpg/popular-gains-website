@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071314">
+<title>PGA Agent Shop</title>
+
+<style>
+:root {
+  --bg:#071314;
+  --panel:#102324;
+  --gold:#d8b45c;
+  --text:#f5f5ed;
+  --muted:#a9b8b3;
+  --green:#25c58a;
+  --red:#ff7777;
+  --border:rgba(255,255,255,.1);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header {
+  padding:24px 15px;
+  text-align:center;
+  background:#09191a;
+  border-bottom:1px solid var(--border);
+}
+.logo {
+  color:var(--gold);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+header p {
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0 0;
+}
+main {
+  width:min(100% - 28px,500px);
+  margin:25px auto;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:17px;
+}
+h2 {margin:0 0 9px;font-size:21px}
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0 0 18px;
+}
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:16px 0 7px;
+}
+input,select {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#08191a;
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+}
+input:focus,select:focus {border-color:var(--gold)}
+button {
+  width:100%;
+  padding:15px;
+  margin-top:17px;
+  border:0;
+  border-radius:10px;
+  background:var(--gold);
+  color:#101616;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+}
+button:disabled {opacity:.55;cursor:not-allowed}
+.secondary {
+  background:#172d2d;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.hidden {display:none!important}
+.notice {
+  padding:12px;
+  border-radius:10px;
+  background:#172b2a;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  margin:14px 0;
+}
+.message {
+  display:none;
+  padding:12px;
+  border-radius:10px;
+  margin-top:14px;
+  font-size:13px;
+  line-height:1.5;
+}
+.error {display:block;background:#391e22;color:#ffaaaa}
+.success {display:block;background:#123a2d;color:#a4f0ce}
+.price {
+  padding:17px;
+  background:#091a1b;
+  border:1px solid rgba(216,180,92,.3);
+  border-radius:12px;
+  margin-top:16px;
+}
+.price small {color:var(--muted)}
+.price strong {
+  display:block;
+  font-size:25px;
+  color:var(--gold);
+  margin-top:6px;
+}
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.pill {
+  color:var(--green);
+  font-size:11px;
+  font-weight:bold;
+  border:1px solid rgba(37,197,138,.3);
+  padding:6px 9px;
+  border-radius:30px;
+}
+footer {
+  text-align:center;
+  color:#82918b;
+  padding:20px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">POPULAR GAINS AFRICA</div>
+  <p>AGENT SHOP • Your business, your opportunity</p>
+</header>
+
+<main>
+
+  <section class="card" id="loginCard">
+    <h2>Agent Login</h2>
+    <p class="sub">
+      Karibu kwenye mfumo wa mawakala wa Popular Gains Africa.
+      Ingiza Agent Password ili kuendelea.
+    </p>
+
+    <form id="loginForm">
+      <label>Agent Password</label>
+      <input
+        id="agentPassword"
+        type="password"
+        placeholder="Ingiza Agent Password"
+        autocomplete="current-password"
+        required
+      >
+      <button id="loginButton" type="submit">
+        INGIA KWENYE SHOP
+      </button>
+    </form>
+
+    <div id="loginMessage" class="message"></div>
+  </section>
+
+  <section class="card hidden" id="shopCard">
+
+    <div class="topline">
+      <h2>Agent Shop</h2>
+      <span class="pill">AGENT ACCESS</span>
+    </div>
+
+    <p class="sub">
+      Chagua mtandao na kifurushi. Bei zinazoonekana hapa ni bei maalumu za agents.
+    </p>
+
+    <div class="notice">
+      Tafadhali hakikisha umechagua kifurushi na namba sahihi kabla ya kutuma oda.
+    </div>
+
+    <form id="orderForm">
+
+      <label>Jina lako la Agent</label>
+      <input
+        id="agentName"
+        type="text"
+        maxlength="60"
+        placeholder="Ingiza jina lako"
+        required
+      >
+
+      <label>Mtandao</label>
+      <select id="network" required>
+        <option value="">Chagua mtandao</option>
+        <option value="Vodacom">Vodacom</option>
+        <option value="Yas">Yas</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Halotel">Halotel</option>
+      </select>
+
+      <label>Kifurushi</label>
+      <select id="bundle" required disabled>
+        <option value="">Chagua kwanza mtandao</option>
+      </select>
+
+      <div class="price">
+        <small>Bei yako ya Agent</small>
+        <strong id="price">TSh 0</strong>
+      </div>
+
+      <label>Namba ya simu ya kupokea kifurushi</label>
+      <input
+        id="phone"
+        type="tel"
+        inputmode="tel"
+        placeholder="Mfano: 0712345678"
+        required
+      >
+
+      <button id="orderButton" type="submit">
+        TUMA ODA
+      </button>
+    </form>
+
+    <div id="orderMessage" class="message"></div>
+
+    <button class="secondary" id="logoutButton" type="button">
+      TOKA KWENYE ACCOUNT
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  Popular Gains Africa © 2026<br>
+  WhatsApp: +255 675 732 757
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let agentBundles = [];
+
+function money(value) {
+  return "TSh " + Number(value).toLocaleString("en-US");
+}
+
+function message(element, text, type) {
+  element.className = "message " + type;
+  element.textContent = text;
+}
+
+function clearMessage(element) {
+  element.className = "message";
+  element.textContent = "";
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Server haijatoa majibu sahihi. Jaribu tena.");
+  }
+
+  if (!response.ok) {
+    throw new Error(data.error || "Kuna tatizo. Jaribu tena.");
+  }
+
+  return data;
+}
+
+function showLogin() {
+  $("loginCard").classList.remove("hidden");
+  $("shopCard").classList.add("hidden");
+}
+
+function showShop() {
+  $("loginCard").classList.add("hidden");
+  $("shopCard").classList.remove("hidden");
+}
+
+async function loadBundles() {
+  const data = await api("/api/agent-bundles");
+
+  if (!Array.isArray(data)) {
+    throw new Error("Orodha ya bei haijasomeka.");
+  }
+
+  agentBundles = data;
+  showShop();
+  updateBundles();
+}
+
+function updateBundles() {
+  const network = $("network").value;
+  const select = $("bundle");
+
+  select.innerHTML = "";
+
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = network
+    ? "Chagua kifurushi"
+    : "Chagua kwanza mtandao";
+
+  select.appendChild(first);
+
+  const available = agentBundles.filter(item =>
+    item.network === network
+  );
+
+  available.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.bundle + " — " + money(item.price);
+    select.appendChild(option);
+  });
+
+  select.disabled = available.length === 0;
+
+  if (network && available.length === 0) {
+    first.textContent = "Hakuna vifurushi vya mtandao huu bado";
+  }
+
+  $("price").textContent = "TSh 0";
+}
+
+$("network").addEventListener("change", updateBundles);
+
+$("bundle").addEventListener("change", function() {
+  const selected = agentBundles.find(item =>
+    String(item.id) === this.value
+  );
+
+  $("price").textContent = selected
+    ? money(selected.price)
+    : "TSh 0";
+});
+
+$("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage($("loginMessage"));
+
+  const password = $("agentPassword").value;
+
+  $("loginButton").disabled = true;
+  $("loginButton").textContent = "INAINGIA...";
+
+  try {
+    await api("/api/agent/login", {
+      method:"POST",
+      body:JSON.stringify({password})
+    });
+
+    $("agentPassword").value = "";
+    await loadBundles();
+
+  } catch(error) {
+    message($("loginMessage"), error.message, "error");
+  } finally {
+    $("loginButton").disabled = false;
+    $("loginButton").textContent = "INGIA KWENYE SHOP";
+  }
+});
+
+$("orderForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  clearMessage($("orderMessage"));
+
+  const selected = agentBundles.find(item =>
+    String(item.id) === $("bundle").value
+  );
+
+  if (!selected) {
+    message($("orderMessage"), "Tafadhali chagua kifurushi.", "error");
+    return;
+  }
+
+  const phone = $("phone").value.trim().replace(/[\s()-]/g, "");
+
+  if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+    message($("orderMessage"), "Ingiza namba sahihi ya simu.", "error");
+    return;
+  }
+
+  const payload = {
+    customerName:$("agentName").value.trim(),
+    network:selected.network,
+    bundle:selected.bundle,
+    phone
+  };
+
+  $("orderButton").disabled = true;
+  $("orderButton").textContent = "INATUMA ODA...";
+
+  try {
+    const result = await api("/api/agent-orders", {
+      method:"POST",
+      body:JSON.stringify(payload)
+    });
+
+    message(
+      $("orderMessage"),
+      "Oda imepokelewa! Namba ya oda: " + result.order.id +
+      ". WhatsApp inafunguliwa sasa.",
+      "success"
+    );
+
+    if (result.whatsappUrl) {
+      window.location.href = result.whatsappUrl;
+    }
+
+  } catch(error) {
+    message($("orderMessage"), error.message, "error");
+  } finally {
+    $("orderButton").disabled = false;
+    $("orderButton").textContent = "TUMA ODA";
+  }
+});
+
+$("logoutButton").addEventListener("click", async function() {
+  try {
+    await api("/api/agent/logout", {method:"POST"});
+  } catch(error) {}
+
+  agentBundles = [];
+  $("orderForm").reset();
+  $("bundle").innerHTML = '<option value="">Chagua kwanza mtandao</option>';
+  $("bundle").disabled = true;
+  $("price").textContent = "TSh 0";
+  clearMessage($("orderMessage"));
+  showLogin();
+});
+
+async function start() {
+  try {
+    const session = await api("/api/agent/session");
+
+    if (session.authenticated) {
+      await loadBundles();
+    } else {
+      showLogin();
+    }
+  } catch(error) {
+    showLogin();
+  }
+}
+
+start();
+</script>
+
+</body>
+</html>
