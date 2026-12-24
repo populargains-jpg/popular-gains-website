@@ -29,6 +29,7 @@ main{width:min(100% - 28px,650px);margin:auto}
 h2{font-size:19px;margin:0 0 14px}
 label{display:block;font-weight:800;margin:13px 0 6px}
 input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #315052;background:#071113;color:white;font:inherit}
+input[type=file]{padding:10px}
 button{cursor:pointer;font:inherit}
 .btn{width:100%;padding:14px;border:0;border-radius:30px;background:linear-gradient(135deg,var(--teal),#00a99d);color:#031412;font-weight:1000;margin-top:17px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -45,6 +46,9 @@ button{cursor:pointer;font:inherit}
 .error{background:#401b1b;color:#ffdada}
 .success{background:#123b28;color:#caffdc}
 .install{display:none;width:100%;padding:13px;border:1px solid var(--gold);border-radius:30px;background:#17251f;color:var(--gold);font-weight:900;margin-top:12px}
+.payment-info{padding:13px;background:#071719;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.payment-info strong{color:var(--gold)}
+#receiptPreview{display:none;max-width:100%;max-height:260px;margin-top:12px;border-radius:12px;border:1px solid var(--line)}
 footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
 footer b{color:var(--gold)}
 </style>
@@ -106,10 +110,39 @@ footer b{color:var(--gold)}
 
       <div id="priceInfo" class="muted" style="margin-top:12px">Bei itaonekana baada ya kuchagua kifurushi.</div>
 
-      <button class="btn" id="submitBtn" type="submit">WEKA ODA NA ENDELEA WHATSAPP</button>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+      <h2>4. Chagua njia ya malipo</h2>
+      <p class="muted">Tumia mojawapo ya njia hizi kulipia oda yako.</p>
+
+      <label for="paymentMethod">Njia ya malipo</label>
+      <select id="paymentMethod" required>
+        <option value="">Inapakia njia za malipo...</option>
+      </select>
+
+      <div class="payment-info" id="paymentInfo">
+        <div class="muted">Jina la mpokeaji</div>
+        <strong id="recipientName">—</strong>
+        <div class="muted" style="margin-top:8px">Namba ya malipo</div>
+        <strong id="paymentNumber">—</strong>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+      <h2>5. Pakia risiti ya malipo</h2>
+      <p class="muted">Baada ya kulipa, piga picha ya risiti au chagua picha kutoka Gallery.</p>
+
+      <label for="receipt">Picha ya risiti</label>
+      <input id="receipt" type="file" accept="image/*" capture="environment" required>
+      <img id="receiptPreview" alt="Muonekano wa risiti">
+
+      <p class="muted">Picha ya risiti itatumwa kupitia WhatsApp. Hakikisha umeichagua kabla ya kuendelea.</p>
+
+      <button class="btn" id="submitBtn" type="submit">TUMA ODA NA RISITI WHATSAPP</button>
       <div id="feedback" class="message"></div>
     </form>
-    <p class="muted">Baada ya oda kuhifadhiwa, WhatsApp itafunguka na ujumbe wako tayari. Bonyeza Send ndani ya WhatsApp kukamilisha kutuma.</p>
+
+    <p class="muted">Baada ya oda kuhifadhiwa, chagua WhatsApp kwenye sehemu ya kushare picha na ujumbe. Kama simu haitoi chaguo hilo, WhatsApp itafunguka na utahitaji kuambatanisha risiti mwenyewe kutoka Gallery.</p>
   </section>
 
   <section class="panel" style="text-align:center">
@@ -131,9 +164,13 @@ const bundleSelect=document.getElementById("bundle");
 const priceInfo=document.getElementById("priceInfo");
 const feedback=document.getElementById("feedback");
 const submitBtn=document.getElementById("submitBtn");
+const paymentSelect=document.getElementById("paymentMethod");
+const receiptInput=document.getElementById("receipt");
+const receiptPreview=document.getElementById("receiptPreview");
 
 let catalog=[];
 let selectedNetwork="";
+let paymentSettings=null;
 
 function showMessage(message,type){
   feedback.textContent=message;
@@ -225,6 +262,43 @@ async function loadCatalog(){
   }
 }
 
+async function loadPaymentSettings(){
+  try{
+    const response=await fetch("/api/payment-settings",{cache:"no-store"});
+    if(!response.ok)throw new Error("Imeshindikana kupata njia za malipo.");
+
+    paymentSettings=await response.json();
+
+    paymentSelect.innerHTML='<option value="">Chagua njia ya malipo</option>';
+
+    (paymentSettings.methods||[]).forEach(item=>{
+      const option=document.createElement("option");
+      option.value=item.id;
+      option.textContent=item.name;
+      paymentSelect.appendChild(option);
+    });
+
+    document.getElementById("recipientName").textContent=
+      paymentSettings.recipientName||"—";
+
+    if(!paymentSettings.methods?.length){
+      paymentSelect.innerHTML='<option value="">Hakuna njia ya malipo kwa sasa</option>';
+    }
+  }catch(error){
+    paymentSelect.innerHTML='<option value="">Imeshindikana kupakia malipo</option>';
+    showMessage("Imeshindikana kupakia njia za malipo. Refresh ukurasa ujaribu tena.","error");
+  }
+}
+
+function updatePaymentInfo(){
+  const selected=(paymentSettings?.methods||[]).find(
+    item=>item.id===paymentSelect.value
+  );
+
+  document.getElementById("paymentNumber").textContent=
+    selected?selected.number:"—";
+}
+
 document.querySelectorAll("[data-network]").forEach(button=>{
   button.addEventListener("click",()=>{
     selectedNetwork=button.dataset.network;
@@ -245,6 +319,34 @@ networkSelect.addEventListener("change",()=>{
 });
 
 bundleSelect.addEventListener("change",updatePrice);
+paymentSelect.addEventListener("change",updatePaymentInfo);
+
+receiptInput.addEventListener("change",()=>{
+  const file=receiptInput.files?.[0];
+
+  if(!file){
+    receiptPreview.style.display="none";
+    receiptPreview.removeAttribute("src");
+    return;
+  }
+
+  if(!file.type.startsWith("image/")){
+    receiptInput.value="";
+    receiptPreview.style.display="none";
+    showMessage("Tafadhali chagua picha ya risiti.","error");
+    return;
+  }
+
+  if(file.size>8*1024*1024){
+    receiptInput.value="";
+    receiptPreview.style.display="none";
+    showMessage("Picha ni kubwa sana. Tafadhali chagua picha isiyozidi 8MB.","error");
+    return;
+  }
+
+  receiptPreview.src=URL.createObjectURL(file);
+  receiptPreview.style.display="block";
+});
 
 document.getElementById("orderForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -253,15 +355,28 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
   const bundle=bundleSelect.value;
   const phone=document.getElementById("phone").value.trim();
   const customerName=document.getElementById("customerName").value.trim();
+  const paymentMethodId=paymentSelect.value;
+  const receipt=receiptInput.files?.[0];
 
-  if(!network||!bundle||!phone){
-    showMessage("Tafadhali jaza taarifa zote zinazohitajika.","error");
+  if(!network||!bundle||!phone||!paymentMethodId||!receipt){
+    showMessage("Tafadhali jaza taarifa zote, chagua njia ya malipo na pakia risiti.","error");
+    return;
+  }
+
+  if(!receipt.type.startsWith("image/")||receipt.size>8*1024*1024){
+    showMessage("Picha ya risiti si sahihi au imezidi 8MB.","error");
     return;
   }
 
   const chosen=catalog.find(x=>x.network===network&&x.bundle===bundle);
   if(!chosen){
     showMessage("Kifurushi hakipo. Tafadhali refresh ukurasa.","error");
+    return;
+  }
+
+  const payment=(paymentSettings?.methods||[]).find(x=>x.id===paymentMethodId);
+  if(!payment){
+    showMessage("Chagua njia sahihi ya malipo.","error");
     return;
   }
 
@@ -272,24 +387,69 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
     const response=await fetch("/api/orders",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({network,bundle,phone,customerName})
+      body:JSON.stringify({
+        network,
+        bundle,
+        phone,
+        customerName,
+        paymentMethodId
+      })
     });
 
     const result=await response.json();
 
-    if(!response.ok||!result.ok)throw new Error(result.error||"Oda haikuhifadhiwa.");
+    if(!response.ok||!result.ok){
+      throw new Error(result.error||"Oda haikuhifadhiwa.");
+    }
 
-    showMessage("Oda imehifadhiwa! Namba ya oda: "+result.order.id+". WhatsApp inafunguka sasa. Bonyeza Send kukamilisha.","success");
+    const message=[
+      "HABARI POPULAR GAINS, NAOMBA KUAGIZA:",
+      "Oda: "+result.order.id,
+      "Jina: "+(customerName||"—"),
+      "Namba ya kupokea: "+phone,
+      "Mtandao: "+network,
+      "Kifurushi: "+bundle,
+      "Bei: "+formatPrice(chosen.price),
+      "Njia ya malipo: "+payment.name,
+      "Jina la mpokeaji: "+paymentSettings.recipientName,
+      "Namba ya malipo: "+payment.number,
+      "Nimeambatanisha picha ya risiti."
+    ].join("\n");
 
+    showMessage("Oda imehifadhiwa. Fungua sehemu ya kushare picha ya risiti.","success");
+
+    if(navigator.share&&navigator.canShare){
+      try{
+        const shareData={
+          title:"Popular Gains Africa - Risiti ya malipo",
+          text:message,
+          files:[receipt]
+        };
+
+        if(navigator.canShare({files:[receipt]})){
+          await navigator.share(shareData);
+          submitBtn.textContent="ODA IMEHIFADHIWA";
+          return;
+        }
+      }catch(error){
+        if(error.name==="AbortError"){
+          showMessage("Oda imehifadhiwa lakini hujatuma risiti. Unaweza kuendelea WhatsApp na kuambatanisha picha.","error");
+        }
+      }
+    }
+
+    showMessage("Oda imehifadhiwa. WhatsApp itafunguka; ambatanisha picha ya risiti kutoka Gallery kisha bonyeza Send.","success");
     window.location.href=result.whatsappUrl;
+
   }catch(error){
     showMessage(error.message||"Hitilafu imetokea. Jaribu tena.","error");
     submitBtn.disabled=false;
-    submitBtn.textContent="WEKA ODA NA ENDELEA WHATSAPP";
+    submitBtn.textContent="TUMA ODA NA RISITI WHATSAPP";
   }
 });
 
 loadCatalog();
+loadPaymentSettings();
 
 /* INSTALL PGA CUSTOMER APP */
 let installPrompt=null;
