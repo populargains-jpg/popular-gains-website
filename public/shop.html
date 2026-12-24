@@ -3,9 +3,15 @@
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PGA Shop">
+<meta name="description" content="Nunua vifurushi vya internet kupitia Popular Gains Africa.">
+<link rel="manifest" href="/shop.webmanifest">
+<link rel="apple-touch-icon" href="/pga-icon-192.png">
 <title>PGA Shop | Popular Gains Africa</title>
+
 <style>
 :root{--bg:#050b0d;--panel:#102326;--teal:#00d6c2;--gold:#f6b934;--white:#f6fbfa;--muted:#a8bcba;--line:rgba(0,214,194,.2)}
 *{box-sizing:border-box}
@@ -35,13 +41,15 @@ button{cursor:pointer;font:inherit}
 .bundle strong{display:block;color:var(--gold);margin:5px 0}
 .bundle button{width:100%;padding:8px;border-radius:20px;border:1px solid var(--line);background:transparent;color:white;font-weight:800}
 .muted{color:var(--muted);font-size:13px}
-.message{padding:12px;border-radius:10px;margin-top:12px;display:none}
+.message{padding:12px;border-radius:10px;margin-top:12px;display:none;overflow-wrap:anywhere}
 .error{background:#401b1b;color:#ffdada}
 .success{background:#123b28;color:#caffdc}
+.install{display:none;width:100%;padding:13px;border:1px solid var(--gold);border-radius:30px;background:#17251f;color:var(--gold);font-weight:900;margin-top:12px}
 footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
 footer b{color:var(--gold)}
 </style>
 </head>
+
 <body>
 <div class="top"></div>
 <header>
@@ -54,6 +62,7 @@ footer b{color:var(--gold)}
     <div style="color:var(--gold);font-weight:900;letter-spacing:2px">BANDO & ONLINE BUSINESS</div>
     <h1>Karibu <span>PGA Shop</span></h1>
     <p>Chagua mtandao, pata kifurushi chako na agiza kwa urahisi.</p>
+    <button class="install" id="installBtn">INSTALL PGA CUSTOMER APP</button>
   </section>
 
   <section class="panel">
@@ -116,193 +125,202 @@ footer b{color:var(--gold)}
 </footer>
 
 <script>
-const cards = document.getElementById("bundleCards");
-const networkSelect = document.getElementById("network");
-const bundleSelect = document.getElementById("bundle");
-const priceInfo = document.getElementById("priceInfo");
-const feedback = document.getElementById("feedback");
-const submitBtn = document.getElementById("submitBtn");
+const cards=document.getElementById("bundleCards");
+const networkSelect=document.getElementById("network");
+const bundleSelect=document.getElementById("bundle");
+const priceInfo=document.getElementById("priceInfo");
+const feedback=document.getElementById("feedback");
+const submitBtn=document.getElementById("submitBtn");
 
-let catalog = [];
-let selectedNetwork = "";
+let catalog=[];
+let selectedNetwork="";
 
-function showMessage(message, type) {
-  feedback.textContent = message;
-  feedback.className = "message " + type;
-  feedback.style.display = "block";
+function showMessage(message,type){
+  feedback.textContent=message;
+  feedback.className="message "+type;
+  feedback.style.display="block";
 }
 
-function formatPrice(price) {
-  return "TSh " + Number(price).toLocaleString("en-US");
+function formatPrice(price){
+  return "TSh "+Number(price).toLocaleString("en-US");
 }
 
-function updateBundleOptions() {
-  const network = networkSelect.value;
-  const items = catalog.filter(x => x.network === network);
+function updateBundleOptions(){
+  const items=catalog.filter(x=>x.network===networkSelect.value);
+  bundleSelect.innerHTML='<option value="">Chagua kifurushi</option>';
 
-  bundleSelect.innerHTML = '<option value="">Chagua kifurushi</option>';
-
-  items.forEach(item => {
-    const option = document.createElement("option");
-    option.value = item.bundle;
-    option.textContent = item.bundle + " — " + formatPrice(item.price);
+  items.forEach(item=>{
+    const option=document.createElement("option");
+    option.value=item.bundle;
+    option.textContent=item.bundle+" — "+formatPrice(item.price);
     bundleSelect.appendChild(option);
   });
 
-  priceInfo.textContent = "Bei itaonekana baada ya kuchagua kifurushi.";
+  priceInfo.textContent="Bei itaonekana baada ya kuchagua kifurushi.";
 }
 
-function renderCatalog() {
-  const items = selectedNetwork
-    ? catalog.filter(x => x.network === selectedNetwork)
-    : catalog;
+function renderCatalog(){
+  const items=selectedNetwork?catalog.filter(x=>x.network===selectedNetwork):catalog;
+  cards.innerHTML="";
 
-  cards.innerHTML = "";
-
-  if (!items.length) {
-    cards.textContent = "Hakuna vifurushi vilivyopatikana kwa sasa.";
+  if(!items.length){
+    cards.textContent="Hakuna vifurushi vilivyopatikana kwa sasa.";
     return;
   }
 
-  items.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "bundle";
+  items.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="bundle";
 
-    const network = document.createElement("b");
-    network.textContent = item.network;
+    const network=document.createElement("b");
+    network.textContent=item.network;
 
-    const bundle = document.createElement("div");
-    bundle.textContent = item.bundle;
+    const bundle=document.createElement("div");
+    bundle.textContent=item.bundle;
 
-    const price = document.createElement("strong");
-    price.textContent = formatPrice(item.price);
+    const price=document.createElement("strong");
+    price.textContent=formatPrice(item.price);
 
-    const button = document.createElement("button");
-    button.textContent = "Chagua";
-    button.type = "button";
+    const button=document.createElement("button");
+    button.textContent="Chagua";
+    button.type="button";
 
-    button.onclick = () => {
-      networkSelect.value = item.network;
+    button.onclick=()=>{
+      networkSelect.value=item.network;
+      selectedNetwork=item.network;
+      document.querySelectorAll("[data-network]").forEach(x=>
+        x.classList.toggle("active",x.dataset.network===selectedNetwork)
+      );
       updateBundleOptions();
-      bundleSelect.value = item.bundle;
+      bundleSelect.value=item.bundle;
       updatePrice();
       document.getElementById("orderPanel").scrollIntoView({behavior:"smooth"});
     };
 
-    card.append(network, bundle, price, button);
+    card.append(network,bundle,price,button);
     cards.appendChild(card);
   });
 }
 
-function updatePrice() {
-  const item = catalog.find(x =>
-    x.network === networkSelect.value &&
-    x.bundle === bundleSelect.value
-  );
-
-  priceInfo.textContent = item
-    ? "Bei ya oda yako: " + formatPrice(item.price)
-    : "Bei itaonekana baada ya kuchagua kifurushi.";
+function updatePrice(){
+  const item=catalog.find(x=>x.network===networkSelect.value&&x.bundle===bundleSelect.value);
+  priceInfo.textContent=item?"Bei ya oda yako: "+formatPrice(item.price):"Bei itaonekana baada ya kuchagua kifurushi.";
 }
 
-async function loadCatalog() {
-  try {
-    const response = await fetch("/api/bundles", {cache:"no-store"});
-    if (!response.ok) throw new Error("Imeshindikana kupata bei.");
+async function loadCatalog(){
+  try{
+    const response=await fetch("/api/bundles",{cache:"no-store"});
+    if(!response.ok)throw new Error();
 
-    const data = await response.json();
-    catalog = Array.isArray(data) ? data : [];
+    const data=await response.json();
+    catalog=Array.isArray(data)?data:[];
 
-    document.getElementById("catalogInfo").textContent =
-      catalog.length ? "Chagua kifurushi unachotaka." : "Hakuna vifurushi vilivyowekwa kwa sasa.";
+    document.getElementById("catalogInfo").textContent=
+      catalog.length?"Chagua kifurushi unachotaka.":"Hakuna vifurushi vilivyowekwa kwa sasa.";
 
     renderCatalog();
     updateBundleOptions();
-  } catch (error) {
-    document.getElementById("catalogInfo").textContent =
-      "Imeshindikana kupakia bei. Tafadhali refresh ukurasa.";
+  }catch(error){
+    document.getElementById("catalogInfo").textContent="Imeshindikana kupakia bei. Tafadhali refresh ukurasa.";
   }
 }
 
-document.querySelectorAll("[data-network]").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedNetwork = button.dataset.network;
-
-    document.querySelectorAll("[data-network]").forEach(x =>
-      x.classList.toggle("active", x === button)
-    );
-
-    networkSelect.value = selectedNetwork;
+document.querySelectorAll("[data-network]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedNetwork=button.dataset.network;
+    document.querySelectorAll("[data-network]").forEach(x=>x.classList.toggle("active",x===button));
+    networkSelect.value=selectedNetwork;
     updateBundleOptions();
     renderCatalog();
   });
 });
 
-networkSelect.addEventListener("change", () => {
-  selectedNetwork = networkSelect.value;
-  document.querySelectorAll("[data-network]").forEach(button =>
-    button.classList.toggle("active", button.dataset.network === selectedNetwork)
+networkSelect.addEventListener("change",()=>{
+  selectedNetwork=networkSelect.value;
+  document.querySelectorAll("[data-network]").forEach(button=>
+    button.classList.toggle("active",button.dataset.network===selectedNetwork)
   );
   updateBundleOptions();
   renderCatalog();
 });
 
-bundleSelect.addEventListener("change", updatePrice);
+bundleSelect.addEventListener("change",updatePrice);
 
-document.getElementById("orderForm").addEventListener("submit", async event => {
+document.getElementById("orderForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const network = networkSelect.value;
-  const bundle = bundleSelect.value;
-  const phone = document.getElementById("phone").value.trim();
-  const customerName = document.getElementById("customerName").value.trim();
+  const network=networkSelect.value;
+  const bundle=bundleSelect.value;
+  const phone=document.getElementById("phone").value.trim();
+  const customerName=document.getElementById("customerName").value.trim();
 
-  if (!network || !bundle || !phone) {
-    showMessage("Tafadhali jaza taarifa zote zinazohitajika.", "error");
+  if(!network||!bundle||!phone){
+    showMessage("Tafadhali jaza taarifa zote zinazohitajika.","error");
     return;
   }
 
-  const chosen = catalog.find(x =>
-    x.network === network && x.bundle === bundle
-  );
-
-  if (!chosen) {
-    showMessage("Kifurushi hakipo. Tafadhali refresh ukurasa.", "error");
+  const chosen=catalog.find(x=>x.network===network&&x.bundle===bundle);
+  if(!chosen){
+    showMessage("Kifurushi hakipo. Tafadhali refresh ukurasa.","error");
     return;
   }
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "INAHIFADHI ODA...";
+  submitBtn.disabled=true;
+  submitBtn.textContent="INAHIFADHI ODA...";
 
-  try {
-    const response = await fetch("/api/orders", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({network, bundle, phone, customerName})
+  try{
+    const response=await fetch("/api/orders",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({network,bundle,phone,customerName})
     });
 
-    const result = await response.json();
+    const result=await response.json();
 
-    if (!response.ok || !result.ok) {
-      throw new Error(result.error || "Oda haikuhifadhiwa.");
-    }
+    if(!response.ok||!result.ok)throw new Error(result.error||"Oda haikuhifadhiwa.");
 
-    showMessage(
-      "Oda imehifadhiwa! Namba ya oda: " + result.order.id +
-      ". WhatsApp inafunguka sasa. Bonyeza Send kukamilisha.",
-      "success"
-    );
+    showMessage("Oda imehifadhiwa! Namba ya oda: "+result.order.id+". WhatsApp inafunguka sasa. Bonyeza Send kukamilisha.","success");
 
-    window.location.href = result.whatsappUrl;
-
-  } catch (error) {
-    showMessage(error.message || "Hitilafu imetokea. Jaribu tena.", "error");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "WEKA ODA NA ENDELEA WHATSAPP";
+    window.location.href=result.whatsappUrl;
+  }catch(error){
+    showMessage(error.message||"Hitilafu imetokea. Jaribu tena.","error");
+    submitBtn.disabled=false;
+    submitBtn.textContent="WEKA ODA NA ENDELEA WHATSAPP";
   }
 });
 
 loadCatalog();
+
+/* INSTALL PGA CUSTOMER APP */
+let installPrompt=null;
+const installBtn=document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt=event;
+  installBtn.style.display="block";
+});
+
+installBtn.addEventListener("click",async()=>{
+  if(!installPrompt)return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt=null;
+  installBtn.style.display="none";
+});
+
+window.addEventListener("appinstalled",()=>{
+  installBtn.style.display="none";
+});
+
+/* REGISTER CUSTOMER APP SERVICE WORKER */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("/shop-sw.js").catch(error=>{
+      console.error("Service worker registration failed",error);
+    });
+  });
+}
 </script>
 </body>
 </html>
