@@ -11,6 +11,10 @@
     {
       "binding": "BUNDLES",
       "id": "4e1fd98dceb74f2095c0fe3c916908ba"
+    },
+    {
+      "binding": "ORDERS",
+      "id": "45b1de6d869441f5a5747dfbb7069b7f"
     }
   ]
 }
