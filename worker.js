@@ -1,5 +1,8 @@
+
 const COOKIE_NAME = "pg_admin_session";
 const SESSION_TTL = 60 * 60 * 8;
+const ALLOWED_NETWORKS = ["Vodacom", "Yas", "Airtel", "Halotel"];
+const ORDER_LIMIT = 500;
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -109,7 +112,21 @@ async function readBundles(env) {
   if (!raw) return [];
 
   try {
-    return JSON.parse(raw);
+    const items = JSON.parse(raw);
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+}
+
+async function readOrders(env) {
+  const raw = await env.ORDERS.get("orders");
+
+  if (!raw) return [];
+
+  try {
+    const orders = JSON.parse(raw);
+    return Array.isArray(orders) ? orders : [];
   } catch {
     return [];
   }
@@ -125,7 +142,7 @@ async function requireAdmin(request, env) {
 async function api(request, env) {
   const url = new URL(request.url);
 
-  // TEMPORARY CONFIGURATION TEST
+  // CONFIGURATION CHECK
   if (
     url.pathname === "/api/config-check" &&
     request.method === "GET"
@@ -133,10 +150,12 @@ async function api(request, env) {
     return json({
       adminPassword: Boolean(env.ADMIN_PASSWORD),
       sessionSecret: Boolean(env.SESSION_SECRET),
-      bundles: Boolean(env.BUNDLES)
+      bundles: Boolean(env.BUNDLES),
+      orders: Boolean(env.ORDERS)
     });
   }
 
+  // PUBLIC BUNDLE LIST
   if (
     url.pathname === "/api/bundles" &&
     request.method === "GET"
@@ -148,6 +167,7 @@ async function api(request, env) {
     );
   }
 
+  // ADMIN LOGIN
   if (
     url.pathname === "/api/login" &&
     request.method === "POST"
@@ -192,6 +212,7 @@ async function api(request, env) {
     );
   }
 
+  // ADMIN LOGOUT
   if (
     url.pathname === "/api/logout" &&
     request.method === "POST"
@@ -203,6 +224,7 @@ async function api(request, env) {
     );
   }
 
+  // CHECK ADMIN SESSION
   if (
     url.pathname === "/api/admin/session" &&
     request.method === "GET"
@@ -212,6 +234,185 @@ async function api(request, env) {
     });
   }
 
+  // SAVE CUSTOMER ORDER
+  if (
+    url.pathname === "/api/orders" &&
+    request.method === "POST"
+  ) {
+    if (!env.ORDERS || !env.BUNDLES) {
+      return json(
+        { error: "Order storage is not configured." },
+        503
+      );
+    }
+
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Taarifa za oda si sahihi." }, 400);
+    }
+
+    const network = String(body.network || "").trim();
+    const bundle = String(body.bundle || "").trim();
+    const phone = String(body.phone || "").replace(/[\s()-]/g, "");
+    const customerName = String(body.customerName || "").trim().slice(0, 60);
+
+    if (
+      !ALLOWED_NETWORKS.includes(network) ||
+      !bundle ||
+      bundle.length > 40 ||
+      !/^\+?[0-9]{7,15}$/.test(phone)
+    ) {
+      return json(
+        { error: "Kagua mtandao, kifurushi na namba ya simu." },
+        400
+      );
+    }
+
+    // Confirm bundle and price from the official catalog
+    const catalog = await readBundles(env);
+
+    const selected = catalog.find(item =>
+      item.network === network &&
+      item.bundle === bundle
+    );
+
+    if (!selected) {
+      return json(
+        { error: "Kifurushi hakipatikani tena. Refresh ukurasa ujaribu tena." },
+        409
+      );
+    }
+
+    const orders = await readOrders(env);
+
+    const order = {
+      id: crypto.randomUUID(),
+      customerName,
+      phone,
+      network,
+      bundle,
+      price: Number(selected.price),
+      status: "Pending",
+      createdAt: new Date().toISOString()
+    };
+
+    orders.unshift(order);
+
+    await env.ORDERS.put(
+      "orders",
+      JSON.stringify(orders.slice(0, ORDER_LIMIT))
+    );
+
+    const message = [
+      "HABARI POPULAR GAINS, NAOMBA KUAGIZA:",
+      "Oda: " + order.id,
+      "Jina: " + (customerName || "—"),
+      "Namba ya kupokea: " + phone,
+      "Mtandao: " + network,
+      "Kifurushi: " + bundle,
+      "Bei: TSh " + order.price.toLocaleString("en-US")
+    ].join("\n");
+
+    return json({
+      ok: true,
+      order: {
+        id: order.id,
+        status: order.status,
+        price: order.price
+      },
+      whatsappUrl:
+        "https://wa.me/255675732757?text=" +
+        encodeURIComponent(message)
+    });
+  }
+
+  // ADMIN: VIEW ALL ORDERS
+  if (
+    url.pathname === "/api/admin/orders" &&
+    request.method === "GET"
+  ) {
+    if (!await requireAdmin(request, env)) {
+      return json(
+        { error: "Tafadhali ingia tena." },
+        401
+      );
+    }
+
+    if (!env.ORDERS) {
+      return json(
+        { error: "Orders KV binding is missing." },
+        503
+      );
+    }
+
+    return json(await readOrders(env));
+  }
+
+  // ADMIN: CHANGE ORDER STATUS
+  if (
+    url.pathname === "/api/admin/orders" &&
+    request.method === "PATCH"
+  ) {
+    if (!await requireAdmin(request, env)) {
+      return json(
+        { error: "Tafadhali ingia tena." },
+        401
+      );
+    }
+
+    if (!env.ORDERS) {
+      return json(
+        { error: "Orders KV binding is missing." },
+        503
+      );
+    }
+
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Data si sahihi." }, 400);
+    }
+
+    const id = String(body.id || "");
+    const status = String(body.status || "");
+
+    if (
+      !id ||
+      !["Pending", "Processing", "Completed", "Cancelled"].includes(status)
+    ) {
+      return json(
+        { error: "Oda au status si sahihi." },
+        400
+      );
+    }
+
+    const orders = await readOrders(env);
+    const index = orders.findIndex(item => item.id === id);
+
+    if (index < 0) {
+      return json({ error: "Oda haijapatikana." }, 404);
+    }
+
+    orders[index].status = status;
+    orders[index].updatedAt = new Date().toISOString();
+
+    await env.ORDERS.put(
+      "orders",
+      JSON.stringify(orders)
+    );
+
+    return json({
+      ok: true,
+      order: orders[index]
+    });
+  }
+
+  // SAVE BUNDLE CATALOG
   if (
     url.pathname === "/api/admin/bundles" &&
     request.method === "PUT"
@@ -249,7 +450,7 @@ async function api(request, env) {
       const price = Number(item.price);
 
       if (
-        !["Vodacom", "Yas", "Airtel", "Halotel"].includes(network) ||
+        !ALLOWED_NETWORKS.includes(network) ||
         !bundle ||
         bundle.length > 40 ||
         !Number.isFinite(price) ||
