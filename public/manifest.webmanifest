@@ -1,0 +1,20 @@
+{
+  "id": "/manager.html",
+  "name": "PGA - Popular Gains Manager",
+  "short_name": "PGA",
+  "description": "Manage Popular Gains bundles and prices",
+  "start_url": "/manager.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050b0d",
+  "theme_color": "#050b0d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/pga-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
