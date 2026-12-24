@@ -26,21 +26,17 @@ function safeEqual(a, b) {
   if (aa.length !== bb.length) return false;
 
   let diff = 0;
-
   for (let i = 0; i < aa.length; i++) {
     diff |= aa[i] ^ bb[i];
   }
-
   return diff === 0;
 }
 
 function b64url(bytes) {
   let s = "";
-
   for (const b of new Uint8Array(bytes)) {
     s += String.fromCharCode(b);
   }
-
   return btoa(s)
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
@@ -67,11 +63,9 @@ async function sign(value, secret) {
 
 async function makeSession(secret, ttl) {
   const exp = Math.floor(Date.now() / 1000) + ttl;
-
   const payload = b64url(
     new TextEncoder().encode(JSON.stringify({ exp }))
   );
-
   return `${payload}.${await sign(payload, secret)}`;
 }
 
@@ -86,7 +80,6 @@ async function validSession(request, secret, cookieName) {
   if (!match || !secret) return false;
 
   let token;
-
   try {
     token = decodeURIComponent(
       match.slice(cookieName.length + 1)
@@ -96,7 +89,6 @@ async function validSession(request, secret, cookieName) {
   }
 
   const parts = token.split(".");
-
   if (parts.length !== 2) return false;
 
   if (!safeEqual(parts[1], await sign(parts[0], secret))) {
@@ -150,7 +142,6 @@ async function requireAgent(request, env) {
 // CUSTOMER CATALOG
 async function readBundles(env) {
   const raw = await env.BUNDLES.get("catalog");
-
   if (!raw) return [];
 
   try {
@@ -164,7 +155,6 @@ async function readBundles(env) {
 // SEPARATE AGENT CATALOG
 async function readAgentBundles(env) {
   const raw = await env.BUNDLES.get("agent_catalog");
-
   if (!raw) return [];
 
   try {
@@ -177,7 +167,6 @@ async function readAgentBundles(env) {
 
 async function readOrders(env) {
   const raw = await env.ORDERS.get("orders");
-
   if (!raw) return [];
 
   try {
@@ -230,7 +219,6 @@ function validateCatalog(items) {
 
 async function saveOrder(env, order) {
   const orders = await readOrders(env);
-
   orders.unshift(order);
 
   await env.ORDERS.put(
@@ -278,7 +266,6 @@ async function api(request, env) {
     }
 
     let body;
-
     try {
       body = await request.json();
     } catch {
@@ -343,7 +330,6 @@ async function api(request, env) {
     }
 
     let body;
-
     try {
       body = await request.json();
     } catch {
@@ -431,7 +417,6 @@ async function api(request, env) {
     }
 
     let body;
-
     try {
       body = await request.json();
     } catch {
@@ -458,7 +443,6 @@ async function api(request, env) {
     }
 
     const catalog = await readBundles(env);
-
     const selected = catalog.find(item =>
       item.network === network &&
       item.bundle === bundle
@@ -524,7 +508,6 @@ async function api(request, env) {
     }
 
     let body;
-
     try {
       body = await request.json();
     } catch {
@@ -551,7 +534,6 @@ async function api(request, env) {
     }
 
     const catalog = await readAgentBundles(env);
-
     const selected = catalog.find(item =>
       item.network === network &&
       item.bundle === bundle
@@ -638,7 +620,6 @@ async function api(request, env) {
     }
 
     let body;
-
     try {
       body = await request.json();
     } catch {
@@ -679,6 +660,25 @@ async function api(request, env) {
     });
   }
 
+  // ADMIN: VIEW AGENT BUNDLE CATALOG
+  if (path === "/api/admin/agent-bundles" && method === "GET") {
+    if (!await requireAdmin(request, env)) {
+      return json(
+        { error: "Tafadhali ingia tena." },
+        401
+      );
+    }
+
+    if (!env.BUNDLES) {
+      return json(
+        { error: "Agent price storage is missing." },
+        503
+      );
+    }
+
+    return json(await readAgentBundles(env));
+  }
+
   // ADMIN: SAVE CUSTOMER BUNDLE CATALOG
   if (path === "/api/admin/bundles" && method === "PUT") {
     if (!await requireAdmin(request, env)) {
@@ -693,7 +693,6 @@ async function api(request, env) {
     }
 
     let items;
-
     try {
       items = await request.json();
     } catch {
@@ -701,7 +700,6 @@ async function api(request, env) {
     }
 
     const result = validateCatalog(items);
-
     if (!result.ok) {
       return json({ error: result.error }, 400);
     }
@@ -734,7 +732,6 @@ async function api(request, env) {
     }
 
     let items;
-
     try {
       items = await request.json();
     } catch {
@@ -742,7 +739,6 @@ async function api(request, env) {
     }
 
     const result = validateCatalog(items);
-
     if (!result.ok) {
       return json({ error: result.error }, 400);
     }
