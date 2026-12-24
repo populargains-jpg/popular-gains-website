@@ -9,208 +9,73 @@
 
 <style>
 :root {
-  --bg:#071314;
-  --panel:#102324;
-  --gold:#d8b45c;
-  --text:#f5f5ed;
-  --muted:#a9b8b3;
-  --green:#25c58a;
-  --red:#ff7777;
+  --bg:#071314;--panel:#102324;--gold:#d8b45c;
+  --text:#f5f5ed;--muted:#a9b8b3;--green:#25c58a;
   --border:rgba(255,255,255,.1);
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-header {
-  padding:24px 15px;
-  text-align:center;
-  background:#09191a;
-  border-bottom:1px solid var(--border);
-}
-.logo {
-  color:var(--gold);
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-header p {
-  color:var(--muted);
-  font-size:12px;
-  margin:8px 0 0;
-}
-main {
-  width:min(100% - 28px,500px);
-  margin:25px auto;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px;
-  margin-bottom:17px;
-}
-h2 {margin:0 0 9px;font-size:21px}
-.sub {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin:0 0 18px;
-}
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:16px 0 7px;
-}
-input,select {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:#08191a;
-  color:var(--text);
-  font-size:15px;
-  outline:none;
-}
-input:focus,select:focus {border-color:var(--gold)}
-button {
-  width:100%;
-  padding:15px;
-  margin-top:17px;
-  border:0;
-  border-radius:10px;
-  background:var(--gold);
-  color:#101616;
-  font-size:15px;
-  font-weight:900;
-  cursor:pointer;
-}
-button:disabled {opacity:.55;cursor:not-allowed}
-.secondary {
-  background:#172d2d;
-  color:var(--text);
-  border:1px solid var(--border);
-}
-.hidden {display:none!important}
-.notice {
-  padding:12px;
-  border-radius:10px;
-  background:#172b2a;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-  margin:14px 0;
-}
-.message {
-  display:none;
-  padding:12px;
-  border-radius:10px;
-  margin-top:14px;
-  font-size:13px;
-  line-height:1.5;
-}
-.error {display:block;background:#391e22;color:#ffaaaa}
-.success {display:block;background:#123a2d;color:#a4f0ce}
-.price {
-  padding:17px;
-  background:#091a1b;
-  border:1px solid rgba(216,180,92,.3);
-  border-radius:12px;
-  margin-top:16px;
-}
-.price small {color:var(--muted)}
-.price strong {
-  display:block;
-  font-size:25px;
-  color:var(--gold);
-  margin-top:6px;
-}
-.topline {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.pill {
-  color:var(--green);
-  font-size:11px;
-  font-weight:bold;
-  border:1px solid rgba(37,197,138,.3);
-  padding:6px 9px;
-  border-radius:30px;
-}
-footer {
-  text-align:center;
-  color:#82918b;
-  padding:20px;
-  font-size:12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:24px 15px;text-align:center;background:#09191a;border-bottom:1px solid var(--border)}
+.logo{color:var(--gold);font-size:23px;font-weight:900;letter-spacing:2px}
+header p{color:var(--muted);font-size:12px;margin:8px 0 0}
+main{width:min(100% - 28px,500px);margin:25px auto}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:17px}
+h2{margin:0 0 9px;font-size:21px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:bold;margin:16px 0 7px}
+input,select{width:100%;padding:14px;border:1px solid var(--border);border-radius:10px;background:#08191a;color:var(--text);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+button{width:100%;padding:15px;margin-top:17px;border:0;border-radius:10px;background:var(--gold);color:#101616;font-size:15px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#172d2d;color:var(--text);border:1px solid var(--border)}
+.hidden{display:none!important}
+.notice{padding:12px;border-radius:10px;background:#172b2a;color:var(--muted);font-size:13px;line-height:1.5;margin:14px 0}
+.message{display:none;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.5}
+.error{display:block;background:#391e22;color:#ffaaaa}
+.success{display:block;background:#123a2d;color:#a4f0ce}
+.price{padding:17px;background:#091a1b;border:1px solid rgba(216,180,92,.3);border-radius:12px;margin-top:16px}
+.price small{color:var(--muted)}
+.price strong{display:block;font-size:25px;color:var(--gold);margin-top:6px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{color:var(--green);font-size:11px;font-weight:bold;border:1px solid rgba(37,197,138,.3);padding:6px 9px;border-radius:30px}
+.payment-box{background:#091a1b;border:1px solid rgba(216,180,92,.3);border-radius:12px;padding:14px;margin-top:12px;font-size:13px;line-height:1.8}
+.payment-box strong{color:var(--gold)}
+#receiptPreview{width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:12px;background:#08191a}
+footer{text-align:center;color:#82918b;padding:20px;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">POPULAR GAINS AFRICA</div>
   <p>AGENT SHOP • Your business, your opportunity</p>
 </header>
 
 <main>
-
   <section class="card" id="loginCard">
     <h2>Agent Login</h2>
-    <p class="sub">
-      Karibu kwenye mfumo wa mawakala wa Popular Gains Africa.
-      Ingiza Agent Password ili kuendelea.
-    </p>
-
+    <p class="sub">Karibu kwenye mfumo wa mawakala wa Popular Gains Africa. Ingiza Agent Password ili kuendelea.</p>
     <form id="loginForm">
       <label>Agent Password</label>
-      <input
-        id="agentPassword"
-        type="password"
-        placeholder="Ingiza Agent Password"
-        autocomplete="current-password"
-        required
-      >
-      <button id="loginButton" type="submit">
-        INGIA KWENYE SHOP
-      </button>
+      <input id="agentPassword" type="password" placeholder="Ingiza Agent Password" autocomplete="current-password" required>
+      <button id="loginButton" type="submit">INGIA KWENYE SHOP</button>
     </form>
-
     <div id="loginMessage" class="message"></div>
   </section>
 
   <section class="card hidden" id="shopCard">
-
     <div class="topline">
       <h2>Agent Shop</h2>
       <span class="pill">AGENT ACCESS</span>
     </div>
 
-    <p class="sub">
-      Chagua mtandao na kifurushi. Bei zinazoonekana hapa ni bei maalumu za agents.
-    </p>
+    <p class="sub">Chagua mtandao na kifurushi. Bei zinazoonekana hapa ni bei maalumu za agents.</p>
 
-    <div class="notice">
-      Tafadhali hakikisha umechagua kifurushi na namba sahihi kabla ya kutuma oda.
-    </div>
+    <div class="notice">Tafadhali hakikisha umechagua kifurushi na namba sahihi kabla ya kutuma oda.</div>
 
     <form id="orderForm">
-
       <label>Jina lako la Agent</label>
-      <input
-        id="agentName"
-        type="text"
-        maxlength="60"
-        placeholder="Ingiza jina lako"
-        required
-      >
+      <input id="agentName" type="text" maxlength="60" placeholder="Ingiza jina lako" required>
 
       <label>Mtandao</label>
       <select id="network" required>
@@ -232,26 +97,29 @@ footer {
       </div>
 
       <label>Namba ya simu ya kupokea kifurushi</label>
-      <input
-        id="phone"
-        type="tel"
-        inputmode="tel"
-        placeholder="Mfano: 0712345678"
-        required
-      >
+      <input id="phone" type="tel" inputmode="tel" placeholder="Mfano: 0712345678" required>
 
-      <button id="orderButton" type="submit">
-        TUMA ODA
-      </button>
+      <label>Njia ya malipo</label>
+      <select id="paymentMethod" required>
+        <option value="">Inapakia njia za malipo...</option>
+      </select>
+
+      <div class="payment-box" id="paymentDetails">
+        Chagua njia ya malipo ili kuona namba ya kutuma pesa.
+      </div>
+
+      <label>Pakia picha ya risiti ya malipo</label>
+      <input id="receipt" type="file" accept="image/*" capture="environment" required>
+      <div class="notice">Pakia picha inayoonyesha uthibitisho wa malipo. Picha lazima iwe chini ya 8MB.</div>
+      <img id="receiptPreview" class="hidden" alt="Picha ya risiti">
+
+      <button id="orderButton" type="submit">TUMA ODA</button>
     </form>
 
     <div id="orderMessage" class="message"></div>
 
-    <button class="secondary" id="logoutButton" type="button">
-      TOKA KWENYE ACCOUNT
-    </button>
+    <button class="secondary" id="logoutButton" type="button">TOKA KWENYE ACCOUNT</button>
   </section>
-
 </main>
 
 <footer>
@@ -263,12 +131,14 @@ footer {
 const $ = id => document.getElementById(id);
 
 let agentBundles = [];
+let paymentSettings = null;
+let selectedReceipt = null;
 
 function money(value) {
   return "TSh " + Number(value).toLocaleString("en-US");
 }
 
-function message(element, text, type) {
+function message(element,text,type) {
   element.className = "message " + type;
   element.textContent = text;
 }
@@ -278,18 +148,17 @@ function clearMessage(element) {
   element.textContent = "";
 }
 
-async function api(path, options = {}) {
-  const response = await fetch(path, {
-    credentials: "same-origin",
+async function api(path,options={}) {
+  const response = await fetch(path,{
+    credentials:"same-origin",
     ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {})
+    headers:{
+      "Content-Type":"application/json",
+      ...(options.headers||{})
     }
   });
 
   let data;
-
   try {
     data = await response.json();
   } catch {
@@ -297,7 +166,7 @@ async function api(path, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(data.error || "Kuna tatizo. Jaribu tena.");
+    throw new Error(data.error||"Kuna tatizo. Jaribu tena.");
   }
 
   return data;
@@ -315,33 +184,80 @@ function showShop() {
 
 async function loadBundles() {
   const data = await api("/api/agent-bundles");
-
-  if (!Array.isArray(data)) {
-    throw new Error("Orodha ya bei haijasomeka.");
-  }
-
+  if (!Array.isArray(data)) throw new Error("Orodha ya bei haijasomeka.");
   agentBundles = data;
   showShop();
   updateBundles();
 }
 
+async function loadPaymentSettings() {
+  const data = await api("/api/payment-settings");
+
+  if (!data || !Array.isArray(data.methods)) {
+    throw new Error("Njia za malipo hazijasomeka.");
+  }
+
+  paymentSettings = data;
+
+  const select = $("paymentMethod");
+  select.innerHTML = '<option value="">Chagua njia ya malipo</option>';
+
+  const enabled = data.methods.filter(item => item.enabled === true);
+
+  enabled.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    select.appendChild(option);
+  });
+
+  if (!enabled.length) {
+    select.innerHTML = '<option value="">Hakuna njia ya malipo kwa sasa</option>';
+  }
+
+  updatePaymentDetails();
+}
+
+function updatePaymentDetails() {
+  const method = paymentSettings?.methods.find(item =>
+    item.id === $("paymentMethod").value && item.enabled === true
+  );
+
+  if (!method) {
+    $("paymentDetails").textContent =
+      "Chagua njia ya malipo ili kuona namba ya kutuma pesa.";
+    return;
+  }
+
+  $("paymentDetails").innerHTML = "";
+
+  const lines = [
+    ["Njia ya malipo",method.name],
+    ["Jina la mpokeaji",paymentSettings.recipientName],
+    ["Namba ya malipo",method.number]
+  ];
+
+  lines.forEach(([label,value]) => {
+    const line = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(value));
+    $("paymentDetails").appendChild(line);
+  });
+}
+
 function updateBundles() {
   const network = $("network").value;
   const select = $("bundle");
-
   select.innerHTML = "";
 
   const first = document.createElement("option");
   first.value = "";
-  first.textContent = network
-    ? "Chagua kifurushi"
-    : "Chagua kwanza mtandao";
-
+  first.textContent = network ? "Chagua kifurushi" : "Chagua kwanza mtandao";
   select.appendChild(first);
 
-  const available = agentBundles.filter(item =>
-    item.network === network
-  );
+  const available = agentBundles.filter(item => item.network === network);
 
   available.forEach(item => {
     const option = document.createElement("option");
@@ -359,45 +275,69 @@ function updateBundles() {
   $("price").textContent = "TSh 0";
 }
 
-$("network").addEventListener("change", updateBundles);
+$("network").addEventListener("change",updateBundles);
+$("paymentMethod").addEventListener("change",updatePaymentDetails);
 
-$("bundle").addEventListener("change", function() {
-  const selected = agentBundles.find(item =>
-    String(item.id) === this.value
-  );
-
-  $("price").textContent = selected
-    ? money(selected.price)
-    : "TSh 0";
+$("bundle").addEventListener("change",function() {
+  const selected = agentBundles.find(item => String(item.id) === this.value);
+  $("price").textContent = selected ? money(selected.price) : "TSh 0";
 });
 
-$("loginForm").addEventListener("submit", async function(event) {
+$("receipt").addEventListener("change",function() {
+  clearMessage($("orderMessage"));
+  selectedReceipt = this.files && this.files[0] ? this.files[0] : null;
+
+  if (!selectedReceipt) {
+    $("receiptPreview").classList.add("hidden");
+    return;
+  }
+
+  if (!selectedReceipt.type.startsWith("image/")) {
+    selectedReceipt = null;
+    this.value = "";
+    $("receiptPreview").classList.add("hidden");
+    message($("orderMessage"),"Tafadhali chagua picha ya risiti.","error");
+    return;
+  }
+
+  if (selectedReceipt.size > 8 * 1024 * 1024) {
+    selectedReceipt = null;
+    this.value = "";
+    $("receiptPreview").classList.add("hidden");
+    message($("orderMessage"),"Picha ni kubwa kuliko 8MB. Chagua picha ndogo.","error");
+    return;
+  }
+
+  $("receiptPreview").src = URL.createObjectURL(selectedReceipt);
+  $("receiptPreview").classList.remove("hidden");
+});
+
+$("loginForm").addEventListener("submit",async function(event) {
   event.preventDefault();
   clearMessage($("loginMessage"));
 
   const password = $("agentPassword").value;
-
   $("loginButton").disabled = true;
   $("loginButton").textContent = "INAINGIA...";
 
   try {
-    await api("/api/agent/login", {
+    await api("/api/agent/login",{
       method:"POST",
       body:JSON.stringify({password})
     });
 
     $("agentPassword").value = "";
-    await loadBundles();
+    await Promise.all([loadBundles(),loadPaymentSettings()]);
 
   } catch(error) {
-    message($("loginMessage"), error.message, "error");
+    message($("loginMessage"),error.message,"error");
   } finally {
     $("loginButton").disabled = false;
     $("loginButton").textContent = "INGIA KWENYE SHOP";
   }
 });
 
-$("orderForm").addEventListener("submit", async function(event) {
+$("orderForm").addEventListener("submit",async function(event) {
   event.preventDefault();
   clearMessage($("orderMessage"));
 
@@ -406,14 +346,28 @@ $("orderForm").addEventListener("submit", async function(event) {
   );
 
   if (!selected) {
-    message($("orderMessage"), "Tafadhali chagua kifurushi.", "error");
+    message($("orderMessage"),"Tafadhali chagua kifurushi.","error");
     return;
   }
 
-  const phone = $("phone").value.trim().replace(/[\s()-]/g, "");
+  const method = paymentSettings?.methods.find(item =>
+    item.id === $("paymentMethod").value && item.enabled === true
+  );
+
+  if (!method) {
+    message($("orderMessage"),"Tafadhali chagua njia ya malipo.","error");
+    return;
+  }
+
+  if (!selectedReceipt) {
+    message($("orderMessage"),"Tafadhali pakia picha ya risiti.","error");
+    return;
+  }
+
+  const phone = $("phone").value.trim().replace(/[\s()-]/g,"");
 
   if (!/^\+?[0-9]{7,15}$/.test(phone)) {
-    message($("orderMessage"), "Ingiza namba sahihi ya simu.", "error");
+    message($("orderMessage"),"Ingiza namba sahihi ya simu.","error");
     return;
   }
 
@@ -421,14 +375,17 @@ $("orderForm").addEventListener("submit", async function(event) {
     customerName:$("agentName").value.trim(),
     network:selected.network,
     bundle:selected.bundle,
-    phone
+    phone,
+    paymentMethodId:method.id
   };
 
   $("orderButton").disabled = true;
   $("orderButton").textContent = "INATUMA ODA...";
 
+  let result;
+
   try {
-    const result = await api("/api/agent-orders", {
+    result = await api("/api/agent-orders",{
       method:"POST",
       body:JSON.stringify(payload)
     });
@@ -436,32 +393,76 @@ $("orderForm").addEventListener("submit", async function(event) {
     message(
       $("orderMessage"),
       "Oda imepokelewa! Namba ya oda: " + result.order.id +
-      ". WhatsApp inafunguliwa sasa.",
+      ". Sasa tuma picha ya risiti kupitia WhatsApp.",
       "success"
     );
 
-    if (result.whatsappUrl) {
-      window.location.href = result.whatsappUrl;
-    }
-
   } catch(error) {
-    message($("orderMessage"), error.message, "error");
-  } finally {
+    message($("orderMessage"),error.message,"error");
     $("orderButton").disabled = false;
     $("orderButton").textContent = "TUMA ODA";
+    return;
   }
+
+  const receipt = selectedReceipt;
+  const shareText =
+    "UTHIBITISHO WA MALIPO - POPULAR GAINS AFRICA\n" +
+    "Oda: " + result.order.id + "\n" +
+    "Agent: " + payload.customerName + "\n" +
+    "Mtandao: " + payload.network + "\n" +
+    "Kifurushi: " + payload.bundle + "\n" +
+    "Namba ya kupokea: " + payload.phone + "\n" +
+    "Njia ya malipo: " + method.name + "\n" +
+    "Mpokeaji: " + paymentSettings.recipientName + "\n" +
+    "Namba ya malipo: " + method.number;
+
+  let shared = false;
+
+  try {
+    if (navigator.share && navigator.canShare) {
+      const file = new File(
+        [receipt],
+        receipt.name || "risiti.jpg",
+        {type:receipt.type}
+      );
+
+      const shareData = {title:"Risiti ya malipo PGA",text:shareText,files:[file]};
+
+      if (navigator.canShare({files:[file]})) {
+        await navigator.share(shareData);
+        shared = true;
+      }
+    }
+  } catch(error) {
+    // Oda tayari imehifadhiwa; kushare kunaweza kughairiwa na mtumiaji.
+  }
+
+  if (!shared && result.whatsappUrl) {
+    alert("WhatsApp itafunguka. Tafadhali ambatanisha picha ya risiti kutoka Gallery kabla ya kutuma.");
+    window.location.href = result.whatsappUrl;
+  } else if (shared) {
+    alert("Tafadhali chagua WhatsApp kwenye sehemu ya kushare ili kutuma risiti.");
+  }
+
+  $("orderButton").disabled = false;
+  $("orderButton").textContent = "TUMA ODA";
 });
 
-$("logoutButton").addEventListener("click", async function() {
+$("logoutButton").addEventListener("click",async function() {
   try {
-    await api("/api/agent/logout", {method:"POST"});
+    await api("/api/agent/logout",{method:"POST"});
   } catch(error) {}
 
   agentBundles = [];
+  paymentSettings = null;
+  selectedReceipt = null;
   $("orderForm").reset();
   $("bundle").innerHTML = '<option value="">Chagua kwanza mtandao</option>';
   $("bundle").disabled = true;
   $("price").textContent = "TSh 0";
+  $("paymentMethod").innerHTML = '<option value="">Chagua njia ya malipo</option>';
+  $("paymentDetails").textContent = "Chagua njia ya malipo.";
+  $("receiptPreview").classList.add("hidden");
   clearMessage($("orderMessage"));
   showLogin();
 });
@@ -471,7 +472,7 @@ async function start() {
     const session = await api("/api/agent/session");
 
     if (session.authenticated) {
-      await loadBundles();
+      await Promise.all([loadBundles(),loadPaymentSettings()]);
     } else {
       showLogin();
     }
@@ -482,6 +483,5 @@ async function start() {
 
 start();
 </script>
-
 </body>
 </html>
