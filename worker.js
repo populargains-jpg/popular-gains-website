@@ -1,4 +1,3 @@
-
 const COOKIE_NAME = "pg_admin_session";
 const AGENT_COOKIE_NAME = "pg_agent_session";
 
@@ -7,6 +6,16 @@ const AGENT_SESSION_TTL = 60 * 60 * 8;
 
 const ALLOWED_NETWORKS = ["Vodacom", "Yas", "Airtel", "Halotel"];
 const ORDER_LIMIT = 500;
+
+const DEFAULT_PAYMENT_SETTINGS = {
+  recipientName: "Ramadhan Kalolo",
+  methods: [
+    { id: "halopesa", name: "HaloPesa", number: "0617732757", enabled: true },
+    { id: "mixx", name: "Mixx by Yas", number: "0650732757", enabled: true },
+    { id: "airtel", name: "Airtel Money – Lipa Namba", number: "14166390", enabled: true },
+    { id: "mpesa", name: "M-Pesa – Lipa Namba", number: "354-776-760", enabled: true }
+  ]
+};
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -152,7 +161,7 @@ async function readBundles(env) {
   }
 }
 
-// SEPARATE AGENT CATALOG
+// AGENT CATALOG
 async function readAgentBundles(env) {
   const raw = await env.BUNDLES.get("agent_catalog");
   if (!raw) return [];
@@ -162,6 +171,53 @@ async function readAgentBundles(env) {
     return Array.isArray(items) ? items : [];
   } catch {
     return [];
+  }
+}
+
+// PAYMENT SETTINGS
+async function readPaymentSettings(env) {
+  const fallback = {
+    recipientName: DEFAULT_PAYMENT_SETTINGS.recipientName,
+    methods: DEFAULT_PAYMENT_SETTINGS.methods.map(item => ({ ...item }))
+  };
+
+  try {
+    const raw = await env.BUNDLES.get("payment_settings");
+    if (!raw) return fallback;
+
+    const saved = JSON.parse(raw);
+
+    if (
+      !saved ||
+      typeof saved.recipientName !== "string" ||
+      !Array.isArray(saved.methods)
+    ) {
+      return fallback;
+    }
+
+    const validMethods = saved.methods
+      .filter(item =>
+        item &&
+        typeof item.id === "string" &&
+        typeof item.name === "string" &&
+        typeof item.number === "string" &&
+        typeof item.enabled === "boolean"
+      )
+      .map(item => ({
+        id: item.id,
+        name: item.name,
+        number: item.number,
+        enabled: item.enabled
+      }));
+
+    if (!validMethods.length) return fallback;
+
+    return {
+      recipientName: saved.recipientName,
+      methods: validMethods
+    };
+  } catch {
+    return fallback;
   }
 }
 
@@ -227,6 +283,23 @@ async function saveOrder(env, order) {
   );
 }
 
+async function getSelectedPayment(env, paymentMethodId) {
+  const settings = await readPaymentSettings(env);
+
+  return settings.methods.find(item =>
+    item.id === String(paymentMethodId || "") &&
+    item.enabled === true
+  ) || null;
+}
+
+function paymentMessage(order) {
+  return [
+    "NJIA YA MALIPO: " + order.paymentMethod,
+    "Jina la mpokeaji: " + order.paymentRecipient,
+    "Namba ya malipo: " + order.paymentNumber
+  ];
+}
+
 async function api(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -250,6 +323,16 @@ async function api(request, env) {
       200,
       { "cache-control": "public, max-age=30" }
     );
+  }
+
+  // PUBLIC PAYMENT METHODS
+  if (path === "/api/payment-settings" && method === "GET") {
+    const settings = await readPaymentSettings(env);
+
+    return json({
+      recipientName: settings.recipientName,
+      methods: settings.methods.filter(item => item.enabled)
+    });
   }
 
   // ADMIN LOGIN
@@ -388,7 +471,7 @@ async function api(request, env) {
     });
   }
 
-  // AGENT BUNDLE LIST - LOGIN REQUIRED
+  // AGENT BUNDLE LIST
   if (path === "/api/agent-bundles" && method === "GET") {
     if (!await requireAgent(request, env)) {
       return json(
@@ -442,6 +525,17 @@ async function api(request, env) {
       );
     }
 
+    const payment = await getSelectedPayment(env, body.paymentMethodId);
+
+    if (!payment) {
+      return json(
+        { error: "Tafadhali chagua njia sahihi ya malipo." },
+        400
+      );
+    }
+
+    const settings = await readPaymentSettings(env);
+
     const catalog = await readBundles(env);
     const selected = catalog.find(item =>
       item.network === network &&
@@ -462,6 +556,10 @@ async function api(request, env) {
       network,
       bundle,
       price: Number(selected.price),
+      paymentMethod: payment.name,
+      paymentMethodId: payment.id,
+      paymentRecipient: settings.recipientName,
+      paymentNumber: payment.number,
       status: "Pending",
       createdAt: new Date().toISOString()
     };
@@ -475,7 +573,9 @@ async function api(request, env) {
       "Namba ya kupokea: " + phone,
       "Mtandao: " + network,
       "Kifurushi: " + bundle,
-      "Bei: TSh " + order.price.toLocaleString("en-US")
+      "Bei: TSh " + order.price.toLocaleString("en-US"),
+      ...paymentMessage(order),
+      "Nitatuma picha ya risiti hapa."
     ].join("\n");
 
     return json({
@@ -483,7 +583,9 @@ async function api(request, env) {
       order: {
         id: order.id,
         status: order.status,
-        price: order.price
+        price: order.price,
+        paymentMethod: order.paymentMethod,
+        paymentNumber: order.paymentNumber
       },
       whatsappUrl:
         "https://wa.me/255675732757?text=" +
@@ -491,7 +593,7 @@ async function api(request, env) {
     });
   }
 
-  // SAVE AGENT ORDER - LOGIN REQUIRED
+  // SAVE AGENT ORDER
   if (path === "/api/agent-orders" && method === "POST") {
     if (!await requireAgent(request, env)) {
       return json(
@@ -533,6 +635,17 @@ async function api(request, env) {
       );
     }
 
+    const payment = await getSelectedPayment(env, body.paymentMethodId);
+
+    if (!payment) {
+      return json(
+        { error: "Tafadhali chagua njia sahihi ya malipo." },
+        400
+      );
+    }
+
+    const settings = await readPaymentSettings(env);
+
     const catalog = await readAgentBundles(env);
     const selected = catalog.find(item =>
       item.network === network &&
@@ -554,6 +667,10 @@ async function api(request, env) {
       network,
       bundle,
       price: Number(selected.price),
+      paymentMethod: payment.name,
+      paymentMethodId: payment.id,
+      paymentRecipient: settings.recipientName,
+      paymentNumber: payment.number,
       status: "Pending",
       createdAt: new Date().toISOString()
     };
@@ -567,7 +684,9 @@ async function api(request, env) {
       "Namba ya kupokea: " + phone,
       "Mtandao: " + network,
       "Kifurushi: " + bundle,
-      "Bei ya agent: TSh " + order.price.toLocaleString("en-US")
+      "Bei ya agent: TSh " + order.price.toLocaleString("en-US"),
+      ...paymentMessage(order),
+      "Nitatuma picha ya risiti hapa."
     ].join("\n");
 
     return json({
@@ -576,7 +695,9 @@ async function api(request, env) {
         id: order.id,
         orderType: "AGENT",
         status: order.status,
-        price: order.price
+        price: order.price,
+        paymentMethod: order.paymentMethod,
+        paymentNumber: order.paymentNumber
       },
       whatsappUrl:
         "https://wa.me/255675732757?text=" +
@@ -679,8 +800,8 @@ async function api(request, env) {
     return json(await readAgentBundles(env));
   }
 
-  // ADMIN: SAVE CUSTOMER BUNDLE CATALOG
-  if (path === "/api/admin/bundles" && method === "PUT") {
+  // ADMIN: GET PAYMENT SETTINGS
+  if (path === "/api/admin/payment-settings" && method === "GET") {
     if (!await requireAdmin(request, env)) {
       return json(
         { error: "Tafadhali ingia tena." },
@@ -688,35 +809,11 @@ async function api(request, env) {
       );
     }
 
-    if (!env.BUNDLES) {
-      return json({ error: "Bundles storage is missing." }, 503);
-    }
-
-    let items;
-    try {
-      items = await request.json();
-    } catch {
-      return json({ error: "Data si sahihi." }, 400);
-    }
-
-    const result = validateCatalog(items);
-    if (!result.ok) {
-      return json({ error: result.error }, 400);
-    }
-
-    await env.BUNDLES.put(
-      "catalog",
-      JSON.stringify(result.clean)
-    );
-
-    return json({
-      ok: true,
-      bundles: result.clean
-    });
+    return json(await readPaymentSettings(env));
   }
 
-  // ADMIN: SAVE AGENT BUNDLE CATALOG
-  if (path === "/api/admin/agent-bundles" && method === "PUT") {
+  // ADMIN: SAVE PAYMENT SETTINGS
+  if (path === "/api/admin/payment-settings" && method === "PUT") {
     if (!await requireAdmin(request, env)) {
       return json(
         { error: "Tafadhali ingia tena." },
@@ -726,55 +823,67 @@ async function api(request, env) {
 
     if (!env.BUNDLES) {
       return json(
-        { error: "Agent price storage is missing." },
+        { error: "Payment settings storage is missing." },
         503
       );
     }
 
-    let items;
+    let body;
     try {
-      items = await request.json();
+      body = await request.json();
     } catch {
       return json({ error: "Data si sahihi." }, 400);
     }
 
-    const result = validateCatalog(items);
-    if (!result.ok) {
-      return json({ error: result.error }, 400);
+    const recipientName = String(body.recipientName || "").trim();
+
+    if (
+      !recipientName ||
+      recipientName.length > 80 ||
+      !Array.isArray(body.methods) ||
+      body.methods.length !== 4
+    ) {
+      return json(
+        { error: "Kagua jina la mpokeaji na njia zote nne za malipo." },
+        400
+      );
     }
 
-    await env.BUNDLES.put(
-      "agent_catalog",
-      JSON.stringify(result.clean)
-    );
+    const allowedIds = ["halopesa", "mixx", "airtel", "mpesa"];
+    const cleanMethods = [];
 
-    return json({
-      ok: true,
-      bundles: result.clean
-    });
-  }
+    for (const item of body.methods) {
+      const id = String(item.id || "");
+      const name = String(item.name || "").trim();
+      const number = String(item.number || "").trim();
 
-  return json(
-    { error: "Not found." },
-    404
-  );
-}
+      if (
+        !allowedIds.includes(id) ||
+        !name ||
+        name.length > 60 ||
+        !number ||
+        number.length > 30 ||
+        typeof item.enabled !== "boolean" ||
+        cleanMethods.some(existing => existing.id === id)
+      ) {
+        return json(
+          { error: "Taarifa za njia ya malipo si sahihi." },
+          400
+        );
+      }
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-
-    if (url.pathname.startsWith("/api/")) {
-      return api(request, env);
+      cleanMethods.push({
+        id,
+        name,
+        number,
+        enabled: item.enabled
+      });
     }
 
-    if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
-    }
-
-    return new Response(
-      "Popular Gains Africa — assets binding is not configured.",
-      { status: 500 }
-    );
-  }
-};
+    if (
+      allowedIds.some(id =>
+        !cleanMethods.some(item => item.id === id)
+      ) ||
+      !cleanMethods.some(item => item.enabled)
+    ) {
+    
