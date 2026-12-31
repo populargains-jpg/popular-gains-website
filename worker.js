@@ -917,44 +917,61 @@ async function api(request, env) {
 
     const details = validateOrderDetails(body);
 
-    if (!details.ok) {
-      return json({ error: details.error }, 400);
-    }
+    
+if (!details.ok) {
+  return json({ error: details.error }, 400);
+}
 
-    const payment = await getSelectedPayment(
-      env,
-      body.paymentMethodId
-    );
+const payment = await getSelectedPayment(
+  env,
+  body.paymentMethodId
+);
 
-    if (!payment) {
-      return json(
-        { error: "Tafadhali chagua njia sahihi ya malipo." },
-        400
-      );
-    }
+if (!payment) {
+  return json(
+    { error: "Tafadhali chagua njia sahihi ya malipo." },
+    400
+  );
+}
 
-    const settings = await readPaymentSettings(env);
-    const catalog = await readAgentBundles(env);
+const catalog = await readAgentBundles(env);
 
-    const selected = catalog.find(item =>
-      item.network === details.network &&
-      item.bundle === details.bundle
-    );
+const selected = catalog.find(item =>
+  item.network === details.network &&
+  item.bundle === details.bundle
+);
 
-    if (!selected) {
-      return json(
-        { error: "Kifurushi cha agent hakipatikani tena." },
-        409
-      );
-    }
+if (!selected) {
+  return json(
+    { error: "Kifurushi cha agent hakipatikani tena." },
+    409
+  );
+}
 
-    const order = {
-      id: crypto.randomUUID(),
-      orderType: "AGENT",
-      customerName: details.customerName,
-      phone: details.phone,
-      network: details.network,
-      bundle: details.bundle,
-      price: Number(selected.price),
-      paymentMethod: payment.name,
-      paymentM
+const order = {
+  id: crypto.randomUUID(),
+  orderType: "AGENT",
+  customerName: details.customerName,
+  phone: details.phone,
+  network: details.network,
+  bundle: details.bundle,
+  price: Number(selected.price),
+  paymentMethod: payment.name,
+  paymentMethodId: payment.id,
+  paymentRecipient: payment.recipientName || "Ramadhan Kalolo",
+  paymentNumber: payment.number,
+  status: "Pending",
+  createdAt: new Date().toISOString()
+};
+
+const orders = await readOrders(env);
+orders.unshift(order);
+
+await env.ORDERS.put("orders", JSON.stringify(orders));
+
+return json({
+  ok: true,
+  order,
+  whatsappUrl: createWhatsAppUrl(order)
+});
+}
