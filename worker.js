@@ -975,3 +975,8 @@ return json({
   whatsappUrl: createWhatsAppUrl(order)
 });
 }
+
+  
+  return env.ASSETS.fetch(request);
+  }
+};
