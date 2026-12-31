@@ -7,326 +7,520 @@
 <meta name="theme-color" content="#050b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PGA Manager">
+<meta name="description" content="Popular Gains Africa Manager">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/pga-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/pga-icon.svg">
-<title>PGA — Popular Gains Manager</title>
+<link rel="icon" href="/popular-gains-logo.png">
+<title>PGA Manager — Popular Gains Africa</title>
 
 <style>
 :root{
-  color-scheme:dark;
   --bg:#050b0d;
-  --panel:#102326;
-  --teal:#00d6c2;
-  --gold:#f6b934;
-  --muted:#a8bcba;
-  --line:rgba(0,214,194,.22);
+  --panel:#0d191b;
+  --panel2:#112326;
+  --gold:#e8bd54;
+  --teal:#13b8a6;
+  --text:#f4f7f7;
+  --muted:#9aadae;
+  --line:#294244;
+  --red:#e65b5b;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:#f6fbfa;
-  font:15px system-ui,-apple-system,sans-serif;
-  padding-bottom:35px
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-.top{height:5px;background:linear-gradient(90deg,var(--teal),var(--gold))}
-.wrap{max-width:760px;margin:auto;padding:18px 15px}
-.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
-.brand img{width:54px;height:54px}
-.brand b{font-size:1.1rem;letter-spacing:.08em}
-.brand small{display:block;color:var(--gold);font-weight:800;letter-spacing:.12em}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  background:#081315;
+  border-bottom:1px solid var(--line);
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand{
+  color:var(--gold);
+  font-weight:bold;
+  font-size:18px;
+}
+.brand small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+.container{
+  width:min(100%,1000px);
+  margin:auto;
+  padding:15px;
+}
 .panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:18px;padding:18px;margin:14px 0
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  margin-bottom:15px;
 }
-.muted{color:var(--muted);line-height:1.5}
-.hidden{display:none!important}
-label{display:block;font-weight:800;margin:12px 0 6px}
-input,select{
-  width:100%;padding:13px;border:1px solid #315052;
-  border-radius:10px;background:#071113;color:white;font:inherit
+h2,h3{margin-top:0}
+h2{color:var(--gold)}
+h3{font-size:17px}
+.muted,.small-note{
+  color:var(--muted);
+  font-size:13px;
 }
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.small-note{line-height:1.5}
+input,select,textarea{
+  width:100%;
+  background:#071113;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  outline:none;
+  margin:6px 0 12px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--teal);
+}
+label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+}
 .btn{
-  border:0;border-radius:12px;padding:13px 16px;
-  background:var(--teal);color:#031412;font:inherit;
-  font-weight:900;cursor:pointer
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  background:var(--gold);
+  color:#101313;
+  font-weight:bold;
 }
-.btn.secondary{background:#183638;color:white;border:1px solid var(--line)}
-.btn.danger{background:#7e2930;color:white}
+.btn.secondary{
+  background:#193638;
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.btn.danger{
+  background:#512326;
+  color:#fff;
+}
+.btn.full{width:100%}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.full{width:100%;margin-top:14px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions .btn{flex:1}
-.msg{color:var(--gold);margin-top:10px;min-height:20px}
-.hint{font-size:.85rem;color:var(--muted)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bar h2{margin:0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.row>*{flex:1;min-width:0}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0;
+}
 .stat{
-  background:#091719;border:1px solid var(--line);
-  border-radius:13px;padding:14px
+  background:var(--panel2);
+  border:1px solid var(--line);
+  padding:14px;
+  border-radius:12px;
+  min-width:0;
 }
-.stat small{display:block;color:var(--muted)}
-.stat strong{font-size:1.35rem;color:var(--teal)}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu-card{
-  background:#091719;border:1px solid var(--line);
-  border-radius:15px;padding:17px 13px;text-align:left;
-  color:white;min-height:112px;cursor:pointer
+.stat small{
+  color:var(--muted);
+  display:block;
+  font-size:12px;
 }
-.menu-card:active{border-color:var(--gold)}
-.menu-icon{font-size:1.65rem;display:block;margin-bottom:9px}
-.menu-card b{display:block;color:var(--teal);font-size:.98rem}
-.menu-card small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
-.page-title{margin:0;color:var(--teal)}
-.back{margin-bottom:12px}
-.bundle{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:13px 0;border-bottom:1px solid #294244
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-size:23px;
+  margin-top:7px;
+  overflow-wrap:anywhere;
 }
-.bundle:last-child{border:0}
-.bundle small{display:block;color:var(--muted);margin-top:3px}
-.bundle strong{color:var(--gold);white-space:nowrap}
-.bundle .actions{margin-top:8px}
-.bundle .btn{padding:8px 11px;font-size:.85rem}
-.order{padding:14px 0;border-bottom:1px solid #294244}
-.order:last-child{border:0}
-.order-info{color:var(--muted);font-size:.9rem;line-height:1.7;margin:8px 0}
-.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.order-name{font-weight:900;color:var(--teal)}
-.order-price{font-weight:900;color:var(--gold)}
-.order-id{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
-.order-type{
-  display:inline-block;font-size:.75rem;font-weight:900;
-  padding:5px 9px;border-radius:7px;background:#183638;
-  color:var(--teal);margin:7px 0
+.menu{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 0 13px;
+  scrollbar-width:thin;
 }
-.order-type.agent{background:#493916;color:#ffd36b}
-.status{margin-top:10px}
-.status.pending{color:#f6b934}
-.status.processing{color:#54c7ff}
-.status.completed{color:#00d6a0}
-.status.cancelled{color:#ff8585}
-.payment-method{
-  border:1px solid #315052;background:#091719;
-  border-radius:14px;padding:14px;margin:12px 0
+.menu button{
+  white-space:nowrap;
+  background:#102123;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:10px;
+  padding:10px 13px;
 }
-.payment-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.payment-head b{color:var(--teal)}
-.payment-toggle{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.9rem}
-.payment-method .btn{padding:9px 12px;font-size:.85rem}
-.small-note{font-size:.83rem;color:var(--muted);line-height:1.5}
-.install{display:none}
+.menu button.active{
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+  font-weight:bold;
+}
+.page{display:none}
+.page.active{display:block}
+.item,.order,.payment-item{
+  background:#091719;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  margin:10px 0;
+}
+.item-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.item-head strong{color:var(--gold)}
+.item-actions{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+.item-actions button{flex:1}
+.analytics-title{
+  color:var(--gold);
+  margin:20px 0 10px;
+}
+.analytics-card{
+  background:#091719;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px;
+  margin-top:12px;
+}
+.analytics-card strong{color:var(--teal)}
+.top-bundle{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid #294244;
+}
+.top-bundle:last-child{border:0}
+.top-bundle small{
+  display:block;
+  color:var(--muted);
+  margin-top:3px;
+}
+.top-bundle b{color:var(--gold)}
+.message{
+  color:var(--teal);
+  font-size:13px;
+  margin:8px 0;
+}
+.error{color:var(--red)}
+.hidden{display:none!important}
 @media(max-width:440px){
-  .menu-grid{grid-template-columns:1fr 1fr}
-  .bundle{align-items:flex-start;flex-direction:column}
-  .bundle .actions{width:100%}
-  .order-top,.payment-head{align-items:flex-start;flex-direction:column}
+  .container{padding:11px}
+  header{padding:12px}
+  .panel{padding:13px}
+  .stat strong{font-size:20px}
+  .row{gap:7px}
 }
 </style>
 </head>
 
 <body>
-<div class="top"></div>
-<main class="wrap">
 
-<header class="brand">
-  <img src="/pga-icon.svg" alt="PGA">
-  <div><b>POPULAR GAINS</b><small>MANAGER APP · AFRICA</small></div>
+<header>
+  <div class="brand">
+    POPULAR GAINS AFRICA
+    <small>Manager Dashboard</small>
+  </div>
+  <button class="btn secondary" id="logout" style="display:none">Logout</button>
 </header>
 
+<main class="container">
+
 <!-- LOGIN -->
-<section class="panel" id="loginBox">
-  <h2>Karibu PGA Manager</h2>
-  <p class="muted">Ingia kusimamia biashara yako ya Popular Gains Africa.</p>
-  <label for="password">Admin password</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Weka password">
-  <button class="btn full" id="login">Ingia kwenye app</button>
-  <div class="msg" id="loginMsg"></div>
+<section id="loginBox" class="panel">
+  <h2>Manager Login</h2>
+  <p class="muted">Ingia kusimamia biashara ya Popular Gains Africa.</p>
+
+  <form id="loginForm">
+    <label>Manager Password</label>
+    <input id="password" type="password" placeholder="Ingiza password" required>
+    <button class="btn full" type="submit" id="loginBtn">Ingia</button>
+  </form>
+
+  <p id="loginMsg" class="message"></p>
 </section>
 
-<!-- MAIN DASHBOARD -->
-<section id="dashboard" class="hidden">
+<!-- MAIN MANAGER -->
+<div id="managerApp" class="hidden">
 
-  <div class="bar">
-    <div>
-      <h2 style="margin:0">Dashboard</h2>
-      <p class="muted" style="margin:5px 0">Karibu kwenye usimamizi wa PGA.</p>
+  <nav class="menu">
+    <button class="active" data-page="dashboard">Dashboard</button>
+    <button data-page="customerPage">Customer Prices</button>
+    <button data-page="agentPage">Agent Prices</button>
+    <button data-page="ordersPage">Orders</button>
+    <button data-page="paymentsPage">Payments</button>
+    <button data-page="settingsPage">Settings</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page active">
+
+    <div class="panel">
+      <h2>Dashboard</h2>
+      <p class="muted">Muhtasari wa biashara yako.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Customer Packages</small>
+          <strong id="count">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Total Package Value</small>
+          <strong id="total">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Total Orders</small>
+          <strong id="orderCount">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Pending Orders</small>
+          <strong id="pendingCount">0</strong>
+        </div>
+      </div>
     </div>
-    <button class="btn secondary" id="logout">Toka</button>
-  </div>
 
-  <div class="stats">
-    <div class="stat"><small>Vifurushi vya wateja</small><strong id="count">0</strong></div>
-    <div class="stat"><small>Jumla ya bei za wateja</small><strong id="total">TSh 0</strong></div>
-    <div class="stat"><small>Oda zote</small><strong id="orderCount">0</strong></div>
-    <div class="stat"><small>Oda zinazosubiri</small><strong id="pendingCount">0</strong></div>
-  </div>
+    <!-- BUSINESS ANALYTICS -->
+    <div class="panel">
+      <h3 class="analytics-title">📊 Takwimu za Biashara</h3>
 
-  <section class="panel">
-    <h3 style="margin-top:0">Menu kuu</h3>
-    <div class="menu-grid">
-      <button class="menu-card" data-page="customerPage">
-        <span class="menu-icon">📦</span>
-        <b>Customer Prices</b>
-        <small>Ongeza na badilisha bei za wateja</small>
+      <div class="stats">
+        <div class="stat">
+          <small>Unique Customers</small>
+          <strong id="uniqueCustomers">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Total Orders</small>
+          <strong id="analyticsOrders">0</strong>
+        </div>
+      </div>
+
+      <div class="analytics-card">
+        <strong>🏆 Top 3 Best-Selling Bundles</strong>
+        <div id="topBundles" class="muted" style="margin-top:10px">
+          Takwimu zitaonekana hapa.
+        </div>
+      </div>
+
+      <button class="btn secondary full" id="refreshAnalytics" style="margin-top:13px">
+        Refresh Takwimu
       </button>
 
-      <button class="menu-card" data-page="agentPage">
-        <span class="menu-icon">🤝</span>
-        <b>Agent Prices</b>
-        <small>Simamia bei maalum za Agents</small>
-      </button>
-
-      <button class="menu-card" data-page="ordersPage">
-        <span class="menu-icon">🧾</span>
-        <b>View Orders</b>
-        <small>Angalia oda na badilisha status</small>
-      </button>
-
-      <button class="menu-card" data-page="paymentsPage">
-        <span class="menu-icon">💳</span>
-        <b>Payments</b>
-        <small>Ongeza na simamia njia za malipo</small>
-      </button>
-
-      <button class="menu-card" data-page="settingsPage">
-        <span class="menu-icon">⚙️</span>
-        <b>Settings</b>
-        <small>Usimamizi na taarifa za app</small>
-      </button>
-
-      <button class="menu-card" data-page="dashboard">
-        <span class="menu-icon">📊</span>
-        <b>Dashboard</b>
-        <small>Rudi kuona takwimu za biashara</small>
-      </button>
+      <p class="small-note">
+        Unique Customers huhesabu namba za simu zisizojirudia.
+        Top 3 huhesabu oda ambazo hazijafutwa.
+        Takwimu zinategemea oda zilizohifadhiwa kwenye mfumo.
+      </p>
     </div>
+
   </section>
 
   <!-- CUSTOMER PRICES -->
-  <section class="panel page hidden" id="customerPage">
-    <button class="btn secondary back" data-back>← Rudi Menu</button>
-    <h2 class="page-title">Customer Prices</h2>
-    <p class="muted">Simamia vifurushi na bei zinazouzwa kwa wateja wa kawaida.</p>
+  <section id="customerPage" class="page">
+    <div class="panel">
+      <h2>Customer Prices</h2>
+      <p class="muted">Simamia bei za vifurushi kwa wateja.</p>
 
-    <h3 id="formTitle">Ongeza kifurushi cha mteja</h3>
-    <label for="network">Mtandao</label>
-    <select id="network">
-      <option>Vodacom</option><option>Yas</option>
-      <option>Airtel</option><option>Halotel</option>
-    </select>
+      <input id="search" type="search" placeholder="Tafuta mtandao au kifurushi...">
 
-    <label for="bundleName">Jina la kifurushi</label>
-    <input id="bundleName" placeholder="Mfano: 5GB">
-
-    <label for="price">Bei ya mteja (TSh)</label>
-    <input id="price" type="number" min="0" inputmode="numeric" placeholder="Mfano: 7000">
-
-    <div class="actions">
-      <button class="btn" id="save">Hifadhi kifurushi</button>
-      <button class="btn secondary" id="cancel">Futa sehemu</button>
+      <div id="items"></div>
     </div>
-    <div class="msg" id="saveMsg"></div>
 
-    <hr style="border-color:#294244;margin:22px 0">
-    <h3>Vifurushi vya Wateja</h3>
-    <input id="search" placeholder="Tafuta mtandao au kifurushi...">
-    <div id="items" class="muted">Inapakia...</div>
+    <div class="panel">
+      <h3 id="formTitle">Ongeza / Badilisha Kifurushi</h3>
+
+      <input id="editId" type="hidden">
+
+      <label>Mtandao</label>
+      <select id="network">
+        <option value="Vodacom">Vodacom</option>
+        <option value="Yas">Yas</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Halotel">Halotel</option>
+      </select>
+
+      <label>Jina la Kifurushi</label>
+      <input id="bundle" placeholder="Mfano: 5GB">
+
+      <label>Bei ya Mteja (TZS)</label>
+      <input id="price" type="number" min="0" placeholder="Mfano: 7000">
+
+      <div class="row">
+        <button class="btn full" id="save">Hifadhi Kifurushi</button>
+        <button class="btn secondary full" id="cancel">Futa</button>
+      </div>
+
+      <p id="saveMsg" class="message"></p>
+
+      <button class="btn secondary full" id="saveAll">
+        Hifadhi Mabadiliko Yote
+      </button>
+    </div>
   </section>
+</div>
+</main>
 
   <!-- AGENT PRICES -->
-  <section class="panel page hidden" id="agentPage">
-    <button class="btn secondary back" data-back>← Rudi Menu</button>
-    <h2 class="page-title">Agent Prices</h2>
-    <p class="muted">Bei hizi ni tofauti na bei za wateja wa kawaida.</p>
+  <section id="agentPage" class="page">
+    <div class="panel">
+      <h2>Agent Prices</h2>
+      <p class="muted">Simamia bei maalumu za Agents.</p>
 
-    <label for="agentNetwork">Mtandao</label>
-    <select id="agentNetwork">
-      <option>Vodacom</option><option>Yas</option>
-      <option>Airtel</option><option>Halotel</option>
-    </select>
+      <input id="agentSearch" type="search" placeholder="Tafuta mtandao au kifurushi...">
 
-    <label for="agentBundleName">Jina la kifurushi</label>
-    <input id="agentBundleName" placeholder="Mfano: 5GB">
-
-    <label for="agentPrice">Bei ya Agent (TSh)</label>
-    <input id="agentPrice" type="number" min="0" inputmode="numeric" placeholder="Mfano: 6000">
-
-    <div class="actions">
-      <button class="btn" id="agentSave">Hifadhi bei ya Agent</button>
-      <button class="btn secondary" id="agentCancel">Futa sehemu</button>
+      <div id="agentItems">Inapakia bei za Agents...</div>
     </div>
-    <div class="msg" id="agentSaveMsg"></div>
 
-    <hr style="border-color:#294244;margin:22px 0">
-    <h3>Orodha ya Bei za Agents</h3>
-    <input id="agentSearch" placeholder="Tafuta kifurushi cha Agent...">
-    <div id="agentItems" class="muted">Inapakia bei za Agents...</div>
+    <div class="panel">
+      <h3>Ongeza / Badilisha Bei ya Agent</h3>
+
+      <label>Mtandao</label>
+      <select id="agentNetwork">
+        <option value="Vodacom">Vodacom</option>
+        <option value="Yas">Yas</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Halotel">Halotel</option>
+      </select>
+
+      <label>Jina la Kifurushi</label>
+      <input id="agentBundle" placeholder="Mfano: 5GB">
+
+      <label>Bei ya Agent (TZS)</label>
+      <input id="agentPrice" type="number" min="0" placeholder="Mfano: 6000">
+
+      <div class="row">
+        <button class="btn full" id="agentSave">Hifadhi Bei ya Agent</button>
+        <button class="btn secondary full" id="agentCancel">Futa</button>
+      </div>
+
+      <p id="agentSaveMsg" class="message"></p>
+
+      <button class="btn secondary full" id="agentSaveAll">
+        Hifadhi Mabadiliko Yote
+      </button>
+    </div>
   </section>
 
   <!-- ORDERS -->
-  <section class="panel page hidden" id="ordersPage">
-    <button class="btn secondary back" data-back>← Rudi Menu</button>
-    <div class="bar">
-      <h2 class="page-title">View Orders</h2>
-      <button class="btn secondary" id="refreshOrders">Refresh</button>
+  <section id="ordersPage" class="page">
+    <div class="panel">
+      <div class="row">
+        <h2>Orders</h2>
+        <button class="btn secondary" id="refreshOrders">Refresh</button>
+      </div>
+
+      <p class="muted">Oda za wateja na Agents.</p>
+      <p id="ordersMsg" class="message"></p>
+
+      <div id="ordersList">
+        Inapakia oda...
+      </div>
     </div>
-    <p class="muted">Oda za wateja na Agents zitaonekana hapa.</p>
-    <div id="ordersMsg" class="msg"></div>
-    <div id="ordersList" class="muted">Inapakia oda...</div>
   </section>
 
   <!-- PAYMENTS -->
-  <section class="panel page hidden" id="paymentsPage">
-    <button class="btn secondary back" data-back>← Rudi Menu</button>
-    <h2 class="page-title">Payment Management</h2>
-    <p class="muted">Ongeza, badilisha au futa njia za malipo zinazoonekana kwa wateja na Agents.</p>
+  <section id="paymentsPage" class="page">
+    <div class="panel">
+      <h2>Payment Management</h2>
+      <p class="muted">Simamia njia za malipo zinazotumiwa na wateja na Agents.</p>
 
-    <label for="recipientName">Jina la mpokeaji</label>
-    <input id="recipientName" maxlength="80" placeholder="Mfano: Ramadhan Kalolo">
+      <label>Jina la Mpokeaji</label>
+      <input id="recipientName" placeholder="Jina la mpokeaji">
 
-    <h3>Njia za Malipo</h3>
-    <div id="paymentMethods"><p class="muted">Inapakia njia za malipo...</p></div>
+      <h3>Payment Methods</h3>
+      <div id="paymentMethods">
+        Inapakia njia za malipo...
+      </div>
 
-    <div class="actions">
-      <button class="btn secondary" id="addPayment">+ Ongeza njia</button>
-      <button class="btn" id="savePayments">Hifadhi malipo</button>
+      <button class="btn secondary full" id="addPayment">
+        + Ongeza Njia ya Malipo
+      </button>
+
+      <button class="btn full" id="savePayments" style="margin-top:10px">
+        Hifadhi Malipo
+      </button>
+
+      <p id="paymentMsg" class="message"></p>
     </div>
-    <div class="msg" id="paymentMsg"></div>
-    <p class="small-note">Angalau njia moja lazima iwe imewashwa. Kikomo ni njia 30 za malipo.</p>
   </section>
 
   <!-- SETTINGS -->
-  <section class="panel page hidden" id="settingsPage">
-    <button class="btn secondary back" data-back>← Rudi Menu</button>
-    <h2 class="page-title">Settings</h2>
-    <p class="muted">Mipangilio ya PGA Manager.</p>
+  <section id="settingsPage" class="page">
     <div class="panel">
-      <b>Popular Gains Africa</b>
-      <p class="muted">Manager App — usimamizi wa bei, oda na malipo.</p>
-      <p class="hint">Tumia akaunti ya admin pekee. Usimpe mtu mwingine password yako.</p>
+      <h2>Settings</h2>
+      <p class="muted">Mipangilio ya PGA Manager.</p>
+
+      <div class="analytics-card">
+        <strong>POPULAR GAINS AFRICA</strong>
+        <p class="muted">Manager Dashboard</p>
+        <p class="small-note">
+          Simamia vifurushi, bei za Agents, oda na njia za malipo.
+        </p>
+      </div>
+
+      <button class="btn secondary full" id="install" style="margin-top:12px">
+        Install Manager App
+      </button>
+
+      <button class="btn danger full" id="settingsLogout" style="margin-top:10px">
+        Logout
+      </button>
     </div>
-    <button class="btn secondary full install" id="install">Install PGA Manager kwenye simu</button>
-    <button class="btn danger full" id="settingsLogout">Toka kwenye akaunti</button>
   </section>
 
-</section>
+</div>
+</main>
 
 <script>
 const $=id=>document.getElementById(id);
 
-let items=[],agentItems=[],orders=[],paymentMethods=[];
-let editing=null,agentEditing=null,installPrompt=null;
+let items=[];
+let agentItems=[];
+let orders=[];
+let paymentMethods=[];
+let editing=null;
+let agentEditing=null;
+let installPrompt=null;
 
 async function api(path,opts={}){
-  const r=await fetch(path,{
+  const response=await fetch(path,{
     ...opts,
-    headers:{"content-type":"application/json",...(opts.headers||{})}
+    credentials:"same-origin",
+    headers:{
+      "content-type":"application/json",
+      ...(opts.headers||{})
+    }
   });
+
   let data={};
-  try{data=await r.json()}catch{}
-  if(!r.ok)throw new Error(data.error||"Hitilafu imetokea");
+  try{
+    data=await response.json();
+  }catch(error){}
+
+  if(!response.ok){
+    throw new Error(data.error||"Hitilafu imetokea.");
+  }
+
   return data;
 }
 
@@ -335,138 +529,143 @@ function money(value){
 }
 
 function showPage(pageId){
-  document.querySelectorAll(".page").forEach(page=>page.classList.add("hidden"));
-  if(pageId==="dashboard"){
-    document.querySelectorAll(".menu-card").forEach(x=>x.classList.remove("hidden"));
-    return;
-  }
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.querySelectorAll(".menu button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===pageId);
+  });
+
   const page=$(pageId);
-  if(page)page.classList.remove("hidden");
-  document.querySelectorAll(".menu-card").forEach(x=>x.classList.add("hidden"));
+  if(page)page.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 document.querySelectorAll("[data-page]").forEach(button=>{
   button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
-    if(button.dataset.page==="ordersPage")loadOrders();
-    if(button.dataset.page==="paymentsPage")loadPayments();
-    if(button.dataset.page==="agentPage")loadAgentItems();
-    if(button.dataset.page==="customerPage")load();
-  });
-});
+    const page=button.dataset.page;
+    showPage(page);
 
-document.querySelectorAll("[data-back]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".page").forEach(page=>page.classList.add("hidden"));
-    document.querySelectorAll(".menu-card").forEach(x=>x.classList.remove("hidden"));
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(page==="customerPage")load();
+    if(page==="agentPage")loadAgentItems();
+    if(page==="ordersPage")loadOrders();
+    if(page==="paymentsPage")loadPayments();
   });
 });
 
 // CUSTOMER BUNDLES
 
-function reset(){
+function resetCustomerForm(){
   editing=null;
+  $("editId").value="";
   $("network").value="Vodacom";
-  $("bundleName").value="";
+  $("bundle").value="";
   $("price").value="";
-  $("formTitle").textContent="Ongeza kifurushi cha mteja";
-  $("save").textContent="Hifadhi kifurushi";
+  $("formTitle").textContent="Ongeza / Badilisha Kifurushi";
+  $("save").textContent="Hifadhi Kifurushi";
 }
 
 function draw(){
-  const q=$("search").value.trim().toLowerCase();
+  const query=$("search").value.trim().toLowerCase();
   const box=$("items");
+
   box.innerHTML="";
-  const filtered=items.filter(x=>(x.network+" "+x.bundle).toLowerCase().includes(q));
+
+  const filtered=items.filter(item=>
+    String(item.network||"").toLowerCase().includes(query)||
+    String(item.bundle||"").toLowerCase().includes(query)
+  );
 
   $("count").textContent=items.length;
-  $("total").textContent=money(items.reduce((s,x)=>s+Number(x.price||0),0));
+
+  $("total").textContent=money(
+    items.reduce((sum,item)=>sum+Number(item.price||0),0)
+  );
 
   if(!filtered.length){
-    box.textContent=items.length?"Hakuna matokeo.":"Bado hujaongeza vifurushi.";
+    box.textContent=items.length?
+      "Hakuna kifurushi kilichopatikana.":
+      "Bado hakuna vifurushi.";
     return;
   }
 
-  filtered.forEach(x=>{
-    const row=document.createElement("div");
-    row.className="bundle";
-    const left=document.createElement("div");
-    const name=document.createElement("b");
-    const small=document.createElement("small");
-    const right=document.createElement("div");
-    const price=document.createElement("strong");
+  filtered.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="item";
+
+    const top=document.createElement("div");
+    top.className="item-head";
+
+    const name=document.createElement("strong");
+    name.textContent=item.network+" — "+item.bundle;
+
+    const price=document.createElement("b");
+    price.textContent=money(item.price);
+
+    top.append(name,price);
+
     const actions=document.createElement("div");
+    actions.className="item-actions";
+
     const edit=document.createElement("button");
-    const del=document.createElement("button");
-
-    name.textContent=x.network+" · "+x.bundle;
-    small.textContent="Bei ya kuuza kwa mteja";
-    price.textContent=money(x.price);
-
     edit.className="btn secondary";
-    edit.textContent="Badili";
-    edit.onclick=()=>{
-      editing=x.id;
-      $("network").value=x.network;
-      $("bundleName").value=x.bundle;
-      $("price").value=x.price;
-      $("formTitle").textContent="Badilisha kifurushi cha mteja";
-      $("save").textContent="Hifadhi mabadiliko";
-      window.scrollTo({top:0,behavior:"smooth"});
-    };
+    edit.textContent="Edit";
 
-    del.className="btn danger";
-    del.textContent="Futa";
-    del.onclick=async()=>{
+    edit.addEventListener("click",()=>{
+      editing=item.id;
+      $("editId").value=item.id;
+      $("network").value=item.network;
+      $("bundle").value=item.bundle;
+      $("price").value=item.price;
+      $("formTitle").textContent="Badilisha Kifurushi";
+      $("save").textContent="Hifadhi Mabadiliko";
+      window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+    });
+
+    const remove=document.createElement("button");
+    remove.className="btn danger";
+    remove.textContent="Futa";
+
+    remove.addEventListener("click",()=>{
       if(!confirm("Una uhakika unataka kufuta kifurushi hiki?"))return;
-      items=items.filter(y=>y.id!==x.id);
-      await saveAll();
-    };
+      items=items.filter(x=>x.id!==item.id);
+      draw();
+    });
 
-    left.append(name,small);
-    actions.className="actions";
-    actions.append(edit,del);
-    right.append(price,actions);
-    row.append(left,right);
-    box.append(row);
+    actions.append(edit,remove);
+    card.append(top,actions);
+    box.append(card);
   });
 }
 
 async function load(){
+  $("items").textContent="Inapakia vifurushi...";
+
   try{
     const data=await api("/api/bundles");
     items=Array.isArray(data)?data:(data.bundles||[]);
     draw();
-  }catch(e){
-    $("items").textContent="Imeshindikana kupakia vifurushi: "+e.message;
+  }catch(error){
+    $("items").textContent="Imeshindwa kupakia vifurushi: "+error.message;
   }
 }
 
-async function saveAll(){
-  try{
-    const data=await api("/api/admin/bundles",{
-      method:"PUT",
-      body:JSON.stringify(items)
-    });
-    items=data.bundles;
-    draw();
-    $("saveMsg").textContent="Imehifadhiwa kikamilifu.";
-    reset();
-  }catch(e){
-    $("saveMsg").textContent=e.message;
-  }
-}
-  
-// CUSTOMER SAVE BUTTONS
+$("search").addEventListener("input",draw);
 
-$("save").onclick=async()=>{
+$("cancel").addEventListener("click",()=>{
+  resetCustomerForm();
+  $("saveMsg").textContent="";
+});
+
+$("save").addEventListener("click",async()=>{
   const network=$("network").value;
-  const bundle=$("bundleName").value.trim();
+  const bundle=$("bundle").value.trim();
   const price=Number($("price").value);
 
   if(!bundle||!Number.isFinite(price)||price<=0){
-    $("saveMsg").textContent="Weka jina la kifurushi na bei sahihi.";
+    $("saveMsg").textContent="Jaza jina la kifurushi na bei sahihi.";
     return;
   }
 
@@ -477,124 +676,140 @@ $("save").onclick=async()=>{
     }
   }else{
     items.push({
-      id:"bundle_"+crypto.randomUUID().replace(/-/g,"").slice(0,16),
-      network,bundle,price
+      id:crypto.randomUUID(),
+      network,
+      bundle,
+      price
     });
   }
 
-  await saveAll();
-};
+  draw();
+  resetCustomerForm();
+  $("saveMsg").textContent="Mabadiliko yamewekwa kwenye orodha. Bonyeza Hifadhi Mabadiliko Yote.";
+});
 
-$("cancel").onclick=()=>{
-  reset();
-  $("saveMsg").textContent="";
-};
+$("saveAll").addEventListener("click",async()=>{
+  const button=$("saveAll");
+  button.disabled=true;
+  button.textContent="Inahifadhi...";
 
-$("search").addEventListener("input",draw);
+  try{
+    await api("/api/admin/bundles",{
+      method:"PUT",
+      body:JSON.stringify({bundles:items})
+    });
 
+    $("saveMsg").textContent="Vifurushi vimehifadhiwa kikamilifu.";
+    await load();
+  }catch(error){
+    $("saveMsg").textContent="Imeshindwa kuhifadhi: "+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent="Hifadhi Mabadiliko Yote";
+  }
+});
+</script>
+
+<script>
 // AGENT BUNDLES
 
-function resetAgent(){
+function resetAgentForm(){
   agentEditing=null;
   $("agentNetwork").value="Vodacom";
-  $("agentBundleName").value="";
+  $("agentBundle").value="";
   $("agentPrice").value="";
-  $("agentSave").textContent="Hifadhi bei ya Agent";
+  $("agentSave").textContent="Hifadhi Bei ya Agent";
 }
 
 function drawAgentItems(){
-  const q=$("agentSearch").value.trim().toLowerCase();
+  const query=$("agentSearch").value.trim().toLowerCase();
   const box=$("agentItems");
   box.innerHTML="";
 
-  const filtered=agentItems.filter(x=>
-    (x.network+" "+x.bundle).toLowerCase().includes(q)
+  const filtered=agentItems.filter(item=>
+    (String(item.network||"")+" "+String(item.bundle||"")).toLowerCase().includes(query)
   );
 
   if(!filtered.length){
     box.textContent=agentItems.length?
-      "Hakuna matokeo.":"Bado hujaweka bei za Agents.";
+      "Hakuna matokeo.":
+      "Bado hakuna bei za Agents.";
     return;
   }
 
-  filtered.forEach(x=>{
-    const row=document.createElement("div");
-    row.className="bundle";
+  filtered.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="item";
 
-    const left=document.createElement("div");
-    const name=document.createElement("b");
-    const small=document.createElement("small");
-    const right=document.createElement("div");
-    const price=document.createElement("strong");
+    const top=document.createElement("div");
+    top.className="item-head";
+
+    const name=document.createElement("strong");
+    name.textContent=item.network+" — "+item.bundle;
+
+    const price=document.createElement("b");
+    price.textContent=money(item.price);
+
+    top.append(name,price);
+
     const actions=document.createElement("div");
+    actions.className="item-actions";
+
     const edit=document.createElement("button");
-    const del=document.createElement("button");
-
-    name.textContent=x.network+" · "+x.bundle;
-    small.textContent="Bei maalum ya Agent";
-    price.textContent=money(x.price);
-
     edit.className="btn secondary";
-    edit.textContent="Badili";
-    edit.onclick=()=>{
-      agentEditing=x.id;
-      $("agentNetwork").value=x.network;
-      $("agentBundleName").value=x.bundle;
-      $("agentPrice").value=x.price;
-      $("agentSave").textContent="Hifadhi mabadiliko";
-      window.scrollTo({top:0,behavior:"smooth"});
-    };
+    edit.textContent="Edit";
 
-    del.className="btn danger";
-    del.textContent="Futa";
-    del.onclick=async()=>{
-      if(!confirm("Una uhakika unataka kufuta bei hii ya Agent?"))return;
-      agentItems=agentItems.filter(y=>y.id!==x.id);
-      await saveAgentAll();
-    };
+    edit.addEventListener("click",()=>{
+      agentEditing=item.id;
+      $("agentNetwork").value=item.network;
+      $("agentBundle").value=item.bundle;
+      $("agentPrice").value=item.price;
+      $("agentSave").textContent="Hifadhi Mabadiliko";
+      window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+    });
 
-    left.append(name,small);
-    actions.className="actions";
-    actions.append(edit,del);
-    right.append(price,actions);
-    row.append(left,right);
-    box.append(row);
+    const remove=document.createElement("button");
+    remove.className="btn danger";
+    remove.textContent="Futa";
+
+    remove.addEventListener("click",()=>{
+      if(!confirm("Una uhakika unataka kufuta bei hii?"))return;
+      agentItems=agentItems.filter(x=>x.id!==item.id);
+      drawAgentItems();
+    });
+
+    actions.append(edit,remove);
+    card.append(top,actions);
+    box.append(card);
   });
 }
 
 async function loadAgentItems(){
+  $("agentItems").textContent="Inapakia bei za Agents...";
+
   try{
     const data=await api("/api/admin/agent-bundles");
     agentItems=Array.isArray(data)?data:(data.bundles||[]);
     drawAgentItems();
-  }catch(e){
-    $("agentItems").textContent="Imeshindikana kupakia bei za Agents: "+e.message;
+  }catch(error){
+    $("agentItems").textContent="Imeshindwa kupakia bei: "+error.message;
   }
 }
 
-async function saveAgentAll(){
-  try{
-    const data=await api("/api/admin/agent-bundles",{
-      method:"PUT",
-      body:JSON.stringify(agentItems)
-    });
+$("agentSearch").addEventListener("input",drawAgentItems);
 
-    agentItems=data.bundles||[];
-    drawAgentItems();
-    $("agentSaveMsg").textContent="Bei za Agents zimehifadhiwa kikamilifu.";
-    resetAgent();
-  }catch(e){
-    $("agentSaveMsg").textContent=e.message;
-  }
-}
+$("agentCancel").addEventListener("click",()=>{
+  resetAgentForm();
+  $("agentSaveMsg").textContent="";
+});
 
-$("agentSave").onclick=async()=>{
+$("agentSave").addEventListener("click",()=>{
   const network=$("agentNetwork").value;
-  const bundle=$("agentBundleName").value.trim();
+  const bundle=$("agentBundle").value.trim();
   const price=Number($("agentPrice").value);
 
   if(!bundle||!Number.isFinite(price)||price<=0){
-    $("agentSaveMsg").textContent="Weka jina la kifurushi na bei sahihi.";
+    $("agentSaveMsg").textContent="Jaza jina la kifurushi na bei sahihi.";
     return;
   }
 
@@ -605,208 +820,60 @@ $("agentSave").onclick=async()=>{
     }
   }else{
     agentItems.push({
-      id:"agent_"+crypto.randomUUID().replace(/-/g,"").slice(0,16),
-      network,bundle,price
+      id:crypto.randomUUID(),
+      network,
+      bundle,
+      price
     });
   }
 
-  await saveAgentAll();
-};
+  drawAgentItems();
+  resetAgentForm();
+  $("agentSaveMsg").textContent="Mabadiliko yamewekwa. Bonyeza Hifadhi Mabadiliko Yote.";
+});
 
-$("agentCancel").onclick=()=>{
-  resetAgent();
-  $("agentSaveMsg").textContent="";
-};
-
-$("agentSearch").addEventListener("input",drawAgentItems);
-
-// PAYMENT MANAGEMENT
-
-function makePaymentId(){
-  return "pay_"+crypto.randomUUID().replace(/-/g,"").slice(0,16);
-}
-
-function drawPaymentMethods(){
-  const box=$("paymentMethods");
-  box.innerHTML="";
-
-  if(!paymentMethods.length){
-    box.textContent="Hakuna njia za malipo. Ongeza njia mpya.";
-    return;
-  }
-
-  paymentMethods.forEach((item,index)=>{
-    const card=document.createElement("div");
-    card.className="payment-method";
-
-    const head=document.createElement("div");
-    head.className="payment-head";
-
-    const title=document.createElement("b");
-    title.textContent="Njia ya malipo "+(index+1);
-
-    const toggleLabel=document.createElement("label");
-    toggleLabel.className="payment-toggle";
-    toggleLabel.style.margin="0";
-
-    const toggle=document.createElement("input");
-    toggle.type="checkbox";
-    toggle.checked=item.enabled===true;
-
-    const toggleText=document.createElement("span");
-    toggleText.textContent=toggle.checked?"Imewezeshwa":"Imezimwa";
-
-    toggle.onchange=()=>{
-      item.enabled=toggle.checked;
-      toggleText.textContent=toggle.checked?"Imewezeshwa":"Imezimwa";
-    };
-
-    toggleLabel.append(toggle,toggleText);
-    head.append(title,toggleLabel);
-
-    const nameLabel=document.createElement("label");
-    nameLabel.textContent="Jina la njia ya malipo";
-
-    const nameInput=document.createElement("input");
-    nameInput.maxLength=60;
-    nameInput.value=item.name||"";
-    nameInput.placeholder="Mfano: HaloPesa";
-    nameInput.oninput=()=>item.name=nameInput.value;
-
-    const numberLabel=document.createElement("label");
-    numberLabel.textContent="Namba ya malipo";
-
-    const numberInput=document.createElement("input");
-    numberInput.maxLength=60;
-    numberInput.value=item.number||"";
-    numberInput.placeholder="Mfano: 0617732757";
-    numberInput.oninput=()=>item.number=numberInput.value;
-
-    const del=document.createElement("button");
-    del.className="btn danger full";
-    del.textContent="Futa njia hii";
-    del.onclick=()=>{
-      if(!confirm("Una uhakika unataka kufuta njia hii?"))return;
-      paymentMethods=paymentMethods.filter(x=>x.id!==item.id);
-      drawPaymentMethods();
-    };
-
-    card.append(head,nameLabel,nameInput,numberLabel,numberInput,del);
-    box.append(card);
-  });
-}
-
-async function loadPayments(){
-  $("paymentMsg").textContent="Inapakia taarifa za malipo...";
-
-  try{
-    const data=await api("/api/admin/payment-settings");
-
-    $("recipientName").value=data.recipientName||"";
-    paymentMethods=Array.isArray(data.methods)?
-      data.methods.map(x=>({...x})):[];
-
-    drawPaymentMethods();
-    $("paymentMsg").textContent="Taarifa za malipo zimepakiwa.";
-  }catch(e){
-    $("paymentMsg").textContent=e.message;
-  }
-}
-
-$("addPayment").onclick=()=>{
-  if(paymentMethods.length>=30){
-    $("paymentMsg").textContent="Umefikia kikomo cha njia 30 za malipo.";
-    return;
-  }
-
-  paymentMethods.push({
-    id:makePaymentId(),
-    name:"",
-    number:"",
-    enabled:true
-  });
-
-  drawPaymentMethods();
-  $("paymentMsg").textContent="Jaza jina na namba ya njia mpya.";
-};
-
-$("savePayments").onclick=async()=>{
-  const recipientName=$("recipientName").value.trim();
-
-  if(!recipientName){
-    $("paymentMsg").textContent="Weka jina la mpokeaji.";
-    return;
-  }
-
-  if(!paymentMethods.length){
-    $("paymentMsg").textContent="Lazima uwe na angalau njia moja.";
-    return;
-  }
-
-  if(!paymentMethods.some(x=>x.enabled)){
-    $("paymentMsg").textContent="Washa angalau njia moja ya malipo.";
-    return;
-  }
-
-  for(const item of paymentMethods){
-    if(!item.name.trim()||!item.number.trim()){
-      $("paymentMsg").textContent="Jaza jina na namba za njia zote.";
-      return;
-    }
-  }
-
-  const button=$("savePayments");
+$("agentSaveAll").addEventListener("click",async()=>{
+  const button=$("agentSaveAll");
   button.disabled=true;
   button.textContent="Inahifadhi...";
 
   try{
-    const data=await api("/api/admin/payment-settings",{
+    await api("/api/admin/agent-bundles",{
       method:"PUT",
-      body:JSON.stringify({recipientName,methods:paymentMethods})
+      body:JSON.stringify({bundles:agentItems})
     });
 
-    paymentMethods=(data.settings.methods||[]).map(x=>({...x}));
-    drawPaymentMethods();
-    $("paymentMsg").textContent="Malipo yamehifadhiwa kikamilifu!";
-  }catch(e){
-    $("paymentMsg").textContent=e.message;
+    $("agentSaveMsg").textContent="Bei za Agents zimehifadhiwa.";
+    await loadAgentItems();
+  }catch(error){
+    $("agentSaveMsg").textContent="Imeshindwa kuhifadhi: "+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent="Hifadhi Mabadiliko Yote";
   }
-
-  button.disabled=false;
-  button.textContent="Hifadhi malipo";
-};
+});
 
 // ORDERS
 
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
+async function loadOrders(){
+  $("ordersMsg").textContent="Inapakia oda...";
+  $("ordersList").textContent="Tafadhali subiri...";
 
-function statusClass(status){
-  return ({
-    Pending:"pending",
-    Processing:"processing",
-    Completed:"completed",
-    Cancelled:"cancelled"
-  })[status]||"pending";
-}
+  try{
+    const data=await api("/api/admin/orders");
 
-function formatDate(value){
-  if(!value)return "Muda haujulikani";
-  const d=new Date(value);
-  if(Number.isNaN(d.getTime()))return "Muda haujulikani";
+    orders=Array.isArray(data)?
+      data:
+      (Array.isArray(data.orders)?data.orders:[]);
 
-  return d.toLocaleString("en-GB",{
-    timeZone:"Africa/Dar_es_Salaam",
-    dateStyle:"medium",
-    timeStyle:"short"
-  });
+    $("ordersMsg").textContent="";
+    drawOrders();
+    loadAnalytics();
+
+  }catch(error){
+    $("ordersMsg").textContent="Imeshindwa kupakia oda: "+error.message;
+    $("ordersList").textContent="";
+  }
 }
 
 function drawOrders(){
@@ -826,145 +893,325 @@ function drawOrders(){
     const card=document.createElement("div");
     card.className="order";
 
-    const top=document.createElement("div");
-    top.className="order-top";
+    const title=document.createElement("h3");
+    title.textContent=(order.network||"Mtandao")+" — "+
+      (order.bundleName||order.bundle||"Kifurushi");
 
-    const title=document.createElement("div");
-    title.innerHTML=`
-      <strong>Oda #${escapeHTML(order.id||"")}</strong>
-      <small>${escapeHTML(formatDate(order.createdAt||order.date))}</small>
-    `;
+    const details=document.createElement("p");
+    details.className="muted";
+    details.textContent=
+      "Mteja: "+(order.name||order.customerName||"Haijatajwa")+
+      " | Simu: "+(order.phone||"Haijatajwa");
 
-    const status=document.createElement("span");
-    status.className="status "+statusClass(order.status);
-    status.textContent=order.status||"Pending";
+    const amount=document.createElement("p");
+    amount.textContent="Bei: "+money(order.price);
 
-    top.append(title,status);
+    const type=document.createElement("p");
+    type.className="muted";
+    type.textContent="Aina: "+(order.orderType||"CUSTOMER");
 
-    const details=document.createElement("div");
-    details.className="order-info";
+    const statusLabel=document.createElement("label");
+    statusLabel.textContent="Hali ya oda";
 
-    details.innerHTML=`
-      <p><strong>Mteja:</strong> ${escapeHTML(order.customerName||order.name||"-")}</p>
-      <p><strong>Namba:</strong> ${escapeHTML(order.phone||"-")}</p>
-      <p><strong>Mtandao:</strong> ${escapeHTML(order.network||"-")}</p>
-      <p><strong>Bando:</strong> ${escapeHTML(order.bundleName||order.bundle||"-")}</p>
-      <p><strong>Bei:</strong> TSh ${escapeHTML(order.price||"-")}</p>
-      <p><strong>Malipo:</strong> ${escapeHTML(order.paymentMethod||"-")}</p>
-      <p><strong>Namba ya malipo:</strong> ${escapeHTML(order.paymentNumber||"-")}</p>
-      <p><strong>Transaction ID:</strong> ${escapeHTML(order.transactionId||"-")}</p>
-    `;
-
-    const select=document.createElement("select");
+    const status=document.createElement("select");
 
     ["Pending","Processing","Completed","Cancelled"].forEach(value=>{
       const option=document.createElement("option");
       option.value=value;
       option.textContent=value;
-      option.selected=(order.status||"Pending")===value;
-      select.appendChild(option);
+      status.append(option);
     });
 
-    select.onchange=async()=>{
-      const newStatus=select.value;
-      select.disabled=true;
+    status.value=order.status||"Pending";
+
+    status.addEventListener("change",async()=>{
+      const newStatus=status.value;
+      status.disabled=true;
 
       try{
-        const result=await api("/api/admin/orders",{
+        await api("/api/admin/orders",{
           method:"PATCH",
-          body:JSON.stringify({id:order.id,status:newStatus})
+          body:JSON.stringify({
+            id:order.id,
+            status:newStatus
+          })
         });
 
         order.status=newStatus;
         drawOrders();
-      }catch(error){
-        alert(error.message||"Imeshindikana kubadilisha status.");
-        select.disabled=false;
-      }
-    };
+        loadAnalytics();
 
-    card.append(top,details,select);
+        $("ordersMsg").textContent="Hali ya oda imebadilishwa.";
+
+      }catch(error){
+        status.value=order.status||"Pending";
+        $("ordersMsg").textContent="Imeshindwa kubadilisha oda: "+error.message;
+      }finally{
+        status.disabled=false;
+      }
+    });
+
+    const date=document.createElement("p");
+    date.className="muted";
+
+    if(order.createdAt){
+      date.textContent="Tarehe: "+new Date(order.createdAt).toLocaleString();
+    }
+
+    card.append(title,details,amount,type,statusLabel,status,date);
     box.append(card);
   });
 }
 
-async function loadOrders(){
-  $("ordersMsg").textContent="Inapakia oda...";
-
-  try{
-    const data=await api("/api/admin/orders");
-    orders=Array.isArray(data.orders)?data.orders:[];
-    $("ordersMsg").textContent="";
-    drawOrders();
-  }catch(error){
-    $("ordersMsg").textContent=error.message||"Hitilafu ya kupata oda.";
-  }
-}
-
 $("refreshOrders").addEventListener("click",loadOrders);
 
-// LOGIN / LOGOUT
+// ANALYTICS
 
-async function doLogin(){
-  const password=$("password").value.trim();
+function loadAnalytics(){
+  const phones=new Set(
+    orders
+      .map(order=>String(order.phone||"").replace(/[^\d]/g,""))
+      .filter(Boolean)
+  );
 
-  if(!password){
-    $("loginMsg").textContent="Weka admin password.";
+  $("uniqueCustomers").textContent=phones.size;
+  $("analyticsOrders").textContent=orders.length;
+
+  const counts={};
+
+  orders.forEach(order=>{
+    if(order.status==="Cancelled")return;
+
+    const network=String(order.network||"Mtandao");
+    const bundle=String(order.bundleName||order.bundle||"Bando");
+    const name=network+" · "+bundle;
+
+    counts[name]=(counts[name]||0)+1;
+  });
+
+  const top=Object.entries(counts)
+    .map(([name,count])=>({name,count}))
+    .sort((a,b)=>b.count-a.count)
+    .slice(0,3);
+
+  const box=$("topBundles");
+  box.innerHTML="";
+
+  if(!top.length){
+    box.textContent="Bado hakuna mauzo.";
     return;
   }
 
-  $("login").disabled=true;
-  $("login").textContent="Inaingia...";
+  top.forEach((item,index)=>{
+    const row=document.createElement("div");
+    row.className="top-bundle";
 
-  try{
-    const result=await api("/api/login",{
-      method:"POST",
-      body:JSON.stringify({password})
-    });
+    const left=document.createElement("div");
 
-    if(!result.ok){
-      throw new Error(result.error||"Password si sahihi.");
-    }
+    const name=document.createElement("strong");
+    name.textContent=(index+1)+". "+item.name;
 
-    $("loginBox").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
+    const description=document.createElement("small");
+    description.textContent="Idadi ya oda";
 
-    await Promise.allSettled([
-      load(),
-      loadAgentItems(),
-      loadOrders(),
-      loadPayments()
-    ]);
+    left.append(name,description);
 
-    showPage("dashboard");
-  }catch(error){
-    $("loginMsg").textContent=error.message||"Imeshindikana kuingia.";
+    const count=document.createElement("b");
+    count.textContent=item.count;
+
+    row.append(left,count);
+    box.append(row);
+  });
+}
+
+$("refreshAnalytics").addEventListener("click",loadOrders);
+
+// PAYMENT MANAGEMENT
+
+function drawPayments(){
+  const box=$("paymentMethods");
+  box.innerHTML="";
+
+  if(!paymentMethods.length){
+    box.textContent="Hakuna njia za malipo.";
+    return;
   }
 
-  $("login").disabled=false;
-  $("login").textContent="Ingia kwenye app";
+  paymentMethods.forEach((method,index)=>{
+    const card=document.createElement("div");
+    card.className="payment-item";
+
+    const name=document.createElement("input");
+    name.placeholder="Jina la njia ya malipo";
+    name.value=method.name||"";
+
+    const number=document.createElement("input");
+    number.placeholder="Namba / Lipa Namba";
+    number.value=method.number||"";
+
+    const enabledLabel=document.createElement("label");
+    const enabled=document.createElement("input");
+    enabled.type="checkbox";
+    enabled.checked=method.enabled!==false;
+    enabled.style.width="auto";
+
+    enabledLabel.append(enabled,document.createTextNode(" Imewezeshwa"));
+
+    const remove=document.createElement("button");
+    remove.className="btn danger full";
+    remove.textContent="Futa Njia Hii";
+
+    name.addEventListener("input",()=>method.name=name.value);
+    number.addEventListener("input",()=>method.number=number.value);
+    enabled.addEventListener("change",()=>method.enabled=enabled.checked);
+
+    remove.addEventListener("click",()=>{
+      paymentMethods.splice(index,1);
+      drawPayments();
+    });
+
+    card.append(name,number,enabledLabel,remove);
+    box.append(card);
+  });
 }
 
-async function doLogout(){
+async function loadPayments(){
+  $("paymentMsg").textContent="Inapakia taarifa za malipo...";
+
   try{
-    await api("/api/logout",{method:"POST"});
-  }catch(e){}
+    const data=await api("/api/payment-settings");
 
-  $("dashboard").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
-  $("password").value="";
-  $("loginMsg").textContent="Umetoka kwenye akaunti.";
-  window.scrollTo({top:0,behavior:"smooth"});
+    $("recipientName").value=data.recipientName||"Ramadhan Kalolo";
+
+    paymentMethods=Array.isArray(data.methods)?data.methods:[];
+
+    drawPayments();
+    $("paymentMsg").textContent="";
+
+  }catch(error){
+    $("paymentMsg").textContent="Imeshindwa kupakia malipo: "+error.message;
+  }
 }
 
-$("login").addEventListener("click",doLogin);
+$("addPayment").addEventListener("click",()=>{
+  if(paymentMethods.length>=30){
+    $("paymentMsg").textContent="Umefikia kikomo cha njia 30 za malipo.";
+    return;
+  }
 
-$("password").addEventListener("keydown",event=>{
-  if(event.key==="Enter")doLogin();
+  paymentMethods.push({
+    name:"",
+    number:"",
+    enabled:true
+  });
+
+  drawPayments();
 });
 
-$("logout").addEventListener("click",doLogout);
-$("settingsLogout").addEventListener("click",doLogout);
+$("savePayments").addEventListener("click",async()=>{
+  const button=$("savePayments");
+  const enabledMethods=paymentMethods.filter(x=>x.enabled!==false);
+
+  if(!enabledMethods.length){
+    $("paymentMsg").textContent="Washa angalau njia moja ya malipo.";
+    return;
+  }
+
+  if(paymentMethods.some(x=>!String(x.name||"").trim()||!String(x.number||"").trim())){
+    $("paymentMsg").textContent="Jaza jina na namba za njia zote za malipo.";
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Inahifadhi...";
+
+  try{
+    await api("/api/admin/payment-settings",{
+      method:"PUT",
+      body:JSON.stringify({
+        recipientName:$("recipientName").value.trim(),
+        methods:paymentMethods
+      })
+    });
+
+    $("paymentMsg").textContent="Taarifa za malipo zimehifadhiwa.";
+
+  }catch(error){
+    $("paymentMsg").textContent="Imeshindwa kuhifadhi: "+error.message;
+  }finally{
+    button.disabled=false;
+    button.textContent="Hifadhi Malipo";
+  }
+});
+
+// LOGIN / LOGOUT
+
+async function checkSession(){
+  try{
+    await api("/api/admin/session");
+    showManager();
+  }catch(error){
+    showLogin();
+  }
+}
+
+function showManager(){
+  $("loginBox").classList.add("hidden");
+  $("managerApp").classList.remove("hidden");
+  $("logout").style.display="block";
+
+  Promise.allSettled([
+    load(),
+    loadAgentItems(),
+    loadOrders(),
+    loadPayments()
+  ]);
+}
+
+function showLogin(){
+  $("managerApp").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  $("logout").style.display="none";
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const button=$("loginBtn");
+  button.disabled=true;
+  button.textContent="Inaingia...";
+  $("loginMsg").textContent="";
+
+  try{
+    await api("/api/login",{
+      method:"POST",
+      body:JSON.stringify({
+        password:$("password").value
+      })
+    });
+
+    $("password").value="";
+    showManager();
+
+  }catch(error){
+    $("loginMsg").textContent=error.message;
+    $("loginMsg").classList.add("error");
+  }finally{
+    button.disabled=false;
+    button.textContent="Ingia";
+  }
+});
+
+async function logout(){
+  try{
+    await api("/api/logout",{method:"POST"});
+  }catch(error){}
+
+  showLogin();
+}
+
+$("logout").addEventListener("click",logout);
+$("settingsLogout").addEventListener("click",logout);
 
 // INSTALL MANAGER APP
 
@@ -975,27 +1222,26 @@ window.addEventListener("beforeinstallprompt",event=>{
 });
 
 $("install").addEventListener("click",async()=>{
-  if(!installPrompt)return;
+  if(!installPrompt){
+    alert("Kama app haiwezi kusakinishwa, tumia menu ya browser kisha chagua Add to Home Screen.");
+    return;
+  }
+
   installPrompt.prompt();
   await installPrompt.userChoice;
   installPrompt=null;
-  $("install").style.display="none";
 });
-
-window.addEventListener("appinstalled",()=>{
-  $("install").style.display="none";
-});
-
-// SERVICE WORKER
 
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("/manager-sw.js").catch(error=>{
-      console.error("Manager service worker:",error);
-    });
+    navigator.serviceWorker.register("/manager-sw.js").catch(()=>{});
   });
 }
+
+// START MANAGER
+
+checkSession();
+
 </script>
 </body>
 </html>
-
