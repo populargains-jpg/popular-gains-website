@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PGA">
+<meta name="apple-mobile-web-app-title" content="PGA Manager">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/pga-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/pga-icon.svg">
@@ -25,42 +25,61 @@
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:#f6fbfa;
-  font:15px system-ui,-apple-system,sans-serif;padding:0 0 36px
+  font:15px system-ui,-apple-system,sans-serif;
+  padding-bottom:35px
 }
 .top{height:5px;background:linear-gradient(90deg,var(--teal),var(--gold))}
 .wrap{max-width:760px;margin:auto;padding:18px 15px}
-.brand{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
-.brand img{width:58px;height:58px}
-.brand b{font-size:1.12rem;letter-spacing:.08em}
-.brand small{display:block;color:var(--gold);font-weight:800;letter-spacing:.13em}
+.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+.brand img{width:54px;height:54px}
+.brand b{font-size:1.1rem;letter-spacing:.08em}
+.brand small{display:block;color:var(--gold);font-weight:800;letter-spacing:.12em}
 .panel{
   background:var(--panel);border:1px solid var(--line);
   border-radius:18px;padding:18px;margin:14px 0
 }
 .muted{color:var(--muted);line-height:1.5}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#091719;border:1px solid var(--line);border-radius:13px;padding:14px}
-.stat small{display:block;color:var(--muted)}
-.stat strong{font-size:1.45rem;color:var(--teal)}
+.hidden{display:none!important}
 label{display:block;font-weight:800;margin:12px 0 6px}
 input,select{
   width:100%;padding:13px;border:1px solid #315052;
   border-radius:10px;background:#071113;color:white;font:inherit
 }
-input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
 .btn{
   border:0;border-radius:12px;padding:13px 16px;
   background:var(--teal);color:#031412;font:inherit;
   font-weight:900;cursor:pointer
 }
-.btn.secondary{background:#183638;color:#f6fbfa;border:1px solid var(--line)}
+.btn.secondary{background:#183638;color:white;border:1px solid var(--line)}
 .btn.danger{background:#7e2930;color:white}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%;margin-top:14px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .actions .btn{flex:1}
-.full{width:100%;margin-top:14px}
-.hidden{display:none!important}
 .msg{color:var(--gold);margin-top:10px;min-height:20px}
+.hint{font-size:.85rem;color:var(--muted)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar h2{margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{
+  background:#091719;border:1px solid var(--line);
+  border-radius:13px;padding:14px
+}
+.stat small{display:block;color:var(--muted)}
+.stat strong{font-size:1.35rem;color:var(--teal)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-card{
+  background:#091719;border:1px solid var(--line);
+  border-radius:15px;padding:17px 13px;text-align:left;
+  color:white;min-height:112px;cursor:pointer
+}
+.menu-card:active{border-color:var(--gold)}
+.menu-icon{font-size:1.65rem;display:block;margin-bottom:9px}
+.menu-card b{display:block;color:var(--teal);font-size:.98rem}
+.menu-card small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+.page-title{margin:0;color:var(--teal)}
+.back{margin-bottom:12px}
 .bundle{
   display:flex;justify-content:space-between;align-items:center;
   gap:10px;padding:13px 0;border-bottom:1px solid #294244
@@ -70,16 +89,12 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal)}
 .bundle strong{color:var(--gold);white-space:nowrap}
 .bundle .actions{margin-top:8px}
 .bundle .btn{padding:8px 11px;font-size:.85rem}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.bar h2{margin:0}
-.install{display:none}
-.hint{font-size:.88rem;color:var(--muted)}
 .order{padding:14px 0;border-bottom:1px solid #294244}
 .order:last-child{border:0}
+.order-info{color:var(--muted);font-size:.9rem;line-height:1.7;margin:8px 0}
 .order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .order-name{font-weight:900;color:var(--teal)}
-.order-price{font-weight:900;color:var(--gold);white-space:nowrap}
-.order-info{color:var(--muted);font-size:.9rem;line-height:1.7;margin:8px 0}
+.order-price{font-weight:900;color:var(--gold)}
 .order-id{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
 .order-type{
   display:inline-block;font-size:.75rem;font-weight:900;
@@ -92,176 +107,211 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal)}
 .status.processing{color:#54c7ff}
 .status.completed{color:#00d6a0}
 .status.cancelled{color:#ff8585}
-.order select{margin-top:5px}
-
-/* PAYMENT MANAGEMENT */
 .payment-method{
-  border:1px solid #315052;
-  background:#091719;
-  border-radius:14px;
-  padding:14px;
-  margin:12px 0;
+  border:1px solid #315052;background:#091719;
+  border-radius:14px;padding:14px;margin:12px 0
 }
-.payment-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
+.payment-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .payment-head b{color:var(--teal)}
-.payment-toggle{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  color:var(--muted);
-  font-size:.9rem;
-}
-.payment-toggle input{flex-shrink:0}
+.payment-toggle{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.9rem}
 .payment-method .btn{padding:9px 12px;font-size:.85rem}
-.payment-actions{display:flex;gap:8px;margin-top:12px}
-.payment-actions button{flex:1}
 .small-note{font-size:.83rem;color:var(--muted);line-height:1.5}
-
+.install{display:none}
 @media(max-width:440px){
+  .menu-grid{grid-template-columns:1fr 1fr}
   .bundle{align-items:flex-start;flex-direction:column}
   .bundle .actions{width:100%}
-  .order-top{align-items:flex-start;flex-direction:column}
-  .payment-head{align-items:flex-start;flex-direction:column}
+  .order-top,.payment-head{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 
 <body>
 <div class="top"></div>
-
 <main class="wrap">
 
 <header class="brand">
-<img src="/pga-icon.svg" alt="PGA">
-<div><b>POPULAR GAINS</b><small>MANAGER APP · AFRICA</small></div>
+  <img src="/pga-icon.svg" alt="PGA">
+  <div><b>POPULAR GAINS</b><small>MANAGER APP · AFRICA</small></div>
 </header>
 
+<!-- LOGIN -->
 <section class="panel" id="loginBox">
-<h2>Karibu PGA Manager</h2>
-<p class="muted">Ingia kwa admin password yako kusimamia vifurushi, bei, malipo na oda.</p>
-<label for="password">Admin password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Weka password">
-<button class="btn full" id="login">Ingia kwenye app</button>
-<div class="msg" id="loginMsg"></div>
+  <h2>Karibu PGA Manager</h2>
+  <p class="muted">Ingia kusimamia biashara yako ya Popular Gains Africa.</p>
+  <label for="password">Admin password</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Weka password">
+  <button class="btn full" id="login">Ingia kwenye app</button>
+  <div class="msg" id="loginMsg"></div>
 </section>
 
+<!-- MAIN DASHBOARD -->
 <section id="dashboard" class="hidden">
 
-<div class="stats">
-<div class="stat"><small>Vifurushi vya wateja</small><strong id="count">0</strong></div>
-<div class="stat"><small>Jumla ya bei za wateja</small><strong id="total">TSh 0</strong></div>
-<div class="stat"><small>Oda zote</small><strong id="orderCount">0</strong></div>
-<div class="stat"><small>Oda zinazosubiri</small><strong id="pendingCount">0</strong></div>
-</div>
+  <div class="bar">
+    <div>
+      <h2 style="margin:0">Dashboard</h2>
+      <p class="muted" style="margin:5px 0">Karibu kwenye usimamizi wa PGA.</p>
+    </div>
+    <button class="btn secondary" id="logout">Toka</button>
+  </div>
 
-<section class="panel">
-<div class="bar">
-<h2 id="formTitle">Ongeza kifurushi cha mteja</h2>
-<button class="btn secondary" id="logout">Toka</button>
-</div>
+  <div class="stats">
+    <div class="stat"><small>Vifurushi vya wateja</small><strong id="count">0</strong></div>
+    <div class="stat"><small>Jumla ya bei za wateja</small><strong id="total">TSh 0</strong></div>
+    <div class="stat"><small>Oda zote</small><strong id="orderCount">0</strong></div>
+    <div class="stat"><small>Oda zinazosubiri</small><strong id="pendingCount">0</strong></div>
+  </div>
 
-<label for="network">Mtandao</label>
-<select id="network">
-<option>Vodacom</option>
-<option>Yas</option>
-<option>Airtel</option>
-<option>Halotel</option>
-</select>
+  <section class="panel">
+    <h3 style="margin-top:0">Menu kuu</h3>
+    <div class="menu-grid">
+      <button class="menu-card" data-page="customerPage">
+        <span class="menu-icon">📦</span>
+        <b>Customer Prices</b>
+        <small>Ongeza na badilisha bei za wateja</small>
+      </button>
 
-<label for="bundleName">Jina la kifurushi</label>
-<input id="bundleName" placeholder="Mfano: 5GB">
+      <button class="menu-card" data-page="agentPage">
+        <span class="menu-icon">🤝</span>
+        <b>Agent Prices</b>
+        <small>Simamia bei maalum za Agents</small>
+      </button>
 
-<label for="price">Bei ya mteja (TSh)</label>
-<input id="price" type="number" min="0" inputmode="numeric" placeholder="Mfano: 7000">
+      <button class="menu-card" data-page="ordersPage">
+        <span class="menu-icon">🧾</span>
+        <b>View Orders</b>
+        <small>Angalia oda na badilisha status</small>
+      </button>
 
-<div class="actions">
-<button class="btn" id="save">Hifadhi kifurushi</button>
-<button class="btn secondary" id="cancel">Futa sehemu</button>
-</div>
-<div class="msg" id="saveMsg"></div>
+      <button class="menu-card" data-page="paymentsPage">
+        <span class="menu-icon">💳</span>
+        <b>Payments</b>
+        <small>Ongeza na simamia njia za malipo</small>
+      </button>
+
+      <button class="menu-card" data-page="settingsPage">
+        <span class="menu-icon">⚙️</span>
+        <b>Settings</b>
+        <small>Usimamizi na taarifa za app</small>
+      </button>
+
+      <button class="menu-card" data-page="dashboard">
+        <span class="menu-icon">📊</span>
+        <b>Dashboard</b>
+        <small>Rudi kuona takwimu za biashara</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- CUSTOMER PRICES -->
+  <section class="panel page hidden" id="customerPage">
+    <button class="btn secondary back" data-back>← Rudi Menu</button>
+    <h2 class="page-title">Customer Prices</h2>
+    <p class="muted">Simamia vifurushi na bei zinazouzwa kwa wateja wa kawaida.</p>
+
+    <h3 id="formTitle">Ongeza kifurushi cha mteja</h3>
+    <label for="network">Mtandao</label>
+    <select id="network">
+      <option>Vodacom</option><option>Yas</option>
+      <option>Airtel</option><option>Halotel</option>
+    </select>
+
+    <label for="bundleName">Jina la kifurushi</label>
+    <input id="bundleName" placeholder="Mfano: 5GB">
+
+    <label for="price">Bei ya mteja (TSh)</label>
+    <input id="price" type="number" min="0" inputmode="numeric" placeholder="Mfano: 7000">
+
+    <div class="actions">
+      <button class="btn" id="save">Hifadhi kifurushi</button>
+      <button class="btn secondary" id="cancel">Futa sehemu</button>
+    </div>
+    <div class="msg" id="saveMsg"></div>
+
+    <hr style="border-color:#294244;margin:22px 0">
+    <h3>Vifurushi vya Wateja</h3>
+    <input id="search" placeholder="Tafuta mtandao au kifurushi...">
+    <div id="items" class="muted">Inapakia...</div>
+  </section>
+
+  <!-- AGENT PRICES -->
+  <section class="panel page hidden" id="agentPage">
+    <button class="btn secondary back" data-back>← Rudi Menu</button>
+    <h2 class="page-title">Agent Prices</h2>
+    <p class="muted">Bei hizi ni tofauti na bei za wateja wa kawaida.</p>
+
+    <label for="agentNetwork">Mtandao</label>
+    <select id="agentNetwork">
+      <option>Vodacom</option><option>Yas</option>
+      <option>Airtel</option><option>Halotel</option>
+    </select>
+
+    <label for="agentBundleName">Jina la kifurushi</label>
+    <input id="agentBundleName" placeholder="Mfano: 5GB">
+
+    <label for="agentPrice">Bei ya Agent (TSh)</label>
+    <input id="agentPrice" type="number" min="0" inputmode="numeric" placeholder="Mfano: 6000">
+
+    <div class="actions">
+      <button class="btn" id="agentSave">Hifadhi bei ya Agent</button>
+      <button class="btn secondary" id="agentCancel">Futa sehemu</button>
+    </div>
+    <div class="msg" id="agentSaveMsg"></div>
+
+    <hr style="border-color:#294244;margin:22px 0">
+    <h3>Orodha ya Bei za Agents</h3>
+    <input id="agentSearch" placeholder="Tafuta kifurushi cha Agent...">
+    <div id="agentItems" class="muted">Inapakia bei za Agents...</div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="panel page hidden" id="ordersPage">
+    <button class="btn secondary back" data-back>← Rudi Menu</button>
+    <div class="bar">
+      <h2 class="page-title">View Orders</h2>
+      <button class="btn secondary" id="refreshOrders">Refresh</button>
+    </div>
+    <p class="muted">Oda za wateja na Agents zitaonekana hapa.</p>
+    <div id="ordersMsg" class="msg"></div>
+    <div id="ordersList" class="muted">Inapakia oda...</div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section class="panel page hidden" id="paymentsPage">
+    <button class="btn secondary back" data-back>← Rudi Menu</button>
+    <h2 class="page-title">Payment Management</h2>
+    <p class="muted">Ongeza, badilisha au futa njia za malipo zinazoonekana kwa wateja na Agents.</p>
+
+    <label for="recipientName">Jina la mpokeaji</label>
+    <input id="recipientName" maxlength="80" placeholder="Mfano: Ramadhan Kalolo">
+
+    <h3>Njia za Malipo</h3>
+    <div id="paymentMethods"><p class="muted">Inapakia njia za malipo...</p></div>
+
+    <div class="actions">
+      <button class="btn secondary" id="addPayment">+ Ongeza njia</button>
+      <button class="btn" id="savePayments">Hifadhi malipo</button>
+    </div>
+    <div class="msg" id="paymentMsg"></div>
+    <p class="small-note">Angalau njia moja lazima iwe imewashwa. Kikomo ni njia 30 za malipo.</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel page hidden" id="settingsPage">
+    <button class="btn secondary back" data-back>← Rudi Menu</button>
+    <h2 class="page-title">Settings</h2>
+    <p class="muted">Mipangilio ya PGA Manager.</p>
+    <div class="panel">
+      <b>Popular Gains Africa</b>
+      <p class="muted">Manager App — usimamizi wa bei, oda na malipo.</p>
+      <p class="hint">Tumia akaunti ya admin pekee. Usimpe mtu mwingine password yako.</p>
+    </div>
+    <button class="btn secondary full install" id="install">Install PGA Manager kwenye simu</button>
+    <button class="btn danger full" id="settingsLogout">Toka kwenye akaunti</button>
+  </section>
+
 </section>
-
-<section class="panel">
-<h2>Vifurushi vya Wateja</h2>
-<input id="search" placeholder="Tafuta mtandao au kifurushi...">
-<div id="items" class="muted">Inapakia...</div>
-</section>
-
-<section class="panel">
-<h2>Bei za Agents</h2>
-<p class="muted">Hapa unaweka bei tofauti za Agents. Bei hizi hazibadilishi bei za wateja wa kawaida.</p>
-
-<label for="agentNetwork">Mtandao</label>
-<select id="agentNetwork">
-<option>Vodacom</option>
-<option>Yas</option>
-<option>Airtel</option>
-<option>Halotel</option>
-</select>
-
-<label for="agentBundleName">Jina la kifurushi</label>
-<input id="agentBundleName" placeholder="Mfano: 5GB">
-
-<label for="agentPrice">Bei ya Agent (TSh)</label>
-<input id="agentPrice" type="number" min="0" inputmode="numeric" placeholder="Mfano: 6000">
-
-<div class="actions">
-<button class="btn" id="agentSave">Hifadhi bei ya Agent</button>
-<button class="btn secondary" id="agentCancel">Futa sehemu</button>
-</div>
-
-<div class="msg" id="agentSaveMsg"></div>
-<hr style="border-color:#294244;margin:18px 0">
-<h3>Orodha ya Bei za Agents</h3>
-<input id="agentSearch" placeholder="Tafuta kifurushi cha Agent...">
-<div id="agentItems" class="muted">Inapakia bei za Agents...</div>
-</section>
-
-<!-- PAYMENT MANAGEMENT -->
-<section class="panel" id="paymentPanel">
-<h2>Payment Management</h2>
-<p class="muted">Simamia njia za malipo zinazoonekana kwa wateja na Agents kwenye ukurasa wa kuagiza.</p>
-
-<label for="recipientName">Jina la mpokeaji</label>
-<input id="recipientName" maxlength="80" placeholder="Mfano: Ramadhan Kalolo">
-
-<div class="bar" style="margin-top:22px">
-<h3>Njia za Malipo</h3>
-</div>
-
-<div id="paymentMethods">
-<p class="muted">Inapakia njia za malipo...</p>
-</div>
-
-<div class="actions">
-<button class="btn secondary" id="addPayment">+ Ongeza njia ya malipo</button>
-<button class="btn" id="savePayments">Hifadhi malipo</button>
-</div>
-
-<div class="msg" id="paymentMsg"></div>
-<p class="small-note">Angalau njia moja lazima iwe imewashwa. Unaweza kuweka hadi njia 30 za malipo.</p>
-</section>
-
-<section class="panel" id="ordersPanel">
-<div class="bar">
-<h2>Maagizo ya Wateja na Agents</h2>
-<button class="btn secondary" id="refreshOrders">Refresh</button>
-</div>
-<p class="muted">Oda zote zitaonekana hapa. Oda za Agent zitawekewa alama tofauti.</p>
-<div id="ordersMsg" class="msg"></div>
-<div id="ordersList" class="muted">Inapakia maagizo...</div>
-</section>
-
-<button class="btn secondary full install" id="install">Install PGA kwenye simu</button>
-<p class="hint">Bei za wateja, Agents na malipo zinasimamiwa sehemu tofauti.</p>
-
-</section>
-</main>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -274,10 +324,8 @@ async function api(path,opts={}){
     ...opts,
     headers:{"content-type":"application/json",...(opts.headers||{})}
   });
-
   let data={};
   try{data=await r.json()}catch{}
-
   if(!r.ok)throw new Error(data.error||"Hitilafu imetokea");
   return data;
 }
@@ -285,6 +333,35 @@ async function api(path,opts={}){
 function money(value){
   return "TSh "+Number(value||0).toLocaleString("en-US");
 }
+
+function showPage(pageId){
+  document.querySelectorAll(".page").forEach(page=>page.classList.add("hidden"));
+  if(pageId==="dashboard"){
+    document.querySelectorAll(".menu-card").forEach(x=>x.classList.remove("hidden"));
+    return;
+  }
+  const page=$(pageId);
+  if(page)page.classList.remove("hidden");
+  document.querySelectorAll(".menu-card").forEach(x=>x.classList.add("hidden"));
+}
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+    if(button.dataset.page==="ordersPage")loadOrders();
+    if(button.dataset.page==="paymentsPage")loadPayments();
+    if(button.dataset.page==="agentPage")loadAgentItems();
+    if(button.dataset.page==="customerPage")load();
+  });
+});
+
+document.querySelectorAll("[data-back]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".page").forEach(page=>page.classList.add("hidden"));
+    document.querySelectorAll(".menu-card").forEach(x=>x.classList.remove("hidden"));
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
 
 // CUSTOMER BUNDLES
 
@@ -301,15 +378,10 @@ function draw(){
   const q=$("search").value.trim().toLowerCase();
   const box=$("items");
   box.innerHTML="";
-
-  const filtered=items.filter(x=>
-    (x.network+" "+x.bundle).toLowerCase().includes(q)
-  );
+  const filtered=items.filter(x=>(x.network+" "+x.bundle).toLowerCase().includes(q));
 
   $("count").textContent=items.length;
-  $("total").textContent=money(
-    items.reduce((s,x)=>s+Number(x.price||0),0)
-  );
+  $("total").textContent=money(items.reduce((s,x)=>s+Number(x.price||0),0));
 
   if(!filtered.length){
     box.textContent=items.length?"Hakuna matokeo.":"Bado hujaongeza vifurushi.";
@@ -319,7 +391,6 @@ function draw(){
   filtered.forEach(x=>{
     const row=document.createElement("div");
     row.className="bundle";
-
     const left=document.createElement("div");
     const name=document.createElement("b");
     const small=document.createElement("small");
@@ -363,8 +434,13 @@ function draw(){
 }
 
 async function load(){
-  items=await api("/api/bundles");
-  draw();
+  try{
+    const data=await api("/api/bundles");
+    items=Array.isArray(data)?data:(data.bundles||[]);
+    draw();
+  }catch(e){
+    $("items").textContent="Imeshindikana kupakia vifurushi: "+e.message;
+  }
 }
 
 async function saveAll(){
@@ -373,15 +449,48 @@ async function saveAll(){
       method:"PUT",
       body:JSON.stringify(items)
     });
-
     items=data.bundles;
     draw();
-    $("saveMsg").textContent="Imehifadhiwa kikamilifu. Tovuti imesasishwa.";
+    $("saveMsg").textContent="Imehifadhiwa kikamilifu.";
     reset();
   }catch(e){
     $("saveMsg").textContent=e.message;
   }
 }
+  
+// CUSTOMER SAVE BUTTONS
+
+$("save").onclick=async()=>{
+  const network=$("network").value;
+  const bundle=$("bundleName").value.trim();
+  const price=Number($("price").value);
+
+  if(!bundle||!Number.isFinite(price)||price<=0){
+    $("saveMsg").textContent="Weka jina la kifurushi na bei sahihi.";
+    return;
+  }
+
+  if(editing){
+    const index=items.findIndex(x=>x.id===editing);
+    if(index!==-1){
+      items[index]={...items[index],network,bundle,price};
+    }
+  }else{
+    items.push({
+      id:"bundle_"+crypto.randomUUID().replace(/-/g,"").slice(0,16),
+      network,bundle,price
+    });
+  }
+
+  await saveAll();
+};
+
+$("cancel").onclick=()=>{
+  reset();
+  $("saveMsg").textContent="";
+};
+
+$("search").addEventListener("input",draw);
 
 // AGENT BUNDLES
 
@@ -433,7 +542,6 @@ function drawAgentItems(){
       $("agentBundleName").value=x.bundle;
       $("agentPrice").value=x.price;
       $("agentSave").textContent="Hifadhi mabadiliko";
-      $("agentSaveMsg").textContent="Unabadilisha: "+x.bundle;
       window.scrollTo({top:0,behavior:"smooth"});
     };
 
@@ -456,7 +564,8 @@ function drawAgentItems(){
 
 async function loadAgentItems(){
   try{
-    agentItems=await api("/api/admin/agent-bundles");
+    const data=await api("/api/admin/agent-bundles");
+    agentItems=Array.isArray(data)?data:(data.bundles||[]);
     drawAgentItems();
   }catch(e){
     $("agentItems").textContent="Imeshindikana kupakia bei za Agents: "+e.message;
@@ -470,7 +579,7 @@ async function saveAgentAll(){
       body:JSON.stringify(agentItems)
     });
 
-    agentItems=data.bundles;
+    agentItems=data.bundles||[];
     drawAgentItems();
     $("agentSaveMsg").textContent="Bei za Agents zimehifadhiwa kikamilifu.";
     resetAgent();
@@ -478,6 +587,38 @@ async function saveAgentAll(){
     $("agentSaveMsg").textContent=e.message;
   }
 }
+
+$("agentSave").onclick=async()=>{
+  const network=$("agentNetwork").value;
+  const bundle=$("agentBundleName").value.trim();
+  const price=Number($("agentPrice").value);
+
+  if(!bundle||!Number.isFinite(price)||price<=0){
+    $("agentSaveMsg").textContent="Weka jina la kifurushi na bei sahihi.";
+    return;
+  }
+
+  if(agentEditing){
+    const index=agentItems.findIndex(x=>x.id===agentEditing);
+    if(index!==-1){
+      agentItems[index]={...agentItems[index],network,bundle,price};
+    }
+  }else{
+    agentItems.push({
+      id:"agent_"+crypto.randomUUID().replace(/-/g,"").slice(0,16),
+      network,bundle,price
+    });
+  }
+
+  await saveAgentAll();
+};
+
+$("agentCancel").onclick=()=>{
+  resetAgent();
+  $("agentSaveMsg").textContent="";
+};
+
+$("agentSearch").addEventListener("input",drawAgentItems);
 
 // PAYMENT MANAGEMENT
 
@@ -490,10 +631,7 @@ function drawPaymentMethods(){
   box.innerHTML="";
 
   if(!paymentMethods.length){
-    const p=document.createElement("p");
-    p.className="muted";
-    p.textContent="Hakuna njia za malipo. Ongeza njia mpya.";
-    box.append(p);
+    box.textContent="Hakuna njia za malipo. Ongeza njia mpya.";
     return;
   }
 
@@ -514,9 +652,6 @@ function drawPaymentMethods(){
     const toggle=document.createElement("input");
     toggle.type="checkbox";
     toggle.checked=item.enabled===true;
-    toggle.onchange=()=>{
-      item.enabled=toggle.checked;
-    };
 
     const toggleText=document.createElement("span");
     toggleText.textContent=toggle.checked?"Imewezeshwa":"Imezimwa";
@@ -533,7 +668,6 @@ function drawPaymentMethods(){
     nameLabel.textContent="Jina la njia ya malipo";
 
     const nameInput=document.createElement("input");
-    nameInput.type="text";
     nameInput.maxLength=60;
     nameInput.value=item.name||"";
     nameInput.placeholder="Mfano: HaloPesa";
@@ -543,7 +677,6 @@ function drawPaymentMethods(){
     numberLabel.textContent="Namba ya malipo";
 
     const numberInput=document.createElement("input");
-    numberInput.type="text";
     numberInput.maxLength=60;
     numberInput.value=item.number||"";
     numberInput.placeholder="Mfano: 0617732757";
@@ -553,7 +686,7 @@ function drawPaymentMethods(){
     del.className="btn danger full";
     del.textContent="Futa njia hii";
     del.onclick=()=>{
-      if(!confirm("Una uhakika unataka kufuta njia hii ya malipo?"))return;
+      if(!confirm("Una uhakika unataka kufuta njia hii?"))return;
       paymentMethods=paymentMethods.filter(x=>x.id!==item.id);
       drawPaymentMethods();
     };
@@ -606,7 +739,7 @@ $("savePayments").onclick=async()=>{
   }
 
   if(!paymentMethods.length){
-    $("paymentMsg").textContent="Lazima uwe na angalau njia moja ya malipo.";
+    $("paymentMsg").textContent="Lazima uwe na angalau njia moja.";
     return;
   }
 
@@ -617,7 +750,7 @@ $("savePayments").onclick=async()=>{
 
   for(const item of paymentMethods){
     if(!item.name.trim()||!item.number.trim()){
-      $("paymentMsg").textContent="Jaza jina na namba za njia zote za malipo.";
+      $("paymentMsg").textContent="Jaza jina na namba za njia zote.";
       return;
     }
   }
@@ -629,13 +762,10 @@ $("savePayments").onclick=async()=>{
   try{
     const data=await api("/api/admin/payment-settings",{
       method:"PUT",
-      body:JSON.stringify({
-        recipientName,
-        methods:paymentMethods
-      })
+      body:JSON.stringify({recipientName,methods:paymentMethods})
     });
 
-    paymentMethods=data.settings.methods.map(x=>({...x}));
+    paymentMethods=(data.settings.methods||[]).map(x=>({...x}));
     drawPaymentMethods();
     $("paymentMsg").textContent="Malipo yamehifadhiwa kikamilifu!";
   }catch(e){
@@ -647,6 +777,16 @@ $("savePayments").onclick=async()=>{
 };
 
 // ORDERS
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
 
 function statusClass(status){
   return ({
@@ -686,12 +826,12 @@ function drawOrders(){
     const card=document.createElement("div");
     card.className="order";
 
-    const top=document.createElement(""div");
+    const top=document.createElement("div");
     top.className="order-top";
 
     const title=document.createElement("div");
     title.innerHTML=`
-      <strong>Oda #${escapeHTML(String(order.id||""))}</strong>
+      <strong>Oda #${escapeHTML(order.id||"")}</strong>
       <small>${escapeHTML(formatDate(order.createdAt||order.date))}</small>
     `;
 
@@ -702,21 +842,18 @@ function drawOrders(){
     top.append(title,status);
 
     const details=document.createElement("div");
-    details.className="order-details";
+    details.className="order-info";
 
     details.innerHTML=`
       <p><strong>Mteja:</strong> ${escapeHTML(order.customerName||order.name||"-")}</p>
       <p><strong>Namba:</strong> ${escapeHTML(order.phone||"-")}</p>
       <p><strong>Mtandao:</strong> ${escapeHTML(order.network||"-")}</p>
       <p><strong>Bando:</strong> ${escapeHTML(order.bundleName||order.bundle||"-")}</p>
-      <p><strong>Bei:</strong> TSh ${escapeHTML(String(order.price||"-"))}</p>
+      <p><strong>Bei:</strong> TSh ${escapeHTML(order.price||"-")}</p>
       <p><strong>Malipo:</strong> ${escapeHTML(order.paymentMethod||"-")}</p>
       <p><strong>Namba ya malipo:</strong> ${escapeHTML(order.paymentNumber||"-")}</p>
       <p><strong>Transaction ID:</strong> ${escapeHTML(order.transactionId||"-")}</p>
     `;
-
-    const actions=document.createElement("div");
-    actions.className="order-actions";
 
     const select=document.createElement("select");
 
@@ -724,9 +861,7 @@ function drawOrders(){
       const option=document.createElement("option");
       option.value=value;
       option.textContent=value;
-      if((order.status||"Pending")===value){
-        option.selected=true;
-      }
+      option.selected=(order.status||"Pending")===value;
       select.appendChild(option);
     });
 
@@ -735,58 +870,132 @@ function drawOrders(){
       select.disabled=true;
 
       try{
-        const response=await fetch("/api/admin/orders",{
+        const result=await api("/api/admin/orders",{
           method:"PATCH",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({
-            id:order.id,
-            status:newStatus
-          })
+          body:JSON.stringify({id:order.id,status:newStatus})
         });
-
-        const result=await response.json();
-
-        if(!response.ok){
-          throw new Error(result.error||"Imeshindikana kubadilisha status.");
-        }
 
         order.status=newStatus;
         drawOrders();
       }catch(error){
-        alert(error.message||"Hitilafu imetokea.");
+        alert(error.message||"Imeshindikana kubadilisha status.");
         select.disabled=false;
       }
     };
 
-    actions.appendChild(select);
-
-    card.append(top,details,actions);
-    box.appendChild(card);
+    card.append(top,details,select);
+    box.append(card);
   });
 }
 
 async function loadOrders(){
+  $("ordersMsg").textContent="Inapakia oda...";
+
   try{
-    const response=await fetch("/api/admin/orders");
-    const data=await response.json();
-
-    if(!response.ok){
-      throw new Error(data.error||"Imeshindikana kupata oda.");
-    }
-
+    const data=await api("/api/admin/orders");
     orders=Array.isArray(data.orders)?data.orders:[];
+    $("ordersMsg").textContent="";
     drawOrders();
   }catch(error){
-    $("ordersList").textContent=error.message||"Hitilafu ya kupata oda.";
+    $("ordersMsg").textContent=error.message||"Hitilafu ya kupata oda.";
   }
 }
 
-// REFRESH ORDERS
 $("refreshOrders").addEventListener("click",loadOrders);
 
-// INITIAL LOAD
-loadOrders();
+// LOGIN / LOGOUT
 
+async function doLogin(){
+  const password=$("password").value.trim();
+
+  if(!password){
+    $("loginMsg").textContent="Weka admin password.";
+    return;
+  }
+
+  $("login").disabled=true;
+  $("login").textContent="Inaingia...";
+
+  try{
+    const result=await api("/api/login",{
+      method:"POST",
+      body:JSON.stringify({password})
+    });
+
+    if(!result.ok){
+      throw new Error(result.error||"Password si sahihi.");
+    }
+
+    $("loginBox").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+
+    await Promise.allSettled([
+      load(),
+      loadAgentItems(),
+      loadOrders(),
+      loadPayments()
+    ]);
+
+    showPage("dashboard");
+  }catch(error){
+    $("loginMsg").textContent=error.message||"Imeshindikana kuingia.";
+  }
+
+  $("login").disabled=false;
+  $("login").textContent="Ingia kwenye app";
+}
+
+async function doLogout(){
+  try{
+    await api("/api/logout",{method:"POST"});
+  }catch(e){}
+
+  $("dashboard").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  $("password").value="";
+  $("loginMsg").textContent="Umetoka kwenye akaunti.";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("login").addEventListener("click",doLogin);
+
+$("password").addEventListener("keydown",event=>{
+  if(event.key==="Enter")doLogin();
+});
+
+$("logout").addEventListener("click",doLogout);
+$("settingsLogout").addEventListener("click",doLogout);
+
+// INSTALL MANAGER APP
+
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt=event;
+  $("install").style.display="block";
+});
+
+$("install").addEventListener("click",async()=>{
+  if(!installPrompt)return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt=null;
+  $("install").style.display="none";
+});
+
+window.addEventListener("appinstalled",()=>{
+  $("install").style.display="none";
+});
+
+// SERVICE WORKER
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("/manager-sw.js").catch(error=>{
+      console.error("Manager service worker:",error);
+    });
+  });
+}
 </script>
 </body>
 </html>
+
