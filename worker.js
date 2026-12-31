@@ -43,10 +43,7 @@ function safeEqual(a, b) {
   if (aa.length !== bb.length) return false;
 
   let diff = 0;
-
-  for (let i = 0; i < aa.length; i++) {
-    diff |= aa[i] ^ bb[i];
-  }
+  for (let i = 0; i < aa.length; i++) diff |= aa[i] ^ bb[i];
 
   return diff === 0;
 }
@@ -115,11 +112,9 @@ async function validSession(request, secret, cookieName) {
   }
 
   const parts = token.split(".");
-
   if (parts.length !== 2) return false;
 
   const expected = await sign(parts[0], secret);
-
   if (!safeEqual(parts[1], expected)) return false;
 
   try {
@@ -166,11 +161,8 @@ async function requireAgent(request, env) {
   );
 }
 
-// CUSTOMER BUNDLES
-
 async function readBundles(env) {
   const raw = await env.BUNDLES.get("catalog");
-
   if (!raw) return [];
 
   try {
@@ -181,11 +173,8 @@ async function readBundles(env) {
   }
 }
 
-// AGENT BUNDLES
-
 async function readAgentBundles(env) {
   const raw = await env.BUNDLES.get("agent_catalog");
-
   if (!raw) return [];
 
   try {
@@ -206,7 +195,6 @@ async function readPaymentSettings(env) {
 
   try {
     const raw = await env.BUNDLES.get("payment_settings");
-
     if (!raw) return fallback;
 
     const saved = JSON.parse(raw);
@@ -258,7 +246,6 @@ async function getSelectedPayment(env, paymentMethodId) {
 
 async function readOrders(env) {
   const raw = await env.ORDERS.get("orders");
-
   if (!raw) return [];
 
   try {
@@ -271,7 +258,6 @@ async function readOrders(env) {
 
 async function saveOrder(env, order) {
   const orders = await readOrders(env);
-
   orders.unshift(order);
 
   await env.ORDERS.put(
@@ -284,10 +270,7 @@ async function saveOrder(env, order) {
 
 function validateCatalog(items) {
   if (!Array.isArray(items) || items.length > 300) {
-    return {
-      ok: false,
-      error: "Orodha ya vifurushi si sahihi."
-    };
+    return { ok: false, error: "Orodha ya vifurushi si sahihi." };
   }
 
   const clean = [];
@@ -295,10 +278,7 @@ function validateCatalog(items) {
 
   for (const item of items) {
     if (!item || typeof item !== "object") {
-      return {
-        ok: false,
-        error: "Kuna kifurushi kisicho sahihi."
-      };
+      return { ok: false, error: "Kuna kifurushi kisicho sahihi." };
     }
 
     const network = String(item.network || "").trim();
@@ -317,14 +297,10 @@ function validateCatalog(items) {
       id.length > 100 ||
       ids.has(id)
     ) {
-      return {
-        ok: false,
-        error: "Kagua mtandao, kifurushi, ID na bei."
-      };
+      return { ok: false, error: "Kagua mtandao, kifurushi, ID na bei." };
     }
 
     ids.add(id);
-
     clean.push({
       id,
       network,
@@ -340,10 +316,7 @@ function validateCatalog(items) {
 
 function validateOrderDetails(body) {
   if (!body || typeof body !== "object") {
-    return {
-      ok: false,
-      error: "Taarifa za oda si sahihi."
-    };
+    return { ok: false, error: "Taarifa za oda si sahihi." };
   }
 
   const network = String(body.network || "").trim();
@@ -401,6 +374,82 @@ function createWhatsAppUrl(order) {
 
   return "https://wa.me/255675732757?text=" +
     encodeURIComponent(message);
+}
+
+// PAYMENT SETTINGS VALIDATION
+// Inaruhusu njia 1 hadi 30, zenye ID tofauti.
+
+function validatePaymentSettings(body) {
+  if (!body || typeof body !== "object") {
+    return { ok: false, error: "Taarifa za malipo si sahihi." };
+  }
+
+  const recipientName = String(body.recipientName || "").trim();
+
+  if (
+    !recipientName ||
+    recipientName.length > 80 ||
+    !Array.isArray(body.methods) ||
+    body.methods.length < 1 ||
+    body.methods.length > 30
+  ) {
+    return {
+      ok: false,
+      error: "Weka jina la mpokeaji na angalau njia moja ya malipo (zisizozidi 30)."
+    };
+  }
+
+  const cleanMethods = [];
+  const ids = new Set();
+
+  for (const item of body.methods) {
+    if (!item || typeof item !== "object") {
+      return { ok: false, error: "Njia ya malipo si sahihi." };
+    }
+
+    const id = String(item.id || "").trim();
+    const name = String(item.name || "").trim();
+    const number = String(item.number || "").trim();
+
+    if (
+      !/^[a-zA-Z0-9_-]{2,60}$/.test(id) ||
+      !name ||
+      name.length > 60 ||
+      !number ||
+      number.length > 60 ||
+      typeof item.enabled !== "boolean" ||
+      ids.has(id)
+    ) {
+      return {
+        ok: false,
+        error: "Kagua ID, jina, namba na hali ya kila njia ya malipo."
+      };
+    }
+
+    ids.add(id);
+
+    cleanMethods.push({
+      id,
+      name,
+      number,
+      enabled: item.enabled
+    });
+  }
+
+  if (!cleanMethods.some(item => item.enabled)) {
+    return {
+      ok: false,
+      error: "Lazima kuwe na angalau njia moja ya malipo iliyo enabled."
+    };
+  }
+
+  return {
+    ok: true,
+    settings: {
+      recipientName,
+      methods: cleanMethods
+    }
+  };
 }
 
 // MAIN API ROUTER
@@ -466,9 +515,7 @@ async function api(request, env) {
       String(body.password || ""),
       env.ADMIN_PASSWORD
     )) {
-      return json({
-        error: "Password si sahihi."
-      }, 401);
+      return json({ error: "Password si sahihi." }, 401);
     }
 
     const token = await makeSession(
@@ -480,11 +527,7 @@ async function api(request, env) {
       { ok: true },
       200,
       {
-        "set-cookie": cookie(
-          COOKIE_NAME,
-          token,
-          SESSION_TTL
-        )
+        "set-cookie": cookie(COOKIE_NAME, token, SESSION_TTL)
       }
     );
   }
@@ -495,9 +538,7 @@ async function api(request, env) {
     return json(
       { ok: true },
       200,
-      {
-        "set-cookie": cookie(COOKIE_NAME, "", 0)
-      }
+      { "set-cookie": cookie(COOKIE_NAME, "", 0) }
     );
   }
 
@@ -526,14 +567,9 @@ async function api(request, env) {
 
     const result = validateCatalog(body);
 
-    if (!result.ok) {
-      return json({ error: result.error }, 400);
-    }
+    if (!result.ok) return json({ error: result.error }, 400);
 
-    await env.BUNDLES.put(
-      "catalog",
-      JSON.stringify(result.clean)
-    );
+    await env.BUNDLES.put("catalog", JSON.stringify(result.clean));
 
     return json({
       ok: true,
@@ -562,9 +598,7 @@ async function api(request, env) {
       String(body.password || ""),
       env.AGENT_PASSWORD
     )) {
-      return json({
-        error: "Agent password si sahihi."
-      }, 401);
+      return json({ error: "Agent password si sahihi." }, 401);
     }
 
     const token = await makeSession(
@@ -592,11 +626,7 @@ async function api(request, env) {
       { ok: true },
       200,
       {
-        "set-cookie": cookie(
-          AGENT_COOKIE_NAME,
-          "",
-          0
-        )
+        "set-cookie": cookie(AGENT_COOKIE_NAME, "", 0)
       }
     );
   }
@@ -648,9 +678,7 @@ async function api(request, env) {
 
     const result = validateCatalog(body);
 
-    if (!result.ok) {
-      return json({ error: result.error }, 400);
-    }
+    if (!result.ok) return json({ error: result.error }, 400);
 
     await env.BUNDLES.put(
       "agent_catalog",
@@ -688,79 +716,20 @@ async function api(request, env) {
       return json({ error: "Data si sahihi." }, 400);
     }
 
-    const recipientName = String(body.recipientName || "").trim();
+    const result = validatePaymentSettings(body);
 
-    if (
-      !recipientName ||
-      recipientName.length > 80 ||
-      !Array.isArray(body.methods) ||
-      body.methods.length !== 4
-    ) {
-      return json({
-        error: "Kagua jina la mpokeaji na njia zote nne za malipo."
-      }, 400);
+    if (!result.ok) {
+      return json({ error: result.error }, 400);
     }
-
-    const allowedIds = ["halopesa", "mixx", "airtel", "mpesa"];
-    const cleanMethods = [];
-
-    for (const item of body.methods) {
-      if (!item || typeof item !== "object") {
-        return json({
-          error: "Taarifa za njia ya malipo si sahihi."
-        }, 400);
-      }
-
-      const id = String(item.id || "");
-      const name = String(item.name || "").trim();
-      const number = String(item.number || "").trim();
-
-      if (
-        !allowedIds.includes(id) ||
-        !name ||
-        name.length > 60 ||
-        !number ||
-        number.length > 30 ||
-        typeof item.enabled !== "boolean" ||
-        cleanMethods.some(existing => existing.id === id)
-      ) {
-        return json({
-          error: "Taarifa za njia ya malipo si sahihi."
-        }, 400);
-      }
-
-      cleanMethods.push({
-        id,
-        name,
-        number,
-        enabled: item.enabled
-      });
-    }
-
-    if (
-      allowedIds.some(id =>
-        !cleanMethods.some(item => item.id === id)
-      ) ||
-      !cleanMethods.some(item => item.enabled)
-    ) {
-      return json({
-        error: "Hakikisha njia zote nne zipo na angalau moja imewashwa."
-      }, 400);
-    }
-
-    const settings = {
-      recipientName,
-      methods: cleanMethods
-    };
 
     await env.BUNDLES.put(
       "payment_settings",
-      JSON.stringify(settings)
+      JSON.stringify(result.settings)
     );
 
     return json({
       ok: true,
-      settings
+      settings: result.settings
     });
   }
 
@@ -782,10 +751,7 @@ async function api(request, env) {
     }
 
     const details = validateOrderDetails(body);
-
-    if (!details.ok) {
-      return json({ error: details.error }, 400);
-    }
+    if (!details.ok) return json({ error: details.error }, 400);
 
     const payment = await getSelectedPayment(
       env,
@@ -867,10 +833,7 @@ async function api(request, env) {
     }
 
     const details = validateOrderDetails(body);
-
-    if (!details.ok) {
-      return json({ error: details.error }, 400);
-    }
+    if (!details.ok) return json({ error: details.error }, 400);
 
     const payment = await getSelectedPayment(
       env,
@@ -935,4 +898,93 @@ async function api(request, env) {
       return json({ error: "Tafadhali ingia tena." }, 401);
     }
 
-    if (!env.ORDE
+    if (!env.ORDERS) {
+      return json({ error: "Orders KV haijaunganishwa." }, 503);
+    }
+
+    return json(await readOrders(env));
+  }
+
+  // ADMIN UPDATE ORDER STATUS
+
+  if (path === "/api/admin/orders" && method === "PATCH") {
+    if (!await requireAdmin(request, env)) {
+      return json({ error: "Tafadhali ingia tena." }, 401);
+    }
+
+    if (!env.ORDERS) {
+      return json({ error: "Orders KV haijaunganishwa." }, 503);
+    }
+
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Taarifa si sahihi." }, 400);
+    }
+
+    const id = String(body.id || "");
+    const status = String(body.status || "");
+
+    if (!id || !ORDER_STATUSES.includes(status)) {
+      return json({
+        error: "Oda au status si sahihi."
+      }, 400);
+    }
+
+    const orders = await readOrders(env);
+    const index = orders.findIndex(order => order.id === id);
+
+    if (index === -1) {
+      return json({ error: "Oda haijapatikana." }, 404);
+    }
+
+    orders[index] = {
+      ...orders[index],
+      status,
+      updatedAt: new Date().toISOString()
+    };
+
+    await env.ORDERS.put(
+      "orders",
+      JSON.stringify(orders.slice(0, ORDER_LIMIT))
+    );
+
+    return json({
+      ok: true,
+      order: orders[index]
+    });
+  }
+
+  return json({
+    error: "API endpoint haijapatikana."
+  }, 404);
+}
+// WORKER ENTRY POINT
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/")) {
+      try {
+        return await api(request, env);
+      } catch (error) {
+        console.error("API ERROR:", error);
+
+        return json({
+          error: "Hitilafu ya server. Jaribu tena."
+        }, 500);
+      }
+    }
+
+    if (!env.ASSETS) {
+      return new Response("Website assets binding haipo.", {
+        status: 500
+      });
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
