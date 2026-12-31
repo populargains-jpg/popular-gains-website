@@ -7,34 +7,46 @@
 <meta name="theme-color" content="#050b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PGA Shop">
-<meta name="description" content="Nunua vifurushi vya internet kupitia Popular Gains Africa.">
+<meta name="description" content="Popular Gains Africa - Nunua bando kwa urahisi.">
 <link rel="manifest" href="/shop.webmanifest">
 <link rel="apple-touch-icon" href="/pga-icon-192.png">
 <title>PGA Shop | Popular Gains Africa</title>
 
 <style>
-:root{--bg:#050b0d;--panel:#102326;--teal:#00d6c2;--gold:#f6b934;--white:#f6fbfa;--muted:#a8bcba;--line:rgba(0,214,194,.2)}
+:root{
+--bg:#050b0d;--panel:#102326;--teal:#00d6c2;
+--gold:#f6b934;--white:#f6fbfa;--muted:#a8bcba;
+--line:rgba(0,214,194,.2)
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,sans-serif;line-height:1.5}
 .top{height:5px;background:linear-gradient(90deg,var(--teal),var(--gold))}
-header{padding:16px;text-align:center;border-bottom:1px solid var(--line)}
-.logo{font-size:23px;font-weight:1000;letter-spacing:2px;color:var(--teal)}
+header{text-align:center;padding:16px;border-bottom:1px solid var(--line)}
+.logo{font-size:25px;font-weight:1000;letter-spacing:3px;color:var(--teal)}
 header small{display:block;color:var(--gold);font-weight:800;letter-spacing:3px}
 main{width:min(100% - 28px,650px);margin:auto}
-.hero{text-align:center;padding:35px 8px 25px}
-.hero h1{font-size:30px;line-height:1.2;margin:8px 0}
+.hero{text-align:center;padding:30px 8px 20px}
+.hero h1{font-size:29px;line-height:1.2;margin:8px 0}
 .hero h1 span{color:var(--teal)}
 .hero p{color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;margin:18px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
 h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 8px}
 label{display:block;font-weight:800;margin:13px 0 6px}
 input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #315052;background:#071113;color:white;font:inherit}
 input[type=file]{padding:10px}
 button{cursor:pointer;font:inherit}
-.btn{width:100%;padding:14px;border:0;border-radius:30px;background:linear-gradient(135deg,var(--teal),#00a99d);color:#031412;font-weight:1000;margin-top:17px}
+.btn{width:100%;padding:14px;border:0;border-radius:30px;background:linear-gradient(135deg,var(--teal),#00a99d);color:#031412;font-weight:1000;margin-top:15px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.secondary{width:100%;padding:12px;border:1px solid var(--line);border-radius:25px;background:#071719;color:var(--teal);font-weight:800;margin-top:12px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-card{min-height:125px;text-align:left;padding:17px;border:1px solid var(--line);border-radius:16px;background:#102326;color:white}
+.menu-card .emoji{font-size:27px;display:block;margin-bottom:8px}
+.menu-card strong{display:block;color:var(--teal);font-size:16px}
+.menu-card small{color:var(--muted);display:block;margin-top:5px}
+.menu-card:active{border-color:var(--gold)}
 .networks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.net{padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:#071719;color:white;font-weight:800}
+.net{padding:11px 3px;border:1px solid var(--line);border-radius:12px;background:#071719;color:white;font-weight:800}
 .net.active{border-color:var(--teal);background:#123b38;color:var(--teal)}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .bundle{padding:13px;border:1px solid var(--line);border-radius:13px;background:#071719}
@@ -49,6 +61,14 @@ button{cursor:pointer;font:inherit}
 .payment-info{padding:13px;background:#071719;border:1px solid var(--line);border-radius:12px;margin-top:12px}
 .payment-info strong{color:var(--gold)}
 #receiptPreview{display:none;max-width:100%;max-height:260px;margin-top:12px;border-radius:12px;border:1px solid var(--line)}
+.view{display:none}
+.view.active{display:block}
+.back{display:inline-block;border:1px solid var(--line);background:#071719;color:var(--teal);padding:9px 15px;border-radius:20px;margin-bottom:15px;font-weight:800}
+.status-result{display:none;padding:14px;background:#071719;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.status-result strong{color:var(--gold)}
+.info-row{margin:10px 0}
+.info-row span{color:var(--muted);font-size:13px;display:block}
+.info-row b{color:var(--white)}
 footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
 footer b{color:var(--gold)}
 </style>
@@ -62,93 +82,190 @@ footer b{color:var(--gold)}
 </header>
 
 <main>
-  <section class="hero">
-    <div style="color:var(--gold);font-weight:900;letter-spacing:2px">BANDO & ONLINE BUSINESS</div>
-    <h1>Karibu <span>PGA Shop</span></h1>
-    <p>Chagua mtandao, pata kifurushi chako na agiza kwa urahisi.</p>
-    <button class="install" id="installBtn">INSTALL PGA CUSTOMER APP</button>
-  </section>
+  <!-- HOME MENU -->
+  <section id="homeView" class="view active">
+    <div class="hero">
+      <div style="color:var(--gold);font-weight:900;letter-spacing:2px">BANDO & ONLINE BUSINESS</div>
+      <h1>Karibu <span>PGA Shop</span></h1>
+      <p>Huduma zetu ziko hapa. Chagua unachotaka kufanya.</p>
+      <button class="install" id="installBtn">INSTALL PGA CUSTOMER APP</button>
+    </div>
 
-  <section class="panel">
-    <h2>1. Chagua mtandao</h2>
-    <div class="networks">
-      <button class="net" data-network="Vodacom">Vodacom</button>
-      <button class="net" data-network="Yas">Yas</button>
-      <button class="net" data-network="Airtel">Airtel</button>
-      <button class="net" data-network="Halotel">Halotel</button>
+    <div class="panel">
+      <h2>Karibu! Ungependa kufanya nini?</h2>
+      <div class="menu-grid">
+        <button class="menu-card" onclick="showView('buyView')">
+          <span class="emoji">📱</span>
+          <strong>Nunua Bando</strong>
+          <small>Chagua mtandao na kifurushi chako.</small>
+        </button>
+        <button class="menu-card" onclick="showView('trackView')">
+          <span class="emoji">🔎</span>
+          <strong>Fuatilia Oda</strong>
+          <small>Angalia hatua ya oda yako.</small>
+        </button>
+        <button class="menu-card" onclick="showView('helpView')">
+          <span class="emoji">💬</span>
+          <strong>Msaada</strong>
+          <small>Wasiliana nasi kwa msaada.</small>
+        </button>
+        <button class="menu-card" onclick="showView('aboutView')">
+          <span class="emoji">⭐</span>
+          <strong>Kuhusu Sisi</strong>
+          <small>Fahamu zaidi kuhusu PGA.</small>
+        </button>
+      </div>
     </div>
   </section>
 
-  <section class="panel">
-    <h2>2. Vifurushi na bei</h2>
-    <p class="muted" id="catalogInfo">Inapakia bei za sasa...</p>
-    <div class="cards" id="bundleCards"></div>
-  </section>
+  <!-- BUY BUNDLE -->
+  <section id="buyView" class="view">
+    <button class="back" onclick="showView('homeView')">← Rudi kwenye Menu</button>
 
-  <section class="panel" id="orderPanel">
-    <h2>3. Weka oda yako</h2>
-    <form id="orderForm">
-      <label for="network">Mtandao</label>
-      <select id="network" required>
-        <option value="">Chagua mtandao</option>
-        <option>Vodacom</option>
-        <option>Yas</option>
-        <option>Airtel</option>
-        <option>Halotel</option>
-      </select>
+    <div class="hero" style="padding-top:5px">
+      <h1>Nunua <span>Bando</span></h1>
+      <p>Chagua mtandao, kifurushi na ukamilishe oda yako.</p>
+    </div>
 
-      <label for="bundle">Kifurushi</label>
-      <select id="bundle" required>
-        <option value="">Chagua kifurushi</option>
-      </select>
-
-      <label for="customerName">Jina lako (si lazima)</label>
-      <input id="customerName" maxlength="60" placeholder="Andika jina lako">
-
-      <label for="phone">Namba ya kupokea bando</label>
-      <input id="phone" type="tel" inputmode="tel" maxlength="16" placeholder="Mfano: 07XXXXXXXX" required>
-
-      <div id="priceInfo" class="muted" style="margin-top:12px">Bei itaonekana baada ya kuchagua kifurushi.</div>
-
-      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-
-      <h2>4. Chagua njia ya malipo</h2>
-      <p class="muted">Tumia mojawapo ya njia hizi kulipia oda yako.</p>
-
-      <label for="paymentMethod">Njia ya malipo</label>
-      <select id="paymentMethod" required>
-        <option value="">Inapakia njia za malipo...</option>
-      </select>
-
-      <div class="payment-info" id="paymentInfo">
-        <div class="muted">Jina la mpokeaji</div>
-        <strong id="recipientName">—</strong>
-        <div class="muted" style="margin-top:8px">Namba ya malipo</div>
-        <strong id="paymentNumber">—</strong>
+    <section class="panel">
+      <h2>1. Chagua mtandao</h2>
+      <div class="networks">
+        <button class="net" data-network="Vodacom">Vodacom</button>
+        <button class="net" data-network="Yas">Yas</button>
+        <button class="net" data-network="Airtel">Airtel</button>
+        <button class="net" data-network="Halotel">Halotel</button>
       </div>
+    </section>
 
-      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+    <section class="panel">
+      <h2>2. Vifurushi na bei</h2>
+      <p class="muted" id="catalogInfo">Inapakia bei za sasa...</p>
+      <div class="cards" id="bundleCards"></div>
+    </section>
 
-      <h2>5. Pakia risiti ya malipo</h2>
-      <p class="muted">Baada ya kulipa, piga picha ya risiti au chagua picha kutoka Gallery.</p>
+    <section class="panel" id="orderPanel">
+      <h2>3. Weka oda yako</h2>
+      <form id="orderForm">
+        <label for="network">Mtandao</label>
+        <select id="network" required>
+          <option value="">Chagua mtandao</option>
+          <option>Vodacom</option>
+          <option>Yas</option>
+          <option>Airtel</option>
+          <option>Halotel</option>
+        </select>
 
-      <label for="receipt">Picha ya risiti</label>
-      <input id="receipt" type="file" accept="image/*" capture="environment" required>
-      <img id="receiptPreview" alt="Muonekano wa risiti">
+        <label for="bundle">Kifurushi</label>
+        <select id="bundle" required>
+          <option value="">Chagua kifurushi</option>
+        </select>
 
-      <p class="muted">Picha ya risiti itatumwa kupitia WhatsApp. Hakikisha umeichagua kabla ya kuendelea.</p>
+        <label for="customerName">Jina lako (si lazima)</label>
+        <input id="customerName" maxlength="60" placeholder="Andika jina lako">
 
-      <button class="btn" id="submitBtn" type="submit">TUMA ODA NA RISITI WHATSAPP</button>
-      <div id="feedback" class="message"></div>
-    </form>
+        <label for="phone">Namba ya kupokea bando</label>
+        <input id="phone" type="tel" inputmode="tel" maxlength="16" placeholder="Mfano: 07XXXXXXXX" required>
 
-    <p class="muted">Baada ya oda kuhifadhiwa, chagua WhatsApp kwenye sehemu ya kushare picha na ujumbe. Kama simu haitoi chaguo hilo, WhatsApp itafunguka na utahitaji kuambatanisha risiti mwenyewe kutoka Gallery.</p>
+        <div id="priceInfo" class="muted" style="margin-top:12px">Bei itaonekana baada ya kuchagua kifurushi.</div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+        <h2>4. Chagua njia ya malipo</h2>
+        <p class="muted">Tumia mojawapo ya njia hizi kulipia oda yako.</p>
+
+        <label for="paymentMethod">Njia ya malipo</label>
+        <select id="paymentMethod" required>
+          <option value="">Inapakia njia za malipo...</option>
+        </select>
+
+        <div class="payment-info">
+          <div class="muted">Jina la mpokeaji</div>
+          <strong id="recipientName">—</strong>
+          <div class="muted" style="margin-top:8px">Namba ya malipo</div>
+          <strong id="paymentNumber">—</strong>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+        <h2>5. Pakia risiti ya malipo</h2>
+        <p class="muted">Baada ya kulipa, piga picha ya risiti au chagua picha kutoka Gallery.</p>
+
+        <label for="receipt">Picha ya risiti</label>
+        <input id="receipt" type="file" accept="image/*" capture="environment" required>
+        <img id="receiptPreview" alt="Muonekano wa risiti">
+
+        <p class="muted">Risiti itashirikishwa kupitia WhatsApp. Hakikisha umeichagua kabla ya kuendelea.</p>
+
+        <button class="btn" id="submitBtn" type="submit">TUMA ODA NA RISITI WHATSAPP</button>
+        <div id="feedback" class="message"></div>
+      </form>
+      <p class="muted">Baada ya oda kuhifadhiwa, chagua WhatsApp kwenye sehemu ya kushare picha na ujumbe. Kama simu haitoi chaguo hilo, WhatsApp itafunguka na utahitaji kuambatanisha risiti mwenyewe kutoka Gallery.</p>
+    </section>
   </section>
 
-  <section class="panel" style="text-align:center">
-    <h2>Unahitaji msaada?</h2>
-    <p class="muted">Wasiliana nasi kupitia WhatsApp.</p>
-    <a href="https://wa.me/255675732757" style="color:var(--teal);font-weight:900">WhatsApp: 0675 732 757</a>
+  <!-- TRACK ORDER -->
+  <section id="trackView" class="view">
+    <button class="back" onclick="showView('homeView')">← Rudi kwenye Menu</button>
+    <div class="hero" style="padding-top:5px">
+      <h1>Fuatilia <span>Oda</span></h1>
+      <p>Ingiza taarifa ulizopata ulipoweka oda.</p>
+    </div>
+
+    <div class="panel">
+      <form id="trackForm">
+        <label for="orderId">Order ID</label>
+        <input id="orderId" placeholder="Mfano: PGA-XXXXXXXX" required>
+
+        <label for="trackPhone">Namba ya simu uliyotumia kuagiza</label>
+        <input id="trackPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" required>
+
+        <button class="btn" id="trackBtn" type="submit">ANGALIA ODA YANGU</button>
+      </form>
+      <div id="trackFeedback" class="message"></div>
+      <div id="trackResult" class="status-result">
+        <h3>Maelezo ya Oda</h3>
+        <div class="info-row"><span>Order ID</span><b id="resultId">—</b></div>
+        <div class="info-row"><span>Mtandao</span><b id="resultNetwork">—</b></div>
+        <div class="info-row"><span>Kifurushi</span><b id="resultBundle">—</b></div>
+        <div class="info-row"><span>Hali ya oda</span><b id="resultStatus">—</b></div>
+        <p class="muted" id="statusMessage"></p>
+      </div>
+    </div>
+    <p class="muted">Kwa msaada zaidi, wasiliana nasi kupitia WhatsApp.</p>
+  </section>
+
+  <!-- HELP -->
+  <section id="helpView" class="view">
+    <button class="back" onclick="showView('homeView')">← Rudi kwenye Menu</button>
+    <div class="hero" style="padding-top:5px">
+      <h1>Huduma kwa <span>Wateja</span></h1>
+      <p>Tupo tayari kukusaidia.</p>
+    </div>
+    <div class="panel" style="text-align:center">
+      <div style="font-size:42px">💬</div>
+      <h2>Wasiliana nasi WhatsApp</h2>
+      <p class="muted">Una swali kuhusu bei, malipo au oda yako? Tutumie ujumbe.</p>
+      <a class="btn" style="display:block;text-decoration:none" href="https://wa.me/255675732757">WASILIANA NASI</a>
+      <p class="muted">WhatsApp: 0675 732 757</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="aboutView" class="view">
+    <button class="back" onclick="showView('homeView')">← Rudi kwenye Menu</button>
+    <div class="hero" style="padding-top:5px">
+      <h1>Kuhusu <span>PGA</span></h1>
+      <p>Popular Gains Africa</p>
+    </div>
+    <div class="panel">
+      <h2>POPULAR GAINS AFRICA</h2>
+      <p>Sisi ni Popular Gains Africa, tunatoa huduma za vifurushi vya internet na biashara za mtandaoni.</p>
+      <p class="muted">Lengo letu ni kurahisisha upatikanaji wa huduma za bando kwa njia rahisi na ya haraka.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>BANDO & ONLINE BUSINESS</h3>
+      <p class="muted">Asante kwa kuchagua Popular Gains Africa.</p>
+      <a href="https://wa.me/255675732757" style="color:var(--teal);font-weight:900">WhatsApp: 0675 732 757</a>
+    </div>
   </section>
 </main>
 
@@ -158,6 +275,12 @@ footer b{color:var(--gold)}
 </footer>
 
 <script>
+function showView(viewId){
+  document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
+  document.getElementById(viewId).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
 const cards=document.getElementById("bundleCards");
 const networkSelect=document.getElementById("network");
 const bundleSelect=document.getElementById("bundle");
@@ -265,10 +388,9 @@ async function loadCatalog(){
 async function loadPaymentSettings(){
   try{
     const response=await fetch("/api/payment-settings",{cache:"no-store"});
-    if(!response.ok)throw new Error("Imeshindikana kupata njia za malipo.");
+    if(!response.ok)throw new Error();
 
     paymentSettings=await response.json();
-
     paymentSelect.innerHTML='<option value="">Chagua njia ya malipo</option>';
 
     (paymentSettings.methods||[]).forEach(item=>{
@@ -294,9 +416,7 @@ function updatePaymentInfo(){
   const selected=(paymentSettings?.methods||[]).find(
     item=>item.id===paymentSelect.value
   );
-
-  document.getElementById("paymentNumber").textContent=
-    selected?selected.number:"—";
+  document.getElementById("paymentNumber").textContent=selected?selected.number:"—";
 }
 
 document.querySelectorAll("[data-network]").forEach(button=>{
@@ -387,17 +507,11 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
     const response=await fetch("/api/orders",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        network,
-        bundle,
-        phone,
-        customerName,
-        paymentMethodId
-      })
+      body:JSON.stringify({network,bundle,phone,customerName,paymentMethodId})
     });
 
     const result=await response.json();
-
+ 
     if(!response.ok||!result.ok){
       throw new Error(result.error||"Oda haikuhifadhiwa.");
     }
@@ -411,7 +525,7 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
       "Kifurushi: "+bundle,
       "Bei: "+formatPrice(chosen.price),
       "Njia ya malipo: "+payment.name,
-      "Jina la mpokeaji: "+paymentSettings.recipientName,
+      "Jina la mpokeaji: "+(paymentSettings.recipientName||"—"),
       "Namba ya malipo: "+payment.number,
       "Nimeambatanisha picha ya risiti."
     ].join("\n");
@@ -448,6 +562,66 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
   }
 });
 
+/* ORDER TRACKING */
+document.getElementById("trackForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const orderId=document.getElementById("orderId").value.trim();
+  const phone=document.getElementById("trackPhone").value.trim();
+  const button=document.getElementById("trackBtn");
+  const message=document.getElementById("trackFeedback");
+  const resultBox=document.getElementById("trackResult");
+
+  message.style.display="none";
+  resultBox.style.display="none";
+  button.disabled=true;
+  button.textContent="INATAFUTA ODA...";
+
+  try{
+    const response=await fetch("/api/order-status",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({orderId,phone})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok||!data.ok){
+      throw new Error(data.error||"Oda haijapatikana. Hakiki Order ID na namba ya simu.");
+    }
+
+    const order=data.order;
+
+    document.getElementById("resultId").textContent=order.id||orderId;
+    document.getElementById("resultNetwork").textContent=order.network||"—";
+    document.getElementById("resultBundle").textContent=order.bundle||"—";
+    document.getElementById("resultStatus").textContent=order.status||"Pending";
+
+    const status=String(order.status||"Pending").toLowerCase();
+
+    const statusText={
+      pending:"Oda yako imepokelewa na inasubiri kuhudumiwa.",
+      processing:"Oda yako inashughulikiwa. Tafadhali subiri.",
+      completed:"Oda yako imekamilika. Asante kwa kutumia PGA!",
+      cancelled:"Oda yako imeghairiwa. Wasiliana nasi kwa msaada."
+    };
+
+    document.getElementById("statusMessage").textContent=
+      statusText[status]||"Tafadhali wasiliana nasi kwa maelezo zaidi.";
+
+    resultBox.style.display="block";
+
+  }catch(error){
+    message.textContent=error.message||"Imeshindikana kufuatilia oda.";
+    message.className="message error";
+    message.style.display="block";
+
+  }finally{
+    button.disabled=false;
+    button.textContent="ANGALIA ODA YANGU";
+  }
+});
+
 loadCatalog();
 loadPaymentSettings();
 
@@ -463,8 +637,10 @@ window.addEventListener("beforeinstallprompt",event=>{
 
 installBtn.addEventListener("click",async()=>{
   if(!installPrompt)return;
+
   installPrompt.prompt();
   await installPrompt.userChoice;
+
   installPrompt=null;
   installBtn.style.display="none";
 });
