@@ -187,19 +187,19 @@ footer b{color:var(--gold)}
 
         <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
 
-        <h2>5. Pakia risiti ya malipo</h2>
-        <p class="muted">Baada ya kulipa, piga picha ya risiti au chagua picha kutoka Gallery.</p>
+        <h2>5. Pakia risiti ya malipo (Hiari)</h2>
+        <p class="muted">Unaweza kuweka picha ya risiti kama tayari umelipa. Hii si lazima.</p>
 
-        <label for="receipt">Picha ya risiti</label>
-        <input id="receipt" type="file" accept="image/*" capture="environment" required>
+        <label for="receipt">Picha ya risiti (Si lazima)</label>
+        <input id="receipt" type="file" accept="image/*" capture="environment">
         <img id="receiptPreview" alt="Muonekano wa risiti">
 
-        <p class="muted">Risiti itashirikishwa kupitia WhatsApp. Hakikisha umeichagua kabla ya kuendelea.</p>
+        <p class="muted">Unaweza kutuma oda bila kuambatanisha risiti.</p>
 
-        <button class="btn" id="submitBtn" type="submit">TUMA ODA NA RISITI WHATSAPP</button>
+        <button class="btn" id="submitBtn" type="submit">TUMA ODA WHATSAPP</button>
         <div id="feedback" class="message"></div>
       </form>
-      <p class="muted">Baada ya oda kuhifadhiwa, chagua WhatsApp kwenye sehemu ya kushare picha na ujumbe. Kama simu haitoi chaguo hilo, WhatsApp itafunguka na utahitaji kuambatanisha risiti mwenyewe kutoka Gallery.</p>
+      <p class="muted">Baada ya oda kuhifadhiwa, unaweza kushare risiti kupitia WhatsApp kama umeiweka. Kama hujaweka risiti, oda itatumwa bila picha.</p>
     </section>
   </section>
 
@@ -478,12 +478,12 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
   const paymentMethodId=paymentSelect.value;
   const receipt=receiptInput.files?.[0];
 
-  if(!network||!bundle||!phone||!paymentMethodId||!receipt){
-    showMessage("Tafadhali jaza taarifa zote, chagua njia ya malipo na pakia risiti.","error");
+  if(!network||!bundle||!phone||!paymentMethodId){
+    showMessage("Tafadhali jaza taarifa za oda na chagua njia ya malipo.","error");
     return;
   }
 
-  if(!receipt.type.startsWith("image/")||receipt.size>8*1024*1024){
+  if(receipt&&(!receipt.type.startsWith("image/")||receipt.size>8*1024*1024)){
     showMessage("Picha ya risiti si sahihi au imezidi 8MB.","error");
     return;
   }
@@ -511,7 +511,7 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
     });
 
     const result=await response.json();
- 
+
     if(!response.ok||!result.ok){
       throw new Error(result.error||"Oda haikuhifadhiwa.");
     }
@@ -527,38 +527,45 @@ document.getElementById("orderForm").addEventListener("submit",async event=>{
       "Njia ya malipo: "+payment.name,
       "Jina la mpokeaji: "+(paymentSettings.recipientName||"—"),
       "Namba ya malipo: "+payment.number,
-      "Nimeambatanisha picha ya risiti."
+      receipt?"Nimeambatanisha picha ya risiti.":"Sijaambatanisha risiti."
     ].join("\n");
 
-    showMessage("Oda imehifadhiwa. Fungua sehemu ya kushare picha ya risiti.","success");
-
-    if(navigator.share&&navigator.canShare){
+    if(receipt&&navigator.share&&navigator.canShare){
       try{
         const shareData={
-          title:"Popular Gains Africa - Risiti ya malipo",
+          title:"Popular Gains Africa - Oda",
           text:message,
           files:[receipt]
         };
 
         if(navigator.canShare({files:[receipt]})){
           await navigator.share(shareData);
+          showMessage("Oda imehifadhiwa. Unaweza kushare risiti kupitia WhatsApp.","success");
           submitBtn.textContent="ODA IMEHIFADHIWA";
           return;
         }
       }catch(error){
         if(error.name==="AbortError"){
-          showMessage("Oda imehifadhiwa lakini hujatuma risiti. Unaweza kuendelea WhatsApp na kuambatanisha picha.","error");
+          showMessage("Oda imehifadhiwa. Hujamaliza kushare risiti; unaweza kuendelea WhatsApp.","error");
         }
       }
     }
 
-    showMessage("Oda imehifadhiwa. WhatsApp itafunguka; ambatanisha picha ya risiti kutoka Gallery kisha bonyeza Send.","success");
-    window.location.href=result.whatsappUrl;
+    showMessage(
+      receipt
+        ?"Oda imehifadhiwa. WhatsApp itafunguka; ambatanisha risiti kutoka Gallery."
+        :"Oda imehifadhiwa. Unaweza kuendelea WhatsApp bila risiti.",
+      "success"
+    );
+
+    const whatsappUrl=new URL(result.whatsappUrl);
+    whatsappUrl.searchParams.set("text",message);
+    window.location.href=whatsappUrl.toString();
 
   }catch(error){
     showMessage(error.message||"Hitilafu imetokea. Jaribu tena.","error");
     submitBtn.disabled=false;
-    submitBtn.textContent="TUMA ODA NA RISITI WHATSAPP";
+    submitBtn.textContent="TUMA ODA WHATSAPP";
   }
 });
 
