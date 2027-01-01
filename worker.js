@@ -269,14 +269,19 @@ async function saveOrder(env, order) {
 // BUNDLE VALIDATION
 
 function validateCatalog(items) {
-  if (!Array.isArray(items) || items.length > 300) {
+  // Inakubali array au object yenye bundles array.
+  const list = Array.isArray(items)
+    ? items
+    : (items && Array.isArray(items.bundles) ? items.bundles : null);
+
+  if (!Array.isArray(list) || list.length > 300) {
     return { ok: false, error: "Orodha ya vifurushi si sahihi." };
   }
 
   const clean = [];
   const ids = new Set();
 
-  for (const item of items) {
+  for (const item of list) {
     if (!item || typeof item !== "object") {
       return { ok: false, error: "Kuna kifurushi kisicho sahihi." };
     }
@@ -475,7 +480,7 @@ async function api(request, env) {
 
   if (path === "/api/bundles" && method === "GET") {
     return json(await readBundles(env), 200, {
-      "cache-control": "public, max-age=30"
+      "cache-control": "no-store"
     });
   }
 
@@ -961,6 +966,7 @@ async function api(request, env) {
     error: "API endpoint haijapatikana."
   }, 404);
 }
+
 // WORKER ENTRY POINT
 
 export default {
